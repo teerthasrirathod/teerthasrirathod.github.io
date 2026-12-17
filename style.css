@@ -593,3 +593,133 @@ footer .contact {
   font-family: var(--mono);
   font-size: 0.78rem;
 }
+
+
+/* === v3 Photogenic Editorial Extensions === */
+.hero-split {
+  display: grid;
+  grid-template-columns: 1.35fr 0.78fr;
+  gap: 28px 36px;
+  align-items: start;
+}
+
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.portrait-frame {
+  margin: 0;
+  border: 2px solid var(--rule-strong);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+}
+
+.portrait-frame img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.photo-cap {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 8px 11px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.editorial-banner {
+  margin: 0;
+  border: 2px solid var(--rule-strong);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+}
+
+.editorial-banner img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+.yt-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.yt-card {
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+}
+
+.yt-card:hover {
+  border-color: var(--rule-strong);
+}
+
+.yt-thumb {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--rule);
+  aspect-ratio: 16 / 9;
+  background: #0D0F10;
+}
+
+.yt-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.yt-badge {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  background: rgba(13, 15, 16, 0.88);
+  color: #ECEAE4;
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  padding: 3px 7px;
+  border: 1px solid rgba(236, 234, 228, 0.35);
+}
+
+.yt-meta {
+  padding: 14px 15px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.yt-meta h3 {
+  font-size: 1.02rem;
+  line-height: 1.28;
+}
+
+.yt-meta p {
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+@media (max-width: 720px) {
+  .hero-split { grid-template-columns: 1fr; }
+  .portrait-frame { max-width: 300px; }
+  .yt-grid { grid-template-columns: 1fr; }
+}
