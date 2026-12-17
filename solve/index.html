@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bring a Problem — Teertha Sri Rathod Banoth</title>
+<meta name="description" content="Any problem, at any scale, in any domain. Book a refundable 45-minute diagnostic session (₹2,000 India / $50 Global) followed by value reciprocation.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bring a Problem — Teertha Sri Rathod Banoth">
+<meta property="og:description" content="Any problem, at any scale, in any domain. Book a refundable 45-minute diagnostic session (₹2,000 India / $50 Global) followed by value reciprocation.">
+<meta property="og:url" content="https://teerthasrirathod.github.io/solve/">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Noto+Serif+Telugu:wght@400;600&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="wrap">
+  <nav class="topnav" aria-label="Primary">
+  <a class="brand" href="../index.html">Teertha Sri Rathod</a>
+  <div class="nav-links">
+    <a href="../index.html#work">Work</a>
+    <a href="../viplavatara/index.html">Viplavatara</a>
+    <a href="../writing/index.html">Writing</a>
+    <a href="../solve/index.html" class="active">Bring a Problem</a>
+    <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle color theme">Dark</button>
+  </div>
+</nav>
+
+  <header class="hero">
+    <p class="eyebrow">Pillar 02 &middot; Problem Solving &amp; Value Reciprocation</p>
+    <h1>Bring a Problem</h1>
+    <p class="lede">Any problem, at any scale, in any domain. We work through it together. If I solve it or unlock the path forward, we agree on value reciprocation.</p>
+  </header>
+
+  <section>
+    <div class="offer-box">
+      <div class="offer-head">
+        <span class="pillar-num">Step 01 &middot; Refundable Noise-Filter Ticket</span>
+        <span class="eyebrow">45-Minute Diagnostic Call</span>
+      </div>
+      <p><b>India:</b> &#8377;2,000 (UPI / Cards) &nbsp;&middot;&nbsp; <b>International:</b> $50 USD (Global Cards)</p>
+      <p>This is a spam filter, not a corporate retainer. Before the call, you answer three questions: <b>(1) What is the exact problem? (2) What have you already tried? (3) What does "solved" look like?</b></p>
+      <div class="btn-row">
+        <a class="btn-primary" href="https://topmate.io/teertha_sri_rathod/" target="_blank" rel="noopener">Book Call &middot; India (&#8377;2,000)</a>
+        <a class="btn-secondary" href="https://topmate.io/teertha_sri_rathod/" target="_blank" rel="noopener">Book Call &middot; Global ($50)</a>
+      </div>
+      <p class="fineprint">Payments, calendar slots, and 100% refunds are handled via Topmate (INR UPI/cards and global cards).</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="pillar-head">
+      <span class="pillar-num">How It Works</span>
+      <span class="eyebrow">Explicit Rules</span>
+    </div>
+    <div class="method">
+      <div class="m-row">
+        <span class="n">01</span>
+        <p><b>Pre-call veto &amp; 100% refund:</b> If I read your intake form and know I cannot help, I refund immediately before we even get on the call. If we do the call and you message within 24 hours saying it was not worth it, I refund 100% with zero argument. No-shows forfeit the ticket.</p>
+      </div>
+      <div class="m-row">
+        <span class="n">02</span>
+        <p><b>Value reciprocation after solving:</b> Once the problem is solved—or scoped into a build, audit, or research sprint—we decide how you add value back: direct fee, lab/dataset access, hardware/compute resources, co-authorship, or high-leverage collaboration. The diagnostic ticket credits toward it.</p>
+      </div>
+      <div class="m-row">
+        <span class="n">03</span>
+        <p><b>Free peer escape hatch:</b> If you are a researcher, student, or engineer challenging a number on this site, spotting a bug, or discussing an open scientific problem, never pay—email <a href="mailto:teerthasrirathodbanoth@gmail.com">teerthasrirathodbanoth@gmail.com</a> directly.</p>
+      </div>
+    </div>
+    <p class="fineprint">Scope boundary: All sessions cover engineering, research, systems architecture, and technical analysis only—never clinical, medical, diagnostic, or legal advice.</p>
+  </section>
+
+  <footer>
+  <p>Canonical source of truth. Work is listed in its actual state, and the states change. If something here is useful to you, or wrong, write and say so.</p>
+  <div class="contact">
+    <a href="mailto:teerthasrirathodbanoth@gmail.com">teerthasrirathodbanoth@gmail.com</a>
+    <a href="https://orcid.org/0009-0004-5193-3035">ORCID</a>
+    <a href="https://github.com/teerthasrirathod">GitHub</a>
+    <a href="https://www.linkedin.com/in/teertha-sri-rathod-banoth-7529a3343">LinkedIn</a>
+    <a href="../solve/index.html">Bring a Problem</a>
+  </div>
+  <p class="fineprint">Last updated 11 December 2026.</p>
+</footer>
+</div>
+<script>
+(function(){
+  const root = document.documentElement;
+  const saved = localStorage.getItem('theme');
+  if (saved) root.setAttribute('data-theme', saved);
+  const btn = document.getElementById('theme-toggle');
+  if (!btn) return;
+  function sync() {
+    const isDark = root.getAttribute('data-theme') === 'dark' ||
+      (!root.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
+    btn.textContent = isDark ? 'Light' : 'Dark';
+  }
+  sync();
+  btn.addEventListener('click', function(){
+    const isDark = root.getAttribute('data-theme') === 'dark' ||
+      (!root.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
+    const next = isDark ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+    sync();
+  });
+})();
+</script>
+</body>
+</html>

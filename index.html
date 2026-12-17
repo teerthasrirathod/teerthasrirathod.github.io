@@ -3,130 +3,80 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Teertha Sri Rathod Banoth</title>
-<meta name="description" content="Independent undergraduate researcher in biotechnology: chronic neural interfaces, and how reliably the field's own measurements are reported. Work listed in its real state.">
+<title>Teertha Sri Rathod Banoth — Problem Solver</title>
+<meta name="description" content="Problem solver working across computational neuroscience, medical systems, hardware, local AI, and Telugu literature. Work listed in its real state.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Teertha Sri Rathod Banoth — Problem Solver">
+<meta property="og:description" content="Problem solver working across computational neuroscience, medical systems, hardware, local AI, and Telugu literature. Work listed in its real state.">
+<meta property="og:url" content="https://teerthasrirathod.github.io/">
+<meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<style>
-  :root{
-    --paper:#F6F7F8; --card:#FFFFFF; --ink:#14171A; --ink-2:#3D464C; --muted:#6E7A81;
-    --rule:#DDE2E5; --accent:#1F4E63; --accent-soft:#E4EEF2;
-    --done:#2F6A4F; --sent:#8A6212; --live:#1F4E63; --parked:#6E7A81;
-    --serif:"Newsreader",Georgia,"Times New Roman",serif;
-    --sans:"Public Sans","Segoe UI",Helvetica,Arial,sans-serif;
-    --mono:"JetBrains Mono","SFMono-Regular",Consolas,monospace;
-  }
-  @media (prefers-color-scheme: dark){
-    :root:not([data-theme="light"]){
-      --paper:#0F1315; --card:#171C1F; --ink:#E8EDEF; --ink-2:#BAC4C9; --muted:#8B979D;
-      --rule:#252D31; --accent:#7FC0D6; --accent-soft:#152A33;
-      --done:#6FB694; --sent:#D2A855; --live:#7FC0D6; --parked:#8B979D;
-    }
-  }
-  :root[data-theme="dark"]{
-    --paper:#0F1315; --card:#171C1F; --ink:#E8EDEF; --ink-2:#BAC4C9; --muted:#8B979D;
-    --rule:#252D31; --accent:#7FC0D6; --accent-soft:#152A33;
-    --done:#6FB694; --sent:#D2A855; --live:#7FC0D6; --parked:#8B979D;
-  }
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
-    font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;}
-  .wrap{max-width:780px;margin:0 auto;padding-inline:22px;padding-block:56px 88px;
-    display:flex;flex-direction:column;gap:50px;}
-  a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:2px;}
-  a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px;}
-  p{margin:0;}
-  h1{font-family:var(--serif);font-weight:500;font-size:clamp(2.1rem,7vw,3.1rem);
-    line-height:1.05;letter-spacing:-0.02em;margin:0;text-wrap:balance;}
-  h2{font-family:var(--serif);font-weight:500;font-size:clamp(1.3rem,3.6vw,1.6rem);
-    line-height:1.2;margin:0;text-wrap:balance;}
-  h3{font-family:var(--serif);font-weight:600;font-size:1.11rem;line-height:1.3;margin:0;text-wrap:balance;}
-  .lede{font-family:var(--serif);font-size:1.16rem;line-height:1.5;color:var(--ink-2);}
-  .eyebrow{font-family:var(--mono);font-size:0.7rem;letter-spacing:0.16em;
-    text-transform:uppercase;color:var(--muted);}
-  header{display:flex;flex-direction:column;gap:16px;}
-  .ids{display:flex;flex-wrap:wrap;gap:6px 18px;font-family:var(--mono);font-size:0.76rem;color:var(--muted);}
-  .ids a{color:var(--muted);}
-  .ids a:hover{color:var(--accent);}
-  .now{background:var(--accent-soft);border-left:3px solid var(--accent);padding:14px 16px;
-    font-size:0.95rem;color:var(--ink);}
-  section{display:flex;flex-direction:column;gap:22px;}
-  .sechead{display:flex;flex-direction:column;gap:5px;}
-  .sechead .note{font-size:0.9rem;color:var(--muted);}
-  .entries{display:flex;flex-direction:column;}
-  .entry{display:grid;grid-template-columns:150px 1fr;gap:6px 26px;padding-block:24px;
-    border-top:1px solid var(--rule);align-items:start;}
-  .entry:last-child{border-bottom:1px solid var(--rule);}
-  .rail{display:flex;flex-direction:column;gap:7px;padding-top:3px;}
-  .chip{font-family:var(--mono);font-size:0.66rem;letter-spacing:0.09em;text-transform:uppercase;
-    padding:3px 7px;border:1px solid currentColor;border-radius:2px;align-self:start;line-height:1.35;}
-  .c-done{color:var(--done);} .c-sent{color:var(--sent);} .c-live{color:var(--live);} .c-parked{color:var(--parked);}
-  .when{font-family:var(--mono);font-size:0.72rem;color:var(--muted);}
-  .field{display:flex;flex-direction:column;gap:9px;}
-  .field p{font-size:0.97rem;color:var(--ink-2);}
-  .links{display:flex;flex-wrap:wrap;gap:5px 16px;font-family:var(--mono);font-size:0.75rem;}
-  @media (max-width:620px){
-    .entry{grid-template-columns:1fr;gap:12px;}
-    .rail{flex-direction:row;align-items:center;gap:12px;padding-top:0;}
-  }
-  .method{display:flex;flex-direction:column;}
-  .m-row{display:grid;grid-template-columns:auto 1fr;gap:16px;padding-block:16px;border-top:1px solid var(--rule);}
-  .m-row:last-child{border-bottom:1px solid var(--rule);}
-  .m-row .n{font-family:var(--mono);font-size:0.75rem;color:var(--accent);padding-top:3px;}
-  .m-row p{font-size:0.97rem;color:var(--ink-2);}
-  .m-row b{color:var(--ink);font-weight:600;}
-  .notes{display:flex;flex-direction:column;gap:18px;}
-  .note-card{background:var(--card);border:1px solid var(--rule);padding:17px 19px;
-    display:flex;flex-direction:column;gap:8px;}
-  .note-card p{font-size:0.95rem;color:var(--ink-2);}
-  footer{border-top:1px solid var(--rule);padding-top:22px;display:flex;flex-direction:column;gap:10px;
-    font-size:0.92rem;color:var(--muted);}
-  footer .contact{display:flex;flex-wrap:wrap;gap:6px 18px;font-family:var(--mono);font-size:0.78rem;}
-  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Noto+Serif+Telugu:wght@400;600&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="wrap">
+  <nav class="topnav" aria-label="Primary">
+  <a class="brand" href="index.html">Teertha Sri Rathod</a>
+  <div class="nav-links">
+    <a href="index.html#work">Work</a>
+    <a href="viplavatara/index.html">Viplavatara</a>
+    <a href="writing/index.html">Writing</a>
+    <a href="solve/index.html">Bring a Problem</a>
+    <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle color theme">Dark</button>
+  </div>
+</nav>
 
-  <header>
-    <p class="eyebrow">Independent researcher &middot; Khammam, Telangana, India</p>
+  <header class="hero">
+    <p class="eyebrow">Problem Solver &middot; GBPUAT Pantnagar &amp; Khammam, Telangana, India</p>
     <h1>Teertha Sri Rathod Banoth</h1>
-    <p class="lede">Final-year biotechnology undergraduate, working independently on chronic neural interfaces and on how reliably the field's own measurements are reported. Work is listed here in whatever state it is actually in, finished or not.</p>
+    <p class="lede">I work across computational neuroscience, medical 3D systems, wearable biosensing hardware, local AI infrastructure, and Telugu literature. Everything here is listed in the state it is actually in—preprints, live builds, falsified hypotheses, and open problems alike.</p>
     <div class="ids">
       <span>ORCID <a href="https://orcid.org/0009-0004-5193-3035">0009-0004-5193-3035</a></span>
       <span><a href="https://github.com/teerthasrirathod">github.com/teerthasrirathod</a></span>
       <span><a href="https://www.linkedin.com/in/teertha-sri-rathod-banoth-7529a3343">LinkedIn</a></span>
-      <span>teerthasrirathodbanoth@gmail.com</span>
+      <span><a href="mailto:teerthasrirathodbanoth@gmail.com">teerthasrirathodbanoth@gmail.com</a></span>
     </div>
-    <p class="now"><b>Currently:</b> looking for a paid research internship starting now, convertible to a January to June 2027 final-semester research project at the same host. Able to relocate anywhere in India.</p>
   </header>
 
-  <section>
+  <!-- PILLAR 02 SUMMARY UP FRONT: BRING A PROBLEM / PAYMENT -->
+  <div class="offer-box" id="solve">
+    <div class="offer-head">
+      <span class="pillar-num">Pillar 02 &middot; Bring a Problem</span>
+      <span class="eyebrow">Value Reciprocation</span>
+    </div>
+    <p class="motto">Bring any problem, at any scale, in any domain. We solve it—then we agree on value reciprocation.</p>
+    <p>To filter out noise, booking a 45-minute diagnostic session carries a refundable ticket: <b>&#8377;2,000 (India)</b> or <b>$50 (International)</b>. If I cannot help, or if you tell me within 24 hours after the call that it was not worth it, I refund 100% immediately.</p>
+    <div class="btn-row">
+      <a class="btn-primary" href="https://topmate.io/teertha_sri_rathod/" target="_blank" rel="noopener">Book Call &middot; &#8377;2,000 / $50</a>
+      <a class="btn-secondary" href="solve/index.html">Terms, Intake &amp; Direct Contact</a>
+    </div>
+    <p class="fineprint">Researchers challenging a paper or pointing out an error never pay—email directly. Engineering, research, and technical analysis only; not clinical, medical, or legal advice.</p>
+  </div>
+
+  <!-- PILLAR 01A: SCIENCE, SYSTEMS & ENGINEERING (THE BREADTH) -->
+  <section id="work">
+    <div class="pillar-head">
+      <span class="pillar-num">Pillar 01A &middot; Science, Systems &amp; Engineering</span>
+      <span class="eyebrow">Full Breadth &middot; Real State Only</span>
+    </div>
     <div class="sechead">
       <h2>Work</h2>
-      <p class="note">Each entry says what state it is in. Nothing here is dressed up as more finished than it is.</p>
+      <p class="note">Filter by domain. Nothing here is dressed up as more finished than it is.</p>
     </div>
 
-    <div class="entries">
+    <div class="filter-bar" role="group" aria-label="Filter work by domain">
+      <button class="filter-btn active" data-filter="all" type="button">All (16)</button>
+      <button class="filter-btn" data-filter="research" type="button">Research &amp; Falsification</button>
+      <button class="filter-btn" data-filter="systems" type="button">Medical &amp; AI Systems</button>
+      <button class="filter-btn" data-filter="hardware" type="button">Hardware &amp; Wet-Lab</button>
+      <button class="filter-btn" data-filter="campus" type="button">Campus &amp; Orgs</button>
+    </div>
 
-      <article class="entry">
-        <div class="rail">
-          <span class="chip c-live">Live</span>
-          <span class="when">October 2026</span>
-        </div>
-        <div class="field">
-          <h3>A timing bracket for a temple-worn cerebral index</h3>
-          <p>A pre-registered check of a commercial temple-worn wearable's cerebral index against its published time-domain NIRS validation, run through the study's own analysis pipeline. One parameter, fitted on one protocol, reproduces the timing structure of the published table and implies an output averaged over roughly the last 30 seconds. A timing-only floor shows head-down tilt is the protocol carrying the evidence for cerebral specificity, in agreement with the study's own brain-versus-scalp contrast.</p>
-          <p>Alongside it, an open-data result for the flow-sensitive step that study names next: under a CO<sub>2</sub> challenge, cerebral and peripheral blood velocity move in opposite directions while arterial pressure does not move, which gives a validation a negative control rather than a weaker correlation. The optical arm of that argument is still open. Not affiliated with the company.</p>
-          <div class="links">
-            <a href="https://teerthasrirathod.github.io/cerebral-index-bench/">Page</a>
-            <a href="https://github.com/teerthasrirathod/cerebral-index-bench">Code and pre-registration</a>
-          </div>
-        </div>
-      </article>
+    <div class="entries" id="work-entries">
 
-      <article class="entry">
+      <article class="entry" data-cat="research">
         <div class="rail">
           <span class="chip c-done">Preprint</span>
           <span class="chip c-sent">Under review</span>
@@ -134,55 +84,257 @@
         </div>
         <div class="field">
           <h3>An undeclared free parameter underneath <i>in vitro</i> microelectrode array metrics</h3>
-          <p>A reanalysis of a published microelectrode array dataset. The criterion that decides whether an electrode counts as active is not stated in the source, and the published counts move with it across its plausible range. 348 published values were reproduced from two implementations written independently of each other. Seven of the twenty claims the work started with were withdrawn when the checks did not support them.</p>
-          <p>Posted as a preprint, and under peer review at <i>Computational Brain &amp; Behavior</i> (Springer). Code and the recorded output of every script are archived and citable; every quantity in the manuscript is regenerated from the published files by a script in that archive.</p>
+          <p>Independent computational reanalysis of Kapucu et al. (2022) microelectrode array spike data. The criterion defining an active electrode is unstated in the source, and reported counts shift sharply across its plausible range (321 &rarr; 103 at 10 spikes/min vs. 384 &rarr; 382 at 1 spike/min). 348/348 published values were reproduced from two independent implementations; unsupported claims were withdrawn openly.</p>
+          <p>Hosted on Research Square and under peer review at <i>Computational Brain &amp; Behavior</i> (Springer). Every number in the manuscript is regenerated from published files by archived scripts.</p>
           <div class="links">
             <a href="https://doi.org/10.21203/rs.3.rs-11004484/v1">Preprint &middot; 10.21203/rs.3.rs-11004484/v1</a>
             <a href="https://doi.org/10.5281/zenodo.22099882">Archive &middot; 10.5281/zenodo.22099882</a>
             <a href="https://github.com/teerthasrirathod/mea-active-electrode-criterion">Code</a>
-            <a href="https://doi.org/10.12751/g-node.wvr3jf">Source dataset &middot; Kapucu et al. 2022</a>
+            <a href="https://doi.org/10.12751/g-node.wvr3jf">Source dataset</a>
           </div>
         </div>
       </article>
 
-      <article class="entry">
+      <article class="entry" data-cat="research">
+        <div class="rail">
+          <span class="chip c-live">Live</span>
+          <span class="when">October 2026</span>
+        </div>
+        <div class="field">
+          <h3>A timing bracket for a temple-worn cerebral index</h3>
+          <p>A pre-registered check of a commercial temple-worn wearable's cerebral index against its published time-domain NIRS validation, run through the study's own analysis pipeline. One parameter reproduces the published timing table and implies an output averaged over roughly the last 30 seconds. Alongside it, an open-data CO<sub>2</sub> challenge result showing cerebral and peripheral blood velocity moving in opposite directions while arterial pressure holds flat. Not affiliated with the company.</p>
+          <div class="links">
+            <a href="https://teerthasrirathod.github.io/cerebral-index-bench/">Page</a>
+            <a href="https://github.com/teerthasrirathod/cerebral-index-bench">Code &amp; pre-registration</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="entry" data-cat="research">
+        <div class="rail">
+          <span class="chip c-falsified">Falsified</span>
+          <span class="when">November 2026</span>
+        </div>
+        <div class="field">
+          <h3>4D space-time manifold test in entorhinal cortex grid-cell residuals</h3>
+          <p>Adversarial, pre-registered 4-criterion benchmark (Fourier/pink-noise surrogates, kinematic regression survival, TwoNN intrinsic dimension vs. circular-shift null, cross-animal geometry alignment) across 24 sessions from 12 rats in Sargolini et al. (2006) MEC recordings on DANDI.</p>
+          <p><b>Pre-registered verdict: FALSIFY across all four criteria.</b> High-frequency residuals (&gt;150 Hz) were indistinguishable from spectral/amplitude surrogates, and an unrestricted +0.04 R<sup>2</sup> lift traced to non-sinusoidal theta/gamma harmonics rather than a 4th geometric dimension. Next dataset target: <code>CRCNS hc-3</code> to address unit-density power-floor limits.</p>
+        </div>
+      </article>
+
+      <article class="entry" data-cat="systems">
+        <div class="rail">
+          <span class="chip c-live">Active build</span>
+          <span class="when">Nov&ndash;Dec 2026</span>
+        </div>
+        <div class="field">
+          <h3>CT-to-3D Platform (MediCity 3D)</h3>
+          <p>Medical imaging software (FastAPI <code>ctapp</code>, TotalSegmentator/MOOSE <code>ctseg</code>, VTK/meshoptimizer <code>ctmesh</code>, React/Three.js/NiiVue viewer) linking original 2D CT slices with 3D anatomical navigation, alongside a December X-ray-on-reference-skeleton MVP explicitly labelled <i>"Reference anatomy, not your bones."</i></p>
+          <p>Measured pipeline baseline: 77s processing, 143 watertight meshes, 0.52 mm p95 surface error. Software unit tests only—no clinical validation, diagnostic benchmark, or regulatory clearance.</p>
+        </div>
+      </article>
+
+      <article class="entry" data-cat="campus">
+        <div class="rail">
+          <span class="chip c-live">Live</span>
+          <span class="when">December 2026</span>
+        </div>
+        <div class="field">
+          <h3>GBPUAT Pantnagar 3D Digital Twin</h3>
+          <p>Lightweight 3D digital twin of G.B. Pant University of Agriculture and Technology (GBPUAT), Pantnagar, built with Three.js and open geospatial data to run offline in any browser.</p>
+          <div class="links">
+            <a href="https://teerthasrirathod.github.io/gbpuat-pantnagar-digital-twin/">Live twin</a>
+            <a href="https://github.com/teerthasrirathod/gbpuat-pantnagar-digital-twin">Code</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="entry" data-cat="campus">
+        <div class="rail">
+          <span class="chip c-live">Live</span>
+          <span class="when">Dec 2026</span>
+        </div>
+        <div class="field">
+          <h3>Gene Rider Club &amp; B.Tech. Biotech Curriculum Portal</h3>
+          <p>Reviving the B.Tech Biotechnology student organization at CBSH, GBPUAT Pantnagar as a decentralized 8-repository GitHub organization covering Wet-Lab/SynBio Hardware, CompBio/AI, Bio-Translation Ventures, a 10-week sprint template with a CI biosafety gate, and an institutional web portal.</p>
+          <div class="links">
+            <a href="https://gene-rider-club.github.io/">Portal</a>
+            <a href="https://github.com/Gene-Rider-Club">GitHub Org (8 repos)</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="entry" data-cat="systems">
+        <div class="rail">
+          <span class="chip c-live">Active build</span>
+          <span class="when">Oct&ndash;Dec 2026</span>
+        </div>
+        <div class="field">
+          <h3>VIPLAV &mdash; Local Multilingual Voice Companion</h3>
+          <p>Local browser-based multilingual voice companion and hands-free interface for speakers who code-mix English, Telugu, Hindi, and Marathi mid-sentence, paired with script-aware TTS and a <code>/record</code> collector for unwritten languages (Lambadi / Gor Boli, Kumaoni, Garhwali).</p>
+          <div class="links">
+            <a href="https://github.com/teerthasrirathod/viplav">Repository</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="entry" data-cat="hardware">
+        <div class="rail">
+          <span class="chip c-live">R&amp;D</span>
+          <span class="when">November 2026</span>
+        </div>
+        <div class="field">
+          <h3>Passive Washable Multimodal Biosensing Compression Baselayer</h3>
+          <p>Hardware R&amp;D for a silver-coated conductive and perforated TPU compression garment capturing EMG (10&ndash;500 Hz), ECG, and EEG with zero internal batteries or exposed connectors—using contactless resonant inductive telemetry and load-modulated backscattering to a detachable reader pod. Prior-art audit completed; Indian patent drafting underway.</p>
+        </div>
+      </article>
+
+      <article class="entry" data-cat="hardware">
+        <div class="rail">
+          <span class="chip c-live">Active build</span>
+          <span class="when">2026</span>
+        </div>
+        <div class="field">
+          <h3>EMG Mirror &amp; ESP32 Biosensing Bench Rigs</h3>
+          <p>Bilateral forearm surface-EMG comparison prototype (separate from CT-to-3D) running on synthetic motor-unit simulator pipelines alongside foil-shielded 2- and 3-channel ESP32 breadboard noise-floor test rigs. Human electrode use is strictly gated on electrical safety review.</p>
+        </div>
+      </article>
+
+      <article class="entry" data-cat="research">
         <div class="rail">
           <span class="chip c-sent">Submitted</span>
           <span class="when">July 2026</span>
         </div>
         <div class="field">
           <h3>Biohybrid Neural Interface</h3>
-          <p>A chronic neural interface whose tissue-facing surface is a population of iPSC-derived neurons held in a conductive hydrogel, so that the job of integrating with living tissue is separated from the job of reading a signal. Submitted to the D.E.S.I.G.N. for BioE3 Challenge, Cycle 9, registration BDC9010901.</p>
-          <p>Written as a hypothesis rather than a claim: it names its five principal unknowns, signal fidelity, synaptic integration, graft survival, tumorigenicity and immunogenicity, and states the combination-product regulatory runway, rather than assuming any of them away. The architecture is being rebuilt against the primary literature, and the current version should be read as a question rather than a design.</p>
+          <p>A chronic neural interface whose tissue-facing surface is a population of iPSC-derived neurons held in a conductive hydrogel, separating biological integration from signal readout. Submitted to the D.E.S.I.G.N. for BioE3 Challenge, Cycle 9 (registration BDC9010901). Written as a hypothesis with five named unknowns: signal fidelity, synaptic integration, graft survival, tumorigenicity, and immunogenicity.</p>
         </div>
       </article>
 
-      <article class="entry">
+      <article class="entry" data-cat="research">
         <div class="rail">
-          <span class="chip c-live">In progress</span>
-          <span class="when">2026</span>
+          <span class="chip c-spec">Spec / Phase 0</span>
+          <span class="when">December 2026</span>
         </div>
         <div class="field">
-          <h3>A university campus as a closed loop</h3>
-          <p>An independent redesign of a land-grant university campus as a self-sustaining resource system, worked through a simulated committee of specialist roles and an agent-based model of the campus itself. The interesting part is not the simulation but the constraint: every proposal has to close a loop rather than create a new external dependency.</p>
+          <h3>Dynamic Ternary Neural Networks</h3>
+          <p>Exploring inference-time discrete ternary weight transitions in <code>&#123;-1, 0, +1&#125;</code> (Preserve, Suppress, Reverse, Reactivation) for adaptive routing and finite-state tracking. Designed a falsification-first Phase 0 benchmark on 3-node parity and S<sub>3</sub> permutation tasks comparing discrete transition operators against fast-weight memory.</p>
         </div>
       </article>
 
-      <article class="entry">
+      <article class="entry" data-cat="systems">
         <div class="rail">
-          <span class="chip c-parked">Parked</span>
+          <span class="chip c-spec">Spec</span>
+          <span class="when">December 2026</span>
+        </div>
+        <div class="field">
+          <h3>Personal Weight Engine (PWE)</h3>
+          <p>Architecture and 220-story MVP engineering specification for a standalone, user-owned weight artifact evolved nightly from daily speech and typing streams with offline sleep-cycle consolidation, intent-prediction evals, and persona-drift/PII-leakage gating. Specification only—no trained pipeline or benchmark results yet.</p>
+        </div>
+      </article>
+
+      <article class="entry" data-cat="systems">
+        <div class="rail">
+          <span class="chip c-live">Active eval</span>
+          <span class="when">December 2026</span>
+        </div>
+        <div class="field">
+          <h3>VoxLect / Lambadi Language-Identification Evaluation</h3>
+          <p>Evaluating <code>voxlect-indic-lid-mms-lid-256</code> (23 published Indic labels) for low-resource Lambadi speech recognition. Verified Lambadi is absent from the published 23-label set; confusion-matrix testing on real Lambadi audio remains open.</p>
+        </div>
+      </article>
+
+      <article class="entry" data-cat="hardware">
+        <div class="rail">
+          <span class="chip c-live">Active lab</span>
+          <span class="when">November 2026</span>
+        </div>
+        <div class="field">
+          <h3>Nano vs. Macro Ferrous Sulfate Mushroom Biofortification</h3>
+          <p>Active wet-lab biotechnology experiment comparing nano and macro FeSO<sub>4</sub> treatments in water and PVA substrates for oyster mushroom nutrient uptake, tracking polydispersity index (PDI), particle size, absorbance, and refractive index.</p>
+        </div>
+      </article>
+
+      <article class="entry" data-cat="systems">
+        <div class="rail">
+          <span class="chip c-live">Active build</span>
+          <span class="when">December 2026</span>
+        </div>
+        <div class="field">
+          <h3>Aravind &mdash; Modular Film Production Control Plane</h3>
+          <p>Shot-based cinematic reconstruction control plane separating assets, scene metadata, continuity states, and cloud render jobs (test target: 80-second clip, Shot S14 60 frames at 24 fps / 1080p). Control-plane schemas and local/cloud adapters built; final render not yet completed.</p>
+        </div>
+      </article>
+
+      <article class="entry" data-cat="campus">
+        <div class="rail">
+          <span class="chip c-parked">In progress / Parked</span>
           <span class="when">2026</span>
         </div>
         <div class="field">
-          <h3>Drug and nutrition interaction mapping</h3>
-          <p>A concept for mapping dietary bioactives against drug mechanisms for an Indian patient population, with methotrexate in rheumatoid arthritis as the reference case. Worked out to technical depth and then set down. Listed because it is not dead, only waiting.</p>
+          <h3>Closed-Loop University Campus &amp; Drug&ndash;Nutrition Mapping</h3>
+          <p><b>Closed-loop campus:</b> Redesigning a land-grant university campus as a self-sustaining resource system under a strict constraint—every proposal must close a loop rather than add an external dependency. <b>Drug&ndash;nutrition mapping (parked):</b> Mapping dietary bioactives against drug mechanisms for an Indian patient population (methotrexate in rheumatoid arthritis as reference case).</p>
         </div>
       </article>
 
     </div>
   </section>
 
+  <!-- PILLAR 01B: VIPLAVA TARA (THE CONCENTRATED LITERARY CORE) -->
+  <section id="viplavatara">
+    <div class="pillar-head">
+      <span class="pillar-num">Pillar 01B &middot; Viplava Tara</span>
+      <a class="eyebrow" href="viplavatara/index.html">Open Full Archive &rarr;</a>
+    </div>
+    <div class="sechead">
+      <h2>Viplava Tara &mdash; Telugu &amp; English Writings</h2>
+      <p class="note">Concentrated literary work. Handwritten manuscripts are rendered directly as transparent ink on the page alongside typed editions.</p>
+    </div>
+
+    <div class="vt-grid">
+      <a class="vt-card" href="viplavatara/padava/index.html">
+        <span class="chip c-live">Handwritten + Typed</span>
+        <span class="telugu-title">పడవ (Padava)</span>
+        <p>Telangana Telugu short story told from the perspective of an ordinary wooden ferry crossing a split river. Read in original blue-ink handwriting or switch to typed Telugu.</p>
+      </a>
+
+      <a class="vt-card" href="viplavatara/viplavam/index.html">
+        <span class="chip c-done">Typed Telugu</span>
+        <span class="telugu-title">విప్లవం (Viplavam)</span>
+        <p>A one-page Telugu meditation on impermanence, inherited answers, and why reading books is not enough to believe them.</p>
+      </a>
+
+      <a class="vt-card" href="viplavatara/story-of-an-angel/index.html">
+        <span class="chip c-done">English Short Story</span>
+        <span class="telugu-title" style="font-family:var(--serif)">Story of an Angel</span>
+        <p>Short parable written under the Viplava Tara archive: on walking through the dark forest when you cannot see how close the edge already is.</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- WRITING / ESSAYS (CANONICAL SOURCE OF TRUTH FOR X / LINKEDIN) -->
+  <section id="writing">
+    <div class="pillar-head">
+      <span class="pillar-num">Dispatches &amp; Essays</span>
+      <a class="eyebrow" href="writing/index.html">All Essays &rarr;</a>
+    </div>
+    <div class="sechead">
+      <h2>Writing</h2>
+      <p class="note">Published here first as the permanent source of truth; LinkedIn and X link back here.</p>
+    </div>
+    <div class="note-card">
+      <span class="eyebrow">Next up</span>
+      <h3>Essay #1 &mdash; Ready to publish</h3>
+      <p>The `/writing/` publishing template is live with Open Graph preview cards for LinkedIn and X. Drop your first essay in and push.</p>
+    </div>
+  </section>
+
+  <!-- HOW THE WORK IS DONE -->
   <section>
+    <div class="pillar-head">
+      <span class="pillar-num">Method</span>
+      <span class="eyebrow">Audit Rules</span>
+    </div>
     <div class="sechead">
       <h2>How the work is done</h2>
       <p class="note">Three habits that are the actual method, and the reason any of the above can be checked by someone else.</p>
@@ -190,7 +342,7 @@
     <div class="method">
       <div class="m-row">
         <span class="n">01</span>
-        <p><b>Claims are frozen before they are defended.</b> Every statement a document makes goes into a fixed set, each one mapped to the script and the artefact that produce its number. A claim the checks do not support is withdrawn, not softened. Seven of twenty went that way in the reanalysis.</p>
+        <p><b>Claims are frozen before they are defended.</b> Every statement a document makes goes into a fixed set, mapped to the script and artefact that produce its number. A claim the checks do not support is withdrawn, not softened.</p>
       </div>
       <div class="m-row">
         <span class="n">02</span>
@@ -198,43 +350,84 @@
       </div>
       <div class="m-row">
         <span class="n">03</span>
-        <p><b>Numbers are recovered, not quoted.</b> Where a paper prints a curve but never releases the values behind it, the numbers are read back off the figure, normalised, and refitted on a common basis, so that studies which plotted differently can be compared directly. Papers most people treat as un-reusable are reusable this way.</p>
+        <p><b>Numbers are recovered, not quoted.</b> Where a paper prints a curve without releasing the underlying values, the numbers are read back off the figure, normalised, and refitted on a common basis so studies can be compared directly.</p>
       </div>
     </div>
   </section>
 
+  <!-- OPEN PROBLEMS -->
   <section>
-    <div class="sechead">
-      <h2>Open problems</h2>
-      <p class="note">Things currently unresolved, published here in that state on purpose.</p>
+    <div class="pillar-head">
+      <span class="pillar-num">Open Problems</span>
+      <span class="eyebrow">Unresolved on Purpose</span>
     </div>
     <div class="notes">
       <div class="note-card">
         <h3>The optical arm is still empty</h3>
-        <p>The CO<sub>2</sub> argument holds for blood velocity: cerebral up, peripheral down, pressure flat. Two attempts to show the same contrast in an optical signal from open data, prefrontal NIRS under an orthostatic challenge and scanner pulse oximetry under breath-hold, both returned nulls. Closing it needs a recording made for the purpose: an optical sensor, a capnograph and inspired CO<sub>2</sub>, with the subject still.</p>
+        <p>The CO<sub>2</sub> contrast holds for blood velocity (cerebral up, peripheral down, pressure flat), but two open-data optical attempts returned nulls. Closing it needs a dedicated recording: optical sensor, capnograph, and inspired CO<sub>2</sub> with the subject still.</p>
       </div>
       <div class="note-card">
         <h3>The lead track is still a foreign body</h3>
-        <p>Moving the rigid electrode away from the tissue interface does not remove the rigid path that carries the signal out. A lead running to the dura reintroduces gliosis along its own length, and the submitted proposal states the wire without addressing what happens around it. Whether the gain at the tip survives the cost along the track is not something the design currently answers.</p>
+        <p>Moving the rigid electrode away from the tissue interface does not remove the rigid path carrying the signal out. Whether the gain at the tip survives gliosis along the lead track remains unanswered in the current biohybrid design.</p>
       </div>
       <div class="note-card">
-        <h3>What should the criterion be</h3>
-        <p>Showing that a reported count moves with an undeclared threshold does not say what the threshold ought to be, or who should decide it. The useful next question is whether a criterion can be derived from the recording itself rather than chosen, and what a field-wide convention would have to look like for cross-laboratory comparison to mean anything.</p>
+        <h3>What should the active-electrode criterion be</h3>
+        <p>Showing that a reported MEA count moves with an undeclared threshold does not specify what the threshold ought to be—or whether a criterion can be derived directly from the recording noise floor rather than chosen arbitrarily.</p>
       </div>
     </div>
   </section>
 
   <footer>
-    <p>Work is listed by its real state, and the states change. If something here is useful to you, or wrong, write and say so.</p>
-    <div class="contact">
-      <span>teerthasrirathodbanoth@gmail.com</span>
-      <a href="https://orcid.org/0009-0004-5193-3035">ORCID</a>
-      <a href="https://github.com/teerthasrirathod">GitHub</a>
-      <a href="https://www.linkedin.com/in/teertha-sri-rathod-banoth-7529a3343">LinkedIn</a>
-    </div>
-    <p>Last updated 1 October 2026.</p>
-  </footer>
-
+  <p>Canonical source of truth. Work is listed in its actual state, and the states change. If something here is useful to you, or wrong, write and say so.</p>
+  <div class="contact">
+    <a href="mailto:teerthasrirathodbanoth@gmail.com">teerthasrirathodbanoth@gmail.com</a>
+    <a href="https://orcid.org/0009-0004-5193-3035">ORCID</a>
+    <a href="https://github.com/teerthasrirathod">GitHub</a>
+    <a href="https://www.linkedin.com/in/teertha-sri-rathod-banoth-7529a3343">LinkedIn</a>
+    <a href="solve/index.html">Bring a Problem</a>
+  </div>
+  <p class="fineprint">Last updated 11 December 2026.</p>
+</footer>
 </div>
+
+<script>
+(function(){
+  const btns = document.querySelectorAll('.filter-btn');
+  const items = document.querySelectorAll('#work-entries .entry');
+  btns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      btns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      items.forEach(el => {
+        el.classList.toggle('hidden', f !== 'all' && el.dataset.cat !== f);
+      });
+    });
+  });
+})();
+</script>
+<script>
+(function(){
+  const root = document.documentElement;
+  const saved = localStorage.getItem('theme');
+  if (saved) root.setAttribute('data-theme', saved);
+  const btn = document.getElementById('theme-toggle');
+  if (!btn) return;
+  function sync() {
+    const isDark = root.getAttribute('data-theme') === 'dark' ||
+      (!root.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
+    btn.textContent = isDark ? 'Light' : 'Dark';
+  }
+  sync();
+  btn.addEventListener('click', function(){
+    const isDark = root.getAttribute('data-theme') === 'dark' ||
+      (!root.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
+    const next = isDark ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+    sync();
+  });
+})();
+</script>
 </body>
 </html>
