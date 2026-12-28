@@ -9,9 +9,9 @@
   <meta property="og:image" content="https://pantnagar-io.github.io/Campus-App/app/og-poster.jpg">
   <script>if (location.hostname === "pantnagar-io.github.io" && location.hash.length < 2 && !document.referrer.includes("/app/")) location.replace("app/" + location.search);</script>
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>GBPUAT Campus 3D</title>
+  <title>Pantnagar Campus in 3D</title>
   <link rel="icon" href="data:,">
-  <meta name="description" content="Street-level 3D digital twin of the G.B. Pant University campus, Pantnagar: every mapped and detected building, roads, water, trees and block-by-block counts. Built with Rust and Three.js, works offline.">
+  <meta name="description" content="The campus in 3D, part of the Pantnagar Campus App: walk the streets, fly over every building, visit the shops and try an idea before spending on it. Made by students, works offline.">
   <style>
     :root {
       --ink: #17201a; --ink-2: #3f4b42; --ink-3: #556158;
@@ -520,7 +520,7 @@
 
   <header id="topbar" class="chrome">
     <div class="mark" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg></div>
-    <div class="brand"><b>GBPUAT Campus 3D</b><span>Pantnagar · Nagla + Phoolbag · street-level twin</span></div>
+    <div class="brand"><b>Pantnagar Campus in 3D</b><span>Nagla and Phoolbag · part of the Campus App</span></div>
     <button class="icon-btn" id="panel-btn" aria-label="Show or hide the panel" aria-pressed="true"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   </header>
 
@@ -721,7 +721,7 @@
     </div>
   </div>
 
-  <div id="loading"><div class="box"><div class="mark"><svg class="i" viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg></div><b>GBPUAT Campus 3D</b><div id="load-bar"><i></i></div><div id="load-text">Loading</div></div></div>
+  <div id="loading"><div class="box"><div class="mark"><svg class="i" viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg></div><b>Pantnagar Campus in 3D</b><div id="load-bar"><i></i></div><div id="load-text">Loading</div></div></div>
 
   <script>
 console.warn('Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation'),
@@ -744,7 +744,7 @@ window.CAMPUS_IMG = {"lc":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA74AAAM
 
 </script>
   <script>
-/* GBPUAT Campus 3D - street-level viewer.
+/* The campus in 3D, part of the Pantnagar Campus App: street-level viewer.
    Data: window.CAMPUS (twin build, Rust) and window.CAMPUS_IMG. Rendering: Three.js r160, no
    shadows or post-processing; detail is generated near the camera and dropped with distance. */
 (async function () {
