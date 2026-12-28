@@ -1,0 +1,53 @@
+# Copies the published Pantnagar Campus App from Pantnagar-io/Campus-App (branch gh-pages) into gbpuat-pantnagar-digital-twin/,
+# so that old links, QR codes and installed apps get the same version. Needs no secret.
+# Why and how: https://github.com/Pantnagar-io/Campus-App/blob/main/docs/publishing.md
+name: campus-app
+
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: campus-app
+
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      FROM: https://github.com/Pantnagar-io/Campus-App.git
+      FOLDER: gbpuat-pantnagar-digital-twin
+      LIVE: https://teerthasrirathod.github.io/gbpuat-pantnagar-digital-twin
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the published site and check that it is whole
+        run: |
+          git clone -q --depth 1 --branch gh-pages "$FROM" "$RUNNER_TEMP/new"
+          for f in index.html app/index.html app/sw.js tuktuk/index.html privacy.html terms.html delete-account.html; do
+            [ -s "$RUNNER_TEMP/new/$f" ] || { echo "::error::$f is missing or empty, nothing was copied"; exit 1; }
+          done
+      - name: Copy it when something changed
+        id: copy
+        run: |
+          rm -rf "$FOLDER"
+          mkdir "$FOLDER"
+          git -C "$RUNNER_TEMP/new" archive HEAD | tar -x -C "$FOLDER"
+          rm -f "$FOLDER/.nojekyll"
+          git add -A -f "$FOLDER"
+          if git diff --cached --quiet; then echo "Already the same version"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Pantnagar Campus app: $(git -C "$RUNNER_TEMP/new" log -1 --format=%s)"
+          git push -q
+          echo "changed=yes" >> "$GITHUB_OUTPUT"
+      - name: Wait until the older address shows it
+        if: steps.copy.outputs.changed == 'yes'
+        run: |
+          for i in $(seq 1 30); do
+            sleep 20
+            if curl -fsS "$LIVE/app/sw.js?$GITHUB_RUN_ID-$i" | cmp -s - "$FOLDER/app/sw.js"; then echo "Live"; exit 0; fi
+          done
+          echo "::error::Copied, but the older address still shows the old version after 10 minutes"
+          exit 1
