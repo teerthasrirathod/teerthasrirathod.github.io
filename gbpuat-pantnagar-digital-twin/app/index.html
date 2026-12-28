@@ -33,10 +33,10 @@
 
 </script>
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Pantnagar Campus">
+  <meta property="og:title" content="Pantnagar Campus App">
   <meta property="og:description" content="One app for Pantnagar: exam dates, study, no dues, market and tuk-tuk. Made by students, not an official university service.">
-  <meta property="og:url" content="https://teerthasrirathod.github.io/gbpuat-pantnagar-digital-twin/app/">
-  <meta property="og:image" content="https://teerthasrirathod.github.io/gbpuat-pantnagar-digital-twin/app/og-poster.jpg">
+  <meta property="og:url" content="https://pantnagar-io.github.io/Campus-App/">
+  <meta property="og:image" content="https://pantnagar-io.github.io/Campus-App/app/og-poster.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
@@ -963,8 +963,8 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
 
 </script>
   <script>
-/* Pantnagar Campus app: storage and calculations, without any DOM code, so tools/app.test.mjs can run it in Node.
-   Everything here stays in this browser. Nothing is sent to a server or to the university. */
+/* Pantnagar Campus App: records kept on this phone, and calculations. No DOM code, so tools/app.test.mjs can run it in Node.
+   Nothing in this file is sent anywhere. What is shared (account, messages, groups, market) goes through cloud.js. See docs/app.md. */
 (() => {
   "use strict";
   const A = (window.CampusApp = window.CampusApp || {});
@@ -1129,8 +1129,8 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
   <script>
 /* My groups: one place for a student's class, department, college, lab, hostel and societies. This file is the model, without
    any DOM code: who a person is, which groups that puts them in, and which rooms each level may open. The screens are in app.js.
-   TRIAL: everything is on one phone, so the levels here only SHOW how access will work. Real protection needs sign-in and rules
-   enforced by a server; hiding a room in the page protects nothing. See docs/groups.md. */
+   DESIGN, not the live groups: those are in hub.js and the database. The levels here show, on one phone, how wardens, heads and
+   residents could share one roof. Hiding a room in the page protects nothing; that needs rules in the database. See docs/groups.md. */
 (() => {
   "use strict";
   const A = (window.CampusApp = window.CampusApp || {});
@@ -1574,7 +1574,7 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
 (() => {
   "use strict";
   const A = (window.CampusApp = window.CampusApp || {}), R = Math.PI / 180, LAT = 29.022, LNG = 79.49, HOUR = 36e5, IST = 5.5 * HOUR, KEY = "pantnagar-weather";
-  const FILE = "https://raw.githubusercontent.com/teerthasrirathod/gbpuat-pantnagar-digital-twin/weather-data/latest.json";
+  const FILE = "https://raw.githubusercontent.com/Pantnagar-io/Campus-App/weather-data/latest.json";
   const KEEP = ["temperature_2m", "relative_humidity_2m", "precipitation", "weather_code", "cloud_cover", "visibility", "wind_speed_10m", "wind_direction_10m"];
   const OM = `https://api.open-meteo.com/v1/forecast?latitude=29.0205&longitude=79.4935&timezone=Asia/Kolkata&past_days=1&forecast_days=3&wind_speed_unit=kmh&hourly=${KEEP}`;
   const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
@@ -1863,7 +1863,7 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
 </script>
   <script>
 /* Campus market: a skill, a product or a service that someone on campus offers. The model, without DOM code.
-   No server yet: an offer is kept on the phone that wrote it and reaches others inside a link. The app takes no money. */
+   Offers are shared through cloud.js; without sign-in they stay on the phone and travel inside a link. The app takes no money. */
 (() => {
   "use strict";
   const A = (window.CampusApp = window.CampusApp || {});
@@ -1917,7 +1917,7 @@ window.CAMPUS_OUTLINES = {
 </script>
   <script>
 /* Study for exams: course outlines, a topic map, flashcards and a pace until the exam. The model, without DOM code.
-   There is no server: an outline is typed or pasted on one phone and travels to another inside a link. */
+   A person's own outline stays on the phone and can travel inside a link. Outlines given to everyone go through quiz.js and cloud.js. */
 (() => {
   "use strict";
   const A = (window.CampusApp = window.CampusApp || {});
@@ -5407,7 +5407,8 @@ window.CAMPUS_SERVICES = (() => {
 
 </script>
   <script>
-/* Pantnagar Campus app: the screens. Calculations and storage are in logic.js; the map comes from ../tuktuk. */
+/* Pantnagar Campus App, a digital university: the screens. Calculations and records on the phone are in logic.js, the server in
+   cloud.js; the map comes from ../tuktuk. How the files fit together: docs/app.md. Why it exists: docs/vision.md. */
 (() => {
   "use strict";
   const A = window.CampusApp, app = document.getElementById("app"), $ = (s, r = app) => r.querySelector(s);

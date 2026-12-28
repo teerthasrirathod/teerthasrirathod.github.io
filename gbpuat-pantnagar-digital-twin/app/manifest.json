@@ -81,6 +81,10 @@
     {
       "platform": "webapp",
       "url": "https://teerthasrirathod.github.io/gbpuat-pantnagar-digital-twin/app/manifest.json"
+    },
+    {
+      "platform": "webapp",
+      "url": "https://pantnagar-io.github.io/Campus-App/app/manifest.json"
     }
   ],
   "prefer_related_applications": false
