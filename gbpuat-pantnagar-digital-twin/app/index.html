@@ -2645,6 +2645,61 @@ window.CAMPUS_GUIDES = {"AACN306":{"source":"From the printed course outline, De
 
 </script>
   <script>
+/* The barcode on a student card (Code 128): it holds the ID number. Read here, on the phone, from the photo; nothing is sent.
+   Our own small reader, because iPhones have none built in. Without DOM code: it gets grey pixels and gives { text, dir }, where
+   `dir` is the number of quarter turns, clockwise, that put the card upright. */
+(() => {
+  "use strict";
+  const A = (window.CampusApp = window.CampusApp || {});
+  const BARS = "212222222122222221121223121322131222122213122312132212221213221312231212112232122132122231113222123122123221223211221132221231213212223112312131311222321122321221312212322112322211212123212321232121111323131123131321112313132113132311211313231113231311112133112331132131113123113321133121313121211331231131213113213311213131311123311321331121312113312311332111314111221411431111111224111422121124121421141122141221112214112412122114122411142112142211241211221114413111241112134111111242121142121241114212124112124211411212421112421211212141214121412121111143111341131141114113114311411113411311113141114131311141411131211412211214211232".match(/\d{6}/g).map((p) => [...p].map(Number)), STOP = [2, 3, 3, 1, 1, 1, 2];
+  // How far six (or seven) measured widths are from a pattern, in modules. Bars print fatter or thinner than gaps, so edge to edge counts too.
+  const off = (r, i, p, unit) => { let s = 0, e = 0; for (let k = 0; k < p.length; k++) { s += Math.abs(r[i + k] / unit - p[k]); if (k + 1 < p.length) e += Math.abs((r[i + k] + r[i + k + 1]) / unit - p[k] - p[k + 1]); } return s * 0.35 + e; };
+  const sum = (r, i, n) => { let s = 0; for (let k = 0; k < n; k++) s += r[i + k]; return s; };
+  const best = (r, i, from, to) => { const u = sum(r, i, 6) / 11; let b = -1, d = 2.6; for (let c = from; c < to; c++) { const x = off(r, i, BARS[c], u); if (x < d) { d = x; b = c; } } return b; };
+  // `runs`: widths of dark and light, one after the other; `dark`: is the first one dark?
+  A.code128 = (runs, dark) => {
+    for (let i = dark ? 0 : 1; i + 19 < runs.length; i += 2) {
+      const unit = sum(runs, i, 6) / 11; if (i && runs[i - 1] < unit * 4) continue; const start = best(runs, i, 103, 106); if (start < 0) continue;
+      const codes = [start]; let j = i + 6, end = false;
+      while (j + 6 < runs.length && codes.length < 24) {
+        if (off(runs, j, STOP, sum(runs, j, 7) / 13) < 2.6 && Math.abs(sum(runs, j, 7) / 13 / unit - 1) < 0.4) { end = true; break; }
+        const c = best(runs, j, 0, 103); if (c < 0) break; codes.push(c); j += 6;
+      }
+      if (!end || codes.length < 3) continue; const check = codes.pop(); if (codes.reduce((s, c, k) => s + c * (k || 1), 0) % 103 !== check) continue;
+      let set = "ABC"[codes[0] - 103], out = "", shift = false;
+      for (const c of codes.slice(1)) {
+        if (set === "C") { if (c < 100) out += String(c).padStart(2, "0"); else if (c === 100) set = "B"; else if (c === 101) set = "A"; continue; }
+        const now = shift ? (set === "A" ? "B" : "A") : set; shift = false;
+        if (c < 96) out += now === "A" && c > 63 ? "" : String.fromCharCode(c + 32); else if (c === 98) shift = true; else if (c === 99) set = "C"; else if (c === 100 && set === "A") set = "B"; else if (c === 101 && set === "B") set = "A";
+      }
+      if (out) return out;
+    }
+    return "";
+  };
+  // Many thin lines across the picture, straight and slightly tilted. The light is judged around each point, so shadows do not matter.
+  A.findBarcode = (px, w, h) => {
+    const line = (at, n) => {
+      const v = new Float32Array(n), s = new Float32Array(n + 1); for (let i = 0; i < n; i++) { v[i] = at(i); s[i + 1] = s[i] + v[i]; }
+      const R = Math.max(14, Math.round(n / 28)), runs = []; let on = null, len = 0, first = false;
+      for (let i = 0; i < n; i++) { const a = Math.max(0, i - R), b = Math.min(n, i + R + 1), d = v[i] < (s[b] - s[a]) / (b - a) * 0.88; if (d === on) len++; else { if (on === null) first = d; else runs.push(len); on = d; len = 1; } } runs.push(len);
+      return [runs, first];
+    };
+    const LINES = 90, back = (runs, first) => [runs.slice().reverse(), runs.length % 2 ? first : !first];
+    for (const tilt of [0, 0.06, -0.06, 0.13, -0.13]) for (const side of h > w ? [1, 0] : [0, 1]) {
+      const n = side ? h : w, m = side ? w : h;
+      for (let k = 1; k < LINES; k++) {
+        // from the middle outwards
+        const mid = LINES / 2 + (k % 2 ? 1 : -1) * Math.ceil(k / 2) / 1, c = mid / LINES * m, at = (i) => { const o = c + (i - n / 2) * tilt; let t = 0; for (let q = -1; q < 2; q++) { const y = Math.max(0, Math.min(m - 1, Math.round(o + q))); t += side ? px[i * w + y] : px[y * w + i]; } return t / 3; };
+        if (mid <= 0 || mid >= LINES) continue; const [runs, first] = line(at, n); if (runs.length < 25) continue;
+        const a = A.code128(runs, first); if (a) return { text: a, dir: side ? 3 : 0 }; const z = A.code128(...back(runs, first)); if (z) return { text: z, dir: side ? 1 : 2 };
+      }
+    }
+    return null;
+  };
+})();
+
+</script>
+  <script>
 /* Photo or PDF -> text, on the phone itself. A PDF gives its own text; a photo, or a scanned PDF, is read with Tesseract.
    The libraries (campus/app/read/) are loaded only when a file is chosen. */
 (() => {
@@ -2701,17 +2756,28 @@ window.CAMPUS_GUIDES = {"AACN306":{"source":"From the printed course outline, De
     state.say = say;
     return A.photoText((await state.worker.recognize(canvas, { rotateAuto: true })).data.text);
   }
-  // A student card: read here, on the phone, in up to three ways until number, name and university are found. Gives back what was found, never the picture.
+  const turn = (img, w, h, dir, size, max) => {
+    const k = Math.min(max, size / Math.max(w, h)), W = Math.round(w * k), H = Math.round(h * k), c = document.createElement("canvas"); c.width = dir % 2 ? H : W; c.height = dir % 2 ? W : H;
+    const g = c.getContext("2d", { willReadFrequently: true }); g.imageSmoothingQuality = "high"; g.translate(c.width / 2, c.height / 2); g.rotate(dir * Math.PI / 2); g.drawImage(img, -W / 2, -H / 2, W, H); return c;
+  };
+  // A student card, read here on the phone. First the barcode: it holds the number and shows which way up the card is (a wide card is
+  // mostly photographed with the phone held upright, so it lies on its side). Then the words, until number, name and card are sure.
+  // Without a barcode a small copy is read in each direction: only the right one gives the card's own labels. Gives back what was
+  // found, never the picture.
   A.readCard = async (file, num, name, say) => {
-    const img = await loadImage(file), w = img.width || img.naturalWidth, h = img.height || img.naturalHeight, state = {}; let text = "";
-    const plain = () => { const k = Math.min(3, 1800 / Math.max(w, h)), c = document.createElement("canvas"); c.width = Math.round(w * k); c.height = Math.round(h * k); const g = c.getContext("2d"); g.imageSmoothingQuality = "high"; g.drawImage(img, 0, 0, c.width, c.height); return c; };
+    const img = await loadImage(file), w = img.width || img.naturalWidth, h = img.height || img.naturalHeight, state = {}; let text = "", done = 0, top = 0, bar = null;
+    for (const size of [1500, 2400, 900]) { const c = turn(img, w, h, 0, size, 1.6), d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data, g = new Uint8Array(c.width * c.height); for (let i = 0; i < g.length; i++) g[i] = (d[i * 4] * 77 + d[i * 4 + 1] * 151 + d[i * 4 + 2] * 28) >> 8; bar = A.findBarcode(g, c.width, c.height); if (bar && /^\d{4,7}$/.test(bar.text)) break; bar = null; }
+    const fits = () => A.cardFits(text, num, name, bar ? bar.text : "");
+    const read = async (c, mode, part) => { state.say = (p) => { top = Math.max(top, done + p * part); say(Math.min(1, top)); }; await state.worker.setParameters({ tessedit_pageseg_mode: mode }); const t = (await state.worker.recognize(c, { rotateAuto: true })).data.text; done += part; state.say(0); text += "\n" + t; return t; };
     try {
-      for (const [i, [make, mode]] of [[plain, "11"], [() => flatten(img, w, h), "6"], [() => flatten(img, w, h), "11"]].entries()) {
-        const c = make(); if (!state.worker) await ocr(state, Object.assign(document.createElement("canvas"), { width: 40, height: 40 }), () => {}).catch(() => {});
-        state.say = (p) => say((i + p) / 3); await state.worker.setParameters({ tessedit_pageseg_mode: mode });
-        text += "\n" + (await state.worker.recognize(c, { rotateAuto: true })).data.text; const r = A.cardFits(text, num, name); if (r.ok) return r;
+      await ocr(state, Object.assign(document.createElement("canvas"), { width: 40, height: 40 }), () => {}).catch(() => {}); if (!state.worker) throw new Error("offline");
+      let dirs = bar ? [bar.dir] : [];
+      if (!bar) { const seen = []; for (const dir of h > w ? [3, 1, 0, 2] : [0, 2, 3, 1]) { const n = A.cardLabels(await read(turn(img, w, h, dir, 1200, 1), "11", 0.08)); seen.push([dir, n]); if (fits().ok) return fits(); if (n > 2) break; } dirs = seen.sort((a, b) => b[1] - a[1]).slice(0, 2).map((x) => x[0]); done = Math.max(done, 0.32); }
+      for (const [n, dir] of dirs.entries()) {
+        const big = turn(img, w, h, dir, 1800, 3), ways = [[() => big, "11"], [() => flatten(big, big.width, big.height), "6"], [() => flatten(big, big.width, big.height), "11"]];
+        for (const [make, mode] of n ? ways.slice(0, 1) : ways) { await read(make(), mode, bar ? 0.33 : 0.17); if (fits().ok) return fits(); }
       }
-      return A.cardFits(text, num, name);
+      return fits();
     } finally { if (state.worker) await state.worker.terminate(); }
   };
   const loadImage = async (f) => { try { return await createImageBitmap(f, { imageOrientation: "from-image" }); } catch { const i = new Image(); i.src = URL.createObjectURL(f); await i.decode(); return i; } };
@@ -4922,13 +4988,17 @@ window.CAMPUS_SERVICES = (() => {
   A.batches = (now = new Date()) => { const s = A.sessionOf(now); return [s, s - 1, s - 2, s - 3, s - 4]; };
   A.studentNo = (s) => { const t = String(s || "").replace(/@.*$/, "").replace(/\D/g, ""); return /^\d{4,7}$/.test(t) ? t : ""; };
 
-  // What the phone read on the card against what the student typed. One wrong letter in a name is forgiven, a wrong digit is not.
-  A.cardFits = (text, num, name) => {
+  // What the phone read on the card against what the student typed. One wrong letter in a name is forgiven, a wrong digit is not. `bar` is what the barcode says.
+  A.cardFits = (text, num, name, bar = "") => {
     const t = String(text || "").toLowerCase(), words = t.split(/[^a-z]+/).filter((w) => w.length > 2), near = (a, b) => { if (a === b) return true; if (a.length < 5 || Math.abs(a.length - b.length) > 1) return false; let i = 0, j = 0, d = 0; while (i < a.length && j < b.length) { if (a[i] === b[j]) { i++; j++; continue; } if (++d > 1) return false; if (a.length >= b.length) i++; if (b.length >= a.length) j++; } return d + (a.length - i) + (b.length - j) <= 1; };
     const digits = t.replace(/(\d)[oO](?=\d|\b)/g, "$10").replace(/(\d)[lI|](?=\d|\b)/g, "$11").match(/\d+/g) || [], mine = String(name || "").toLowerCase().split(/[^a-z]+/).filter((w) => w.length > 2 && !/^(kumari?|singh|sri|devi)$/.test(w));
     const r = { num: digits.includes(String(num)), name: mine.length ? mine.some((a) => words.some((b) => near(a, b))) : false, uni: ["pantnagar", "pant", "ballabh", "university", "agriculture", "technology"].filter((a) => words.some((b) => near(a, b))).length >= 2 };
+    // The barcode holds the number, so it proves both the number and that this is a card. Without it, the university's name or the
+    // printed labels of the card do: a dark or shiny corner must not keep anybody out.
+    const code = String(bar || "").replace(/\D/g, ""); r.bar = code; if (code) r.num = code === String(num); r.uni = r.uni || !!code || A.cardLabels(t) >= 3;
     return { ...r, ok: r.num && r.name && r.uni };
   };
+  A.cardLabels = (text) => { const l = String(text).toLowerCase(); return ["father", "programme", "blood", "admission", "permanent", "address", "telephone", "signature", "registrar", "agriculture", "technology", "pantnagar", "uttarakhand", "university"].filter((x) => l.includes(x)).length; };
 
   // Who usually lives where, as told by students on 26 December 2026. Only a suggestion: the student chooses.
   const UG = /^(B\.|Diploma)/, isUG = (p) => UG.test(p.degree || "") || p.degree === "Other";
@@ -4966,7 +5036,7 @@ window.CAMPUS_SERVICES = (() => {
       if (here() !== at) return;
       const halls = open.filter((g) => g.kind === "hostel").sort((a, b) => a.name.localeCompare(b.name)), st = { blob: null, file: null, tries: 0, hostel: was ? was.hostel : "" }, mail = /@gbpuat/.test((C.session && C.session.email) || "") ? A.studentNo(C.session.email) : "", years = A.batches(), first = was ? was.joined : A.joinedIn(p.year);
       const note = was ? { waiting: `<div class="note"><b>Not checked yet.</b> ${was.inside ? "Your card will be checked." : `${esc(was.hostel_name)} opens when ${phone ? "the person who looks after it says yes" : was.sex === "f" ? "the woman who looks after it has checked your card" : "the team has checked your card"}.`}</div>`, ok: `<div class="note"><b>Checked ✓</b> ${esc(was.hostel_name)}. You can change your hostel here.</div>`, no: `<div class="note"><b>Please send it again.</b> ${esc(was.why || "The card did not match.")}</div>` }[was.state] : "";
-      page("Student ID", `${note || "<p>Once, for your hostel group. It keeps women's hostels to women, men's hostels to men, and strangers out of both.</p>"}<form class="idf"><label>Student ID number<input name="num" inputmode="numeric" maxlength="12" required autocomplete="off" placeholder="On your card" value="${esc(was ? was.num : mail)}"></label>${radio("joined", "Which batch? <small>The year you joined</small>", years.map((y) => [y, y]), first, "five")}<label class="latt"><input type="checkbox" name="lateral"${was && was.lateral_entry ? " checked" : ""}><span>I came by lateral entry</span></label>${radio("sex", "I am a", [["f", "Woman"], ["m", "Man"]], was ? was.sex : "", "two2")}<div data-halls></div><p class="lab">Photo of your ID card</p><label class="drop idcard"><span data-prev>${A.UI.camera}<b>${was && was.state === "ok" ? "Only needed if your details changed" : "Take a photo of your card"}</b><small>Your name, photo, course and number must be seen.<br>Cover your birthday, address and phone number.</small></span><input type="file" accept="image/*" data-photo aria-label="Photo of your ID card"></label><p class="warn1">${phone ? "Checked by itself on your phone. No person looks at it, and the photo is not sent to us." : A.WARN.card}</p>${phone ? "<div data-read></div>" : ""}<p class="err" role="alert"></p><button class="btn main">${was ? "Save" : "Send for checking"}</button></form>${phone ? `<p class="dim">${A.UI.lock.replace("<svg", '<svg class="lk"')}We keep only your number, batch and hostel, to keep strangers out. <b>You can delete them yourself, here, any time after your account is created.</b> Your number is never shown to other students. This is not an official university check. You can skip it and use everything else.</p>` : ""}<p class="dim"${phone ? " hidden" : ""}>${A.UI.lock.replace("<svg", '<svg class="lk"')}A woman's card is opened only by the woman who looks after that hostel's group, a man's card only by the team of this app. It is deleted as soon as it is checked, and you can delete it yourself here at any time. Your number is never shown to others. This is not an official university check. You can skip it and use everything else.</p>`, "#groups");
+      page("Student ID", `${note || "<p>Once, for your hostel group. It keeps women's hostels to women, men's hostels to men, and strangers out of both.</p>"}<form class="idf"><label>Student ID number<input name="num" inputmode="numeric" maxlength="12" required autocomplete="off" placeholder="On your card" value="${esc(was ? was.num : mail)}"></label>${radio("joined", "Which batch? <small>The year you joined</small>", years.map((y) => [y, y]), first, "five")}<label class="latt"><input type="checkbox" name="lateral"${was && was.lateral_entry ? " checked" : ""}><span>I came by lateral entry</span></label>${radio("sex", "I am a", [["f", "Woman"], ["m", "Man"]], was ? was.sex : "", "two2")}<div data-halls></div><p class="lab">Photo of your ID card</p><label class="drop idcard"><span data-prev>${A.UI.camera}<b>${was && was.state === "ok" ? "Only needed if your details changed" : "Take a photo of your card"}</b><small>Your name, photo, course and number must be seen.<br>The barcode helps. You may cover your birthday, address and phone number.</small></span><input type="file" accept="image/*" data-photo aria-label="Photo of your ID card"></label><p class="warn1">${phone ? "Checked by itself on your phone. No person looks at it, and the photo is not sent to us." : A.WARN.card}</p>${phone ? "<div data-read></div>" : ""}<p class="err" role="alert"></p><button class="btn main">${was ? "Save" : "Send for checking"}</button></form>${phone ? `<p class="dim">${A.UI.lock.replace("<svg", '<svg class="lk"')}We keep only your number, batch and hostel, to keep strangers out. <b>You can delete them yourself, here, any time after your account is created.</b> Your number is never shown to other students. This is not an official university check. You can skip it and use everything else.</p>` : ""}<p class="dim"${phone ? " hidden" : ""}>${A.UI.lock.replace("<svg", '<svg class="lk"')}A woman's card is opened only by the woman who looks after that hostel's group, a man's card only by the team of this app. It is deleted as soon as it is checked, and you can delete it yourself here at any time. Your number is never shown to others. This is not an official university check. You can skip it and use everything else.</p>`, "#groups");
       // The photo belongs to the student: gone with two taps, any time.
       if (was && phone) {
         const el = document.createElement("div"); el.className = "cardgone"; el.innerHTML = was.num ? `<span><b>Your ID details</b><small>${was.state === "ok" ? "Your hostel group stays open without them." : "If you delete them, your request is taken back."}</small></span><button type="button" class="btn stop" data-gone>Delete</button>` : "<span><b>Your ID details are deleted ✓</b><small>Your hostel group stays open.</small></span>"; $("form.idf").before(el);
@@ -4997,7 +5067,7 @@ window.CAMPUS_SERVICES = (() => {
           b.textContent = "Reading your card…"; const box = $("[data-read]"); box.innerHTML = '<div class="readbar"><i></i></div>';
           A.readCard(st.file, num, p.name, (n) => { const i = box.querySelector("i"); if (i) i.style.width = Math.round(6 + n * 94) + "%"; }).then((r) => {
             if (here() !== at) return; box.innerHTML = ""; if (r.ok) { send(true); return; } st.tries++; b.disabled = false; b.textContent = "Read it again";
-            box.innerHTML = `<div class="note"><b>The card could not be matched.</b><ul class="fits">${[[r.num, `Number ${num}`], [r.name, "Your name, as in your account"], [r.uni, "The university's name"]].map(([y, t]) => `<li>${y ? "✓" : "✗"} ${esc(t)}</li>`).join("")}</ul>Take it again in good light, flat and close. ${r.name ? "" : 'Is your name in the app the same as on the card? <a href="#me/edit">Change it</a>. '}</div>${st.tries > 1 ? '<button type="button" class="btn wide" data-anyway>Ask without the card</button><p class="warn1">Somebody who looks after your hostel decides, by your name and number.</p>' : ""}`;
+            box.innerHTML = `<div class="note"><b>The card could not be matched.</b><ul class="fits">${[[r.num, `Number ${num}`], [r.name, "Your name, as in your account"], [r.uni, "A student card of this university"]].map(([y, t]) => `<li>${y ? "✓" : "✗"} ${esc(t)}</li>`).join("")}</ul>${r.bar && !r.num ? `The barcode on this card says <b>${esc(r.bar)}</b>. Is the number above right? ` : "Take it again in good light, flat and close. "}${r.name ? "" : 'Is your name in the app the same as on the card? <a href="#me/edit">Change it</a>. '}</div>${st.tries > 1 ? '<button type="button" class="btn wide" data-anyway>Ask without the card</button><p class="warn1">Somebody who looks after your hostel decides, by your name and number.</p>' : ""}`;
             const w = box.querySelector("[data-anyway]"); if (w) w.onclick = () => { w.disabled = true; send(false); };
           }).catch(() => { box.innerHTML = ""; b.disabled = false; b.textContent = "Try again"; $(".err").textContent = "The reader could not start. Check your internet and try again."; });
           return "";
