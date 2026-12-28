@@ -2897,15 +2897,20 @@ window.CAMPUS_SERVICES = (() => {
     C.profile = r[0]; write(WHO, C.profile);
   };
   C.signOut = async () => { await C.push.off().catch(() => {}); try { await call("/auth/v1/logout?scope=local", { method: "POST" }); } catch { /* gone anyway */ } C.forget(); };
+  // Every file goes before the account does: afterwards nobody is left who may delete them. So a box that cannot be emptied stops it, and the person can try again.
+  C.BOXES = ["cards", "offers", "study", "talk", "chat"];
+  C.emptyBox = async (box) => {
+    for (let gone = new Set(); ;) {
+      const l = (await call(`/storage/v1/object/list/${box}`, { method: "POST", body: { prefix: C.uid(), limit: 1000 } }).catch((e) => { if (/bucket not found/i.test(e.message)) return []; throw e; })) || [];   // a database without this box yet
+      if (!l.length) return;
+      if (l.some((f) => gone.has(f.name))) throw new Error("files are still there");
+      gone = new Set(l.map((f) => f.name));
+      await call(`/storage/v1/object/${box}`, { method: "DELETE", body: { prefixes: l.map((f) => `${C.uid()}/${f.name}`) } });
+    }
+  };
   C.deleteMe = async () => {
+    for (const box of C.BOXES) await C.emptyBox(box);
     await C.push.off().catch(() => {});
-    const list = await call("/storage/v1/object/list/offers", { method: "POST", body: { prefix: C.uid(), limit: 1000 } });
-    if (list && list.length) await call("/storage/v1/object/offers", { method: "DELETE", body: { prefixes: list.map((f) => `${C.uid()}/${f.name}`) } });
-    const study = await call("/storage/v1/object/list/study", { method: "POST", body: { prefix: C.uid(), limit: 1000 } }).catch(() => []);
-    if (study && study.length) await call("/storage/v1/object/study", { method: "DELETE", body: { prefixes: study.map((f) => `${C.uid()}/${f.name}`) } });
-    await uncard("");
-    const mine = await call("/storage/v1/object/list/talk", { method: "POST", body: { prefix: C.uid(), limit: 1000 } }).catch(() => []);
-    if (mine && mine.length) await call("/storage/v1/object/talk", { method: "DELETE", body: { prefixes: mine.map((f) => `${C.uid()}/${f.name}`) } });
     await call("/rest/v1/rpc/delete_me", { method: "POST", body: {} }); C.forget();
   };
 
