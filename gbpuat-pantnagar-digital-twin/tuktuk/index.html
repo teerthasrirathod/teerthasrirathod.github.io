@@ -85,6 +85,8 @@
     const toLL = (x, z) => [LAT0 - z / M_LAT, LON0 + x / M_LON];
     const [W, S, E, N] = D.meta.bbox;
     const inside = (lat, lng) => lat >= S && lat <= N && lng >= W && lng <= E;
+    // Surely outside: a position that is only exact to `acc` metres must be further away than that.
+    const outside = (lat, lng, acc = 0) => { const a = (acc || 0) / M_LAT, b = (acc || 0) / M_LON; return lat < S - a || lat > N + a || lng < W - b || lng > E + b; };
 
     // --- Road graph (copied, so a plan being drawn in "Try an idea" never changes it) ---
     const GN = D.graph.nodes.slice(), GE = D.graph.edges.slice(), roads = D.roads.slice();
@@ -194,7 +196,7 @@
       return name || "Campus road";
     }
     const headingOf = (x0, z0, x1, z1) => ((Math.atan2(x1 - x0, -(z1 - z0)) * 180) / Math.PI + 360) % 360;
-    return { D, GN, GE, len, adj, roads, drivable, toXZ, toLL, inside, nearestRoad, distancesFrom, places, popular, placeName, route, headingOf };
+    return { D, GN, GE, len, adj, roads, drivable, toXZ, toLL, inside, outside, nearestRoad, distancesFrom, places, popular, placeName, route, headingOf };
   };
 
   // Minutes to arrive, from road distance. Tuk-tuks here do 10 to 28 km/h; a parked one is assumed to do 15.
@@ -260,9 +262,9 @@
       if (!/^https:\/\/[^/]+$|^http:\/\/localhost(:\d+)?$/.test(url) || !key || secret(key)) throw fail("failed");
       return (cfg = { url, key });
     };
-    // { status, body }. Throws `offline` when no answer came, also after 10 seconds.
-    const post = async (path, body, token) => {
-      const c = await settings(), stop = new AbortController(), t = wait(() => stop.abort(), 10000);
+    // { status, body }. Throws `offline` when no answer came, also after `ms`.
+    const post = async (path, body, token, ms = 10000) => {
+      const c = await settings(), stop = new AbortController(), t = wait(() => stop.abort(), ms);
       try {
         const r = await web(c.url + path, { method: "POST", signal: stop.signal, headers: { apikey: c.key, Authorization: "Bearer " + (token || c.key), "Content-Type": "application/json" }, body: JSON.stringify(body) }), text = await r.text();
         let v = null; try { v = text ? JSON.parse(text) : null; } catch { /* not JSON: a page of a hotspot, or the service is down */ if (r.ok) throw fail("offline"); }
@@ -282,10 +284,10 @@
       write(v); return v;
     })().finally(() => { renewing = null; }));
     const session = async () => { const s = read(); if (!s) throw fail("login"); return s.until - now() > 60000 ? s : renew(s); };
-    const rpc = async (name, args = {}) => {
-      let s = await session(), r = await post("/rest/v1/rpc/ride_" + name, args, s.access);
+    const rpc = async (name, args = {}, ms) => {
+      let s = await session(), r = await post("/rest/v1/rpc/ride_" + name, args, s.access, ms);
       // The phone's clock may be wrong, so the server's word about the token counts.
-      if (r.status === 401) { const cur = read(); s = cur && cur.access !== s.access ? cur : await renew(s); r = await post("/rest/v1/rpc/ride_" + name, args, s.access); }
+      if (r.status === 401) { const cur = read(); s = cur && cur.access !== s.access ? cur : await renew(s); r = await post("/rest/v1/rpc/ride_" + name, args, s.access, ms); }
       if (r.status === 401) throw fail("login");
       if (r.status === 429 || r.status >= 500 && !(r.body && /^ride:/.test(r.body.message))) throw fail("offline");
       if (r.status >= 300) throw fail((/^ride:(\w+)$/.exec((r.body && r.body.message) || "") || [])[1] || "failed");
@@ -320,11 +322,11 @@
         clock(v.now); const t = Date.parse(v.now); if (t < seen) return pick(local(v));   // an older answer that came late
         seen = t; state = pick(local(v)); live = true; bad = 0; tell(); return state;
       };
-      const plan = () => { unwait(timer); if (!heard.size) return; const s = bad ? Math.min(20, 2 ** bad) : pace(state); if (s) timer = wait(quiet, s * 1000); };
+      const plan = () => { unwait(timer); if (!heard.size) return; const p = pace(state), s = bad ? Math.min(p && p <= PACE.duty ? 5 : 20, 2 ** bad) : p; if (s) timer = wait(quiet, s * 1000); };
       const ask = () => {
         if (busy) return busy;
         unwait(timer);
-        busy = (async () => { try { return take(await rpc(...name())); } catch (e) {
+        busy = (async () => { try { const p = pace(state), [what, args] = name(); return take(await rpc(what, args, p && p <= PACE.duty ? 6000 : 10000)); } catch (e) {
           bad = Math.min(bad + 1, 6); live = false; const cur = read();
           if (e.code === "login" || !cur || (uid && cur.uid !== uid)) { clear(); uid = ""; state = pick({}); bad = 6; }   // nobody is logged in: nothing of the last person stays on the screen
           tell(); throw e;
@@ -389,10 +391,12 @@
       // Never fails. The position goes out at once when it is time, otherwise with the next question.
       here: async (p) => {
         const lat = n(p && p.lat, -90, 90), lng = n(p && p.lng, -180, 180); if (lat === null || lng === null) return;
-        const first = !spot; spot = { t: now(), v: { lat, lng, heading: n(p.heading, -360, 720), speed: n(p.speed, 0, 60) } };
+        const first = !spot || (!spot.v.lat && !spot.v.lng); spot = { t: now(), v: { lat, lng, heading: n(p.heading, -360, 720), speed: n(p.speed, 0, 60) } };
         const s = driver.state; if (hidden() || !read() || (s && !s.duty) || (!first && Math.abs(now() - sent) < (s ? beat(s) : PACE.duty) * 1000)) return;
         try { if (!s) await driver.ask(); if (driver.state.duty) await driver.ask(); } catch { /* the loop tries again */ }
       },
+      // The driver left the campus. The server hears only that, not where: 0, 0 is outside, so it forgets the last place and offers no rides.
+      away: async () => { const was = spot; spot = { t: now(), v: { lat: 0, lng: 0, heading: null, speed: null } }; const s = driver.state; if ((was && !was.v.lat && !was.v.lng) || hidden() || !read() || (s && !s.duty)) return; try { await driver.ask(); } catch { /* the loop tries again */ } },
       watchDriver: driver.watch,
       answer: (offer, yes) => D("answer", { offer, yes: !!yes }),
       arrived: async (id) => (await D("arrived", { ride: id })).ride,
@@ -832,7 +836,7 @@
     const once = () => new Promise((res, rej) => {
       const G = gps(); if (!G) { rej({ say: "This phone gives no position. Choose your place instead." }); return; }
       let best = null, over = false, w = null; const from = Date.now();
-      const end = (err) => { if (over || (!best && !err)) return; over = true; clearTimeout(t1); clearTimeout(t2); if (w != null) G.clearWatch(w); if (!best) { rej(err); return; } const { latitude: lat, longitude: lng, accuracy: acc } = best.coords; if (!geo.inside(lat, lng)) { rej({ say: "You are outside Pantnagar. Choose where the ride starts." }); return; } const [x, z] = geo.toXZ(lat, lng); res({ x, z, acc }); };
+      const end = (err) => { if (over || (!best && !err)) return; over = true; clearTimeout(t1); clearTimeout(t2); if (w != null) G.clearWatch(w); if (!best) { rej(err); return; } const { latitude: lat, longitude: lng, accuracy: acc } = best.coords; if (geo.outside(lat, lng, acc)) { rej({ out: true, say: "You are outside Pantnagar. Choose where on the campus the ride starts." }); return; } if (!geo.inside(lat, lng)) { rej({ say: "Your phone does not know exactly where you are. Choose your place instead." }); return; } const [x, z] = geo.toXZ(lat, lng); res({ x, z, acc }); };
       const t1 = setTimeout(() => { if (best && best.coords.accuracy <= 150) end(); }, 4000), t2 = setTimeout(() => end({ say: "Your phone could not find its position. Choose your place instead." }), 12000);
       const got = (p) => { if (over) return; if (!best || p.coords.accuracy <= best.coords.accuracy) best = p; const a = best.coords.accuracy; if (a <= 50 || (a <= 150 && Date.now() - from > 4000)) end(); }, bad = (e) => { if (e.code === 1 || e.code === 2) { if (e.code === 1) best = null; end({ no: true, say: "Your position is still off. Choose your place instead." }); } };
       w = G.watchPosition(got, bad, { enableHighAccuracy: true, timeout: 12000, maximumAge: 15000 });
@@ -933,7 +937,7 @@
       const recent = (kept.get("places") || []).slice(0, 2);
       if (!signed()) { u.draw("login", `<h2>Get a tuk-tuk</h2><p>Say where to. The nearest free driver comes to you.</p><a class="tt-big" href="../app/#home">Log in</a><p class="tt-cash">${CASH}</p><div class="tt-foot"><button data-a="driver" lang="hi">ड्राइवर? / Driver?</button></div>`, acts); return; }
       if (S.closed) { u.draw("closed", `<h2>Tuk-tuk booking is not open yet</h2><p>Drivers can already sign up. When it opens, you say where to, and the nearest free one comes to you.</p><p class="tt-cash">${CASH}</p><div class="tt-act"><button data-a="look">Check again</button></div><div class="tt-foot"><button data-a="driver" lang="hi">ड्राइवर? / Driver?</button></div>`, acts); return; }
-      u.draw("home" + JSON.stringify([recent, S.from || S.mine]), `<button class="tt-where" data-a="where">${I.find}Where to?<i>${I.clock}Now</i></button><ul class="tt-rows">${recent.map((p, i) => row("r" + i, I.clock, p.name, "", far(...u.xz(p)))).join("")}${geo.popular.filter((p) => !recent.some((q) => q.name === p.name)).slice(0, 3 - Math.min(2, recent.length)).map((p) => row("p" + geo.popular.indexOf(p), I.place, p.label, p.label === p.name ? "" : p.name, far(p.x, p.z))).join("")}</ul><div class="tt-foot"><p class="tt-free"><i></i><span data-free></span></p><button data-a="driver" lang="hi">ड्राइवर? / Driver?</button></div>`,
+      u.draw("home" + !!S.out + JSON.stringify([recent, S.from || S.mine]), `${S.out ? '<p class="tt-cash" style="margin-top:0 !important"><b>You are outside Pantnagar.</b> Rides run only on the campus. You can still book one from a place there.</p>' : ""}<button class="tt-where" data-a="where">${I.find}Where to?<i>${I.clock}Now</i></button><ul class="tt-rows">${recent.map((p, i) => row("r" + i, I.clock, p.name, "", far(...u.xz(p)))).join("")}${geo.popular.filter((p) => !recent.some((q) => q.name === p.name)).slice(0, 3 - Math.min(2, recent.length)).map((p) => row("p" + geo.popular.indexOf(p), I.place, p.label, p.label === p.name ? "" : p.name, far(p.x, p.z))).join("")}</ul><div class="tt-foot"><p class="tt-free"><i></i><span data-free></span></p><button data-a="driver" lang="hi">ड्राइवर? / Driver?</button></div>`,
         { ...acts, ...Object.fromEntries(recent.map((p, i) => ["r" + i, () => goTo(p)])), ...Object.fromEntries(geo.popular.map((p, i) => ["p" + i, () => goTo(u.place(p.x, p.z, p.name))])) });
     }
     function moveMap() {
@@ -950,7 +954,7 @@
       if (st === "searching") u.draw(k, `<h2>Looking for a tuk-tuk</h2><div class="tt-look"><i></i></div><p><b>${esc(r.from.name)} → ${esc(r.to.name)}</b></p><p class="dim">The nearest free driver is asked first, then the next. This takes up to 3 minutes. <span data-since></span></p><div class="tt-quiet"><button class="stop" data-a="stop">Cancel</button></div>`, acts);
       else if (st === "accepted") u.draw(k, `<h2><span data-pick></span><small data-away></small></h2>${plate(r)}<div class="tt-more">${driver(r)}${code(r)}${help(true)}</div>`, acts);
       else if (st === "arrived") u.draw(k, `<h2>Your tuk-tuk is here<small>Check the number, then get in.</small></h2>${plate(r)}${code(r, true)}<div class="tt-more">${driver(r)}${help(true)}</div>`, acts);
-      else if (st === "riding") u.draw(k, `<h2><span data-eta></span><small>${esc(r.to.name)}</small></h2><div class="tt-bar2" role="progressbar" aria-label="How far the ride is" aria-valuemin="0" aria-valuemax="100"><i></i></div><div class="tt-more">${driver(r, true)}<p class="tt-cash">${CASH}</p><div class="tt-act" data-late hidden><button data-a="over">We are there</button></div>${help()}</div>`, acts);
+      else if (st === "riding") u.draw(k, `<h2><span data-eta></span><small data-on>${esc(r.to.name)}</small></h2><div class="tt-bar2" role="progressbar" aria-label="How far the ride is" aria-valuemin="0" aria-valuemax="100"><i></i></div><div class="tt-more">${driver(r, true)}<p class="tt-cash">${CASH}</p><div class="tt-act" data-late hidden><button data-a="over">We are there</button></div>${help()}</div>`, acts);
       else if (st === "done") { u.draw(k, `<h2>You are there</h2><p class="tt-cash">${CASH}</p><h3 style="text-align:center">How was the ride${r.driver ? " with " + esc(first(r.driver.name)) : ""}?</h3><div class="tt-stars"></div><button class="tt-big" data-a="rate">Done</button>${help()}`, acts); const b = u.$(".tt-stars"); if (b && !b.children.length) u.stars(b, (n) => { S.stars = n; }); }
       else if (st === "nobody") u.draw(k, `<h2>No driver took the ride</h2><p>Nobody is free just now. You can ask again, or start from a busier place, such as a market or a gate.</p><button class="tt-big" data-a="again">Ask again</button><div class="tt-act"><button data-a="change">Change places</button><button data-a="close">Close</button></div>`, acts);
       else if (st === "cancelled") { const who = r.cancelled_by, by = who && who !== "student"; u.draw(k, `<h2>${who === "driver" ? "The driver cancelled" : who === "team" ? "The team ended this ride" : who === "time" ? "The ride did not start" : "Ride cancelled"}</h2>${by && r.why ? `<p class="tt-cash" lang="hi">${esc(r.why)}</p>` : ""}<p>${who === "time" ? "Nothing happened for an hour, so it was closed. You pay nothing." : by ? "Sorry. You pay nothing. Ask again and the next driver is asked." : "You pay nothing."}</p>${by ? '<button class="tt-big" data-a="again">Ask again</button>' : ""}<div class="tt-act">${by ? '<button data-a="report">Report a problem</button>' : ""}<button data-a="close">Close</button></div>`, acts); }
@@ -990,15 +994,16 @@
       const c = car();
       if (["accepted", "arrived", "riding"].includes(r.state)) {
         if (c) {
-          const [x, z] = u.xz(c), age = c.at ? (now - Date.parse(c.at)) / 1000 : 0, d = u.road(c, goal(r)), old = age > 45;
+          const [x, z] = u.xz(c), age = c.at ? (now - Date.parse(c.at)) / 1000 : 0, d = u.road(c, goal(r)), old = age > 45, mute = age > 15 && S.live, gap = agoText(age).replace(" ago", "");
           u.mark("car", { kind: "tuk", cls: old ? "old" : "mine", x, z, heading: c.heading, ms: 4500, tag: old ? "Last seen " + agoText(age) : r.driver.tag });
           const min = TT.etaMin(d, 0);
           u.text("[data-pick]", old ? "Pick-up soon" : d < 60 ? "Pick-up now" : `Pick-up in ${min} min`);
-          u.text("[data-away]", old ? `No new position for ${agoText(age).replace(" ago", "")}` : `${TT.metres(d)} away`);
+          u.text("[data-away]", !S.live ? "Last known position" : mute ? `No signal from the driver's phone for ${gap}. Your ride goes on.` : `${TT.metres(d)} away`);
           u.text("[data-eta]", old ? "On the way" : d < 60 ? "Arriving now" : "Arrival " + new Date(now + min * 60e3).toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" }));
+          u.text("[data-on]", S.live && mute ? `No signal from the driver's phone for ${gap}. Your ride goes on.` : r.to.name);
           const bar = u.$(".tt-bar2"); if (bar) { const v = Math.max(3, Math.min(100, Math.round(100 * (1 - d / Math.max(1, S.whole || d))))); bar.firstChild.style.width = v + "%"; bar.setAttribute("aria-valuenow", v); }
           const step = Math.round(x / 40) + "," + Math.round(z / 40); if (S.at !== step) { S.at = step; follow(); }
-        } else { u.mark("car", null); u.text("[data-pick]", "Pick-up soon"); u.text("[data-eta]", "On the way"); u.text("[data-away]", "Waiting for the driver's position"); }
+        } else { u.mark("car", null); u.text("[data-pick]", "Pick-up soon"); u.text("[data-eta]", "On the way"); u.text("[data-on]", S.live ? "No signal from the driver's phone. Your ride goes on." : r.to.name); u.text("[data-away]", S.live ? "No signal from the driver's phone. Your ride goes on." : "Last known position"); }
       }
     }
     const netLine = () => u.net(navigator.onLine !== false && S.live ? "" : inRide() ? "No internet. This is the last we know. Your ride goes on." : "No internet. You can ask when it is back.");
@@ -1011,9 +1016,10 @@
     // --- Doing things ---
     const me = (p) => u.mark("me", { kind: "me", x: p.x, z: p.z, tag: "You" });
     async function locate(quiet) {
-      const p = await u.locate(quiet); if (S.gone) return null;
-      me(p); S.rough = p.acc > 150 ? Math.round(p.acc / 50) * 50 : 0; S.mine = p;
-      if (!S.rough) S.from = u.place(p.x, p.z, "", true);
+      let p; try { p = await u.locate(quiet); } catch (e) { if (e.out && !S.gone) { if (S.from && S.from === S.auto) S.from = null; S.out = true; S.mine = null; u.mark("me", null); } throw e; }
+      if (S.gone) return null;
+      S.out = false; me(p); S.rough = p.acc > 150 ? Math.round(p.acc / 50) * 50 : 0; S.mine = p;
+      if (!S.rough) S.from = S.auto = u.place(p.x, p.z, "", true);
       return p;
     }
     const startMap = (which) => { edit = which; const p = which === "from" ? S.from || S.mine : S.to, xz = p ? (p.lat ? u.xz(p) : [p.x, p.z]) : [-330, -250]; S.step = "map"; show(); u.layout(); map.focus({ x: xz[0], z: xz[1], dist: 520 }); paint(); };
@@ -1085,7 +1091,7 @@
     async function aim(quiet) {
       if (inRide()) { map.focus({ x: map.cam.x, z: map.cam.z }); if (car()) follow(); else { const [x, z] = u.xz(S.ride.from); map.focus({ x, z, dist: 900 }); } return; }
       if (quiet && (S.mine || (await u.gpsState()) !== "granted")) { if (S.mine && S.step === "home") map.focus({ x: S.mine.x, z: S.mine.z, dist: 1400 }); return; }
-      try { const p = await locate(quiet); if (!p) return; if (inRide()) { u.mark("me", null); return; } if (S.step === "check" && S.to) frame(); else map.focus({ x: p.x, z: p.z, dist: S.step === "map" ? 520 : 1400 }); if (S.step === "map") snap(); else if (S.step === "home") show(); } catch (e) { if (!quiet && e.say) u.toast(e.say); }
+      try { const p = await locate(quiet); if (!p) return; if (inRide()) { u.mark("me", null); return; } if (S.step === "check" && S.to) frame(); else map.focus({ x: p.x, z: p.z, dist: S.step === "map" ? 520 : 1400 }); if (S.step === "map") snap(); else if (S.step === "home") show(); } catch (e) { if (S.gone) return; if (e.out && S.step === "home" && !inRide()) show(); if (!quiet && e.say) u.toast(e.say); }
     }
 
     async function gate() { const ok = signed() ? await u.allowed() : null; if (S.gone || ok == null) return; if (S.closed !== !ok) { S.closed = !ok; if (S.closed) { S.step = "home"; u.unmark("free"); } if (S.known) show(); if (ok) nearby(); } }
@@ -1157,14 +1163,20 @@
       if (!on && watching) { watching.G.clearWatch(watching.id); watching = null; trail = null; S.fix = null; S.gps = ""; u.mark("car", null); }
       if (on && !u.gps()) S.gps = "none";
     }
+    // Being outside has a sheet of its own; the rest is one line.
+    const gps = (v) => { const other = (S.gps === "out") !== (v === "out"); S.gps = v; if (other) show(); else paint(); };
+    // Phones also say "off" for a moment when they change from one source to another: only believed when nothing comes for four seconds.
     async function bad(e) {
-      S.gps = e.code === 1 ? "no" : e.code === 2 ? "off" : S.fix && Date.now() - S.fix.t < 40e3 ? S.gps : "find"; paint();
+      if (e.code === 2 && Date.now() - (S.heard || 0) < 10e3) { const was = S.heard; setTimeout(() => { if (!S.gone && watching && S.heard === was) gps("off"); }, 4000); return; }
+      gps(e.code === 1 ? "no" : e.code === 2 ? "off" : S.gps === "out" || (S.fix && Date.now() - S.fix.t < 40e3) ? S.gps : "find");
       if (e.code === 1 && !asking && here()) { asking = true; const y = await u.gpsOff(); asking = false; if (watching) { watching.G.clearWatch(watching.id); watching = null; } if (y) work(); }
     }
     function fix(p) {
-      const { latitude: lat, longitude: lng, accuracy: acc, speed, heading } = p.coords, now = Date.now(), firstOne = !S.fix;
-      if (!geo.inside(lat, lng)) { S.gps = "out"; paint(); return; }
-      if (acc > 150) { if (!S.fix || now - S.fix.t > 20e3) { S.gps = "rough"; paint(); } return; }
+      const { latitude: lat, longitude: lng, accuracy: acc, speed, heading } = p.coords, now = Date.now(), firstOne = !S.fix; S.heard = now;
+      if (geo.outside(lat, lng, acc)) {   // nobody is sent to where the driver was before
+        S.fix = trail = null; u.mark("car", null); if (here()) R.away().catch(() => {}); gps("out"); return;
+      }
+      if (acc > 150 || !geo.inside(lat, lng)) { if (!S.fix || now - S.fix.t > 20e3) gps("rough"); return; }
       const [x, z] = geo.toXZ(lat, lng);
       // Phones give no heading at low speed: take it from the last point at least 8 m back, and keep it while standing still.
       let h = S.fix ? S.fix.heading : null, v = speed; if (!trail) trail = { x, z, t: now };
@@ -1172,7 +1184,7 @@
       if (v == null) v = step >= 8 ? step / Math.max(1, (now - trail.t) / 1000) : S.fix ? S.fix.speed : 0;
       if (step >= 8) { h = geo.headingOf(trail.x, trail.z, x, z); trail = { x, z, t: now }; }
       if (heading != null && !Number.isNaN(heading) && v > 1.5) h = heading;
-      S.fix = { x, z, lat: +lat.toFixed(6), lng: +lng.toFixed(6), speed: Math.min(25, v || 0), heading: h == null ? null : Math.round(h), t: now }; S.gps = "ok";
+      S.fix = { x, z, lat: +lat.toFixed(6), lng: +lng.toFixed(6), speed: Math.min(25, v || 0), heading: h == null ? null : Math.round(h), t: now }; gps("ok");
       const r = geo.nearestRoad(x, z, 25, true); u.mark("car", { kind: "tuk", cls: "mine", x: r ? r.x : x, z: r ? r.z : z, heading: h, ms: 1200, tag: "आप / You" });
       if (firstOne) look(true); else if (!map.userMoved()) look();
       // rides.js sends it when it is time: every 5 to 8 seconds, only while this page is on the screen.
@@ -1210,7 +1222,8 @@
       if (S.duty && !here()) { clear(); u.draw("other", `<h2>${two("ड्यूटी दूसरे फ़ोन पर चालू है", "On duty on another phone")}</h2><p>एक समय में एक ही फ़ोन चलता है।<br>Only one phone can be on duty at a time.</p>${act("take", "इस फ़ोन पर चलाएँ", "Use this phone", "go")}`, acts); return; }
       if (inRide()) { ride(S.ride); paint(); return; }
       if (!box) { map.setRoute(null); u.unmark("car"); }
-      if (S.duty) u.draw("duty", `${strip}<h2>${two("सवारी का इंतज़ार", "Waiting for a ride")}</h2><div class="tt-look"><i></i></div><p><b>यह पेज खुला रखें। / Keep this page open.</b></p><div class="tt-more"><p style="margin-top:2px">बंद करने पर या दूसरा ऐप खोलने पर सवारी नहीं मिलेगी।<br>If you close it or open another app, you get no rides.</p></div><p class="err" data-awake hidden>स्क्रीन को खुद चालू रखें: फ़ोन की Settings, Display, Screen timeout।<br>This phone cannot keep the screen on by itself. Set a long screen timeout.</p><button class="tt-gps bad" data-a="sound" data-sound hidden style="margin:12px 0 0">घंटी के लिए एक बार दबाएँ / Tap once to hear the bell</button><div class="tt-quiet"><button class="stop" data-a="off">ड्यूटी बंद करें / Go off duty</button></div>`, acts);
+      if (S.duty && S.gps === "out") u.draw("out", `${strip}<h2>${two("आप पंतनगर से बाहर हैं", "You are outside Pantnagar")}</h2><p>यहाँ सवारी नहीं मिलेगी। कैंपस में लौटते ही सवारी अपने आप आने लगेगी।<br>No rides come here. They begin again by themselves when you are back on the campus.</p><div class="tt-quiet"><button data-a="off">ड्यूटी बंद करें / Go off duty</button></div>`, acts);
+      else if (S.duty) u.draw("duty", `${strip}<h2>${two("सवारी का इंतज़ार", "Waiting for a ride")}</h2><div class="tt-look"><i></i></div><p><b>यह पेज खुला रखें। / Keep this page open.</b></p><div class="tt-more"><p style="margin-top:2px">बंद करने पर या दूसरा ऐप खोलने पर सवारी नहीं मिलेगी।<br>If you close it or open another app, you get no rides.</p></div><p class="err" data-awake hidden>स्क्रीन को खुद चालू रखें: फ़ोन की Settings, Display, Screen timeout।<br>This phone cannot keep the screen on by itself. Set a long screen timeout.</p><button class="tt-gps bad" data-a="sound" data-sound hidden style="margin:12px 0 0">घंटी के लिए एक बार दबाएँ / Tap once to hear the bell</button><div class="tt-quiet"><button class="stop" data-a="off">ड्यूटी बंद करें / Go off duty</button></div>`, acts);
       else u.draw("off" + S.ended + !!S.closed, `${S.ended ? '<p class="tt-cash err" style="margin-top:0 !important">ड्यूटी बंद हो गई, क्योंकि जगह नहीं आ रही थी। / Duty ended because your position stopped.</p>' : ""}<div class="tt-who" style="margin:${S.ended ? "12px 0 0" : "0"}"><span><b>${esc(m.name)}</b></span><span class="tt-plate">${esc(m.tag)}</span></div>${S.closed ? '<p class="tt-cash">बुकिंग अभी शुरू नहीं हुई है। शुरू होने पर यहाँ हरा बटन आएगा।<br>Booking is not open yet. The green button comes here when it opens.</p>' : ""}<p><b>ड्यूटी पर यह पेज खुला रखें। / Keep this page open on duty.</b></p><p class="dim">छात्र नक्शे पर एक खाली टुक-टुक देखते हैं, बिना नाम के। नाम और नंबर उसी को दिखता है जिसकी सवारी आप लें।<br>Students see a free tuk-tuk on the map, without a name. Your name and number are shown only to the student whose ride you take.</p>${student}`, acts);
       paint();
     }
@@ -1270,12 +1283,13 @@
     }
 
     // --- Lines that change every second ---
-    const GPS = { ok: "जगह सही आ रही है / Position is good", find: "जगह खोज रहे हैं… / Looking for your position…", no: "लोकेशन की इजाज़त नहीं। यहाँ दबाएँ। / No permission for the position. Tap here.", off: "फ़ोन की लोकेशन बंद है। चालू करें। / Location is off on this phone. Switch it on.", rough: "जगह साफ़ नहीं। खुले आसमान के नीचे जाएँ। / Position not exact. Go under open sky.", out: "आप पंतनगर से बाहर हैं। / You are outside Pantnagar.", none: "इस फ़ोन में GPS नहीं है। / This phone has no GPS." };
+    const GPS = { ok: "जगह सही आ रही है / Position is good", find: "जगह खोज रहे हैं… / Looking for your position…", no: "लोकेशन की इजाज़त नहीं। यहाँ दबाएँ। / No permission for the position. Tap here.", off: "फ़ोन की लोकेशन बंद है। चालू करें। / Location is off on this phone. Switch it on.", rough: "जगह साफ़ नहीं। खुले आसमान के नीचे जाएँ। / Position not exact. Go under open sky.", out: "पंतनगर से बाहर / Outside Pantnagar", none: "इस फ़ोन में GPS नहीं है। / This phone has no GPS." };
     function paint() {
       if (S.gone) return;
       const old = S.fix && Date.now() - S.fix.t > 600e3 && S.gps === "ok", g = u.$(".tt-gps[data-a=gps]"); if (g) { const bad = !["ok", "find"].includes(S.gps) || !!old; g.classList.toggle("bad", bad); g.hidden = !bad && inRide(); u.text("[data-gps]", old ? "GPS रुक गया है। फ़ोन को खुले में रखें। / GPS has stopped." : GPS[S.gps] || GPS.find); }
       const a = u.$("[data-awake]"), s = u.$("[data-sound]"); if (a) a.hidden = S.awake; if (s) s.hidden = TT.sound.ready();
       top();
+      if (!S.fix) u.text("[data-far]", "…");
       const r = S.ride; if (!r || !S.fix || !["accepted", "riding"].includes(r.state)) return;
       const to = r.state === "riding" ? r.to : r.from, d = u.road(S.fix, to); u.text("[data-far]", d < 40 ? "यहीं / Here" : TT.metres(d));
       const at = Math.round(S.fix.x / 40) + "," + Math.round(S.fix.z / 40); if (S.at !== at) { S.at = at; map.setRoute(geo.route(S.fix.x, S.fix.z, ...u.xz(to)), u.xz(to)); }

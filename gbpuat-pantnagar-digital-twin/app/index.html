@@ -16,7 +16,7 @@
   "use strict";
   const A = (window.CampusApp = window.CampusApp || {});
   // Filled in by tools/app_site.mjs, which puts all files into one page: the version, and the line on which each file begins.
-  const VERSION = "c47f7726ed54", FILES = "crash.js:11,phone-size.js:110,qrcode.min.js:706,radarGeo.js:713,lightMap.js:858,rides.js:1003,logic.js:1216,groups.js:1380,ask.js:1451,who.js:1479,art.js:1593,icons.js:1689,heritage.js:1723,sky.js:1783,weather.js:1824,fx.js:2021,find.js:2044,market.js:2119,outlines.js:2153,study.js:2173,guides.js:2288,studio.js:2293,learn.js:2409,quiz.js:2562,syllabus.js:2760,mindmap.js:2857,barcode.js:2902,reader.js:2968,exams.js:3087,services.js:3091,cloud.js:3151,entry.js:3452,cloudui.js:3570,people.js:3874,surveys.js:4042,wanted.js:4137,talk.js:4230,cases.js:4449,gym.js:4519,player.js:4684,hub.js:4697,chat.js:4816,film.js:5038,safety.js:5073,shops.js:5128,usage.js:5394,ids.js:5434,rideowner.js:5607,team.js:5651,watch.js:5780,surprise-art.js:5872,surprise.js:6021,spread.js:6049,app.js:6157", KEY = "pantnagar-app:v1:crash", A_DAY = 10, CUT = "[...]";
+  const VERSION = "c208c8871483", FILES = "crash.js:11,phone-size.js:110,qrcode.min.js:706,radarGeo.js:713,lightMap.js:860,rides.js:1005,logic.js:1220,groups.js:1384,ask.js:1455,who.js:1483,art.js:1597,icons.js:1693,heritage.js:1727,sky.js:1787,weather.js:1828,fx.js:2025,find.js:2048,market.js:2123,outlines.js:2157,study.js:2177,guides.js:2292,studio.js:2297,learn.js:2413,quiz.js:2566,syllabus.js:2764,mindmap.js:2861,barcode.js:2906,reader.js:2972,exams.js:3091,services.js:3095,cloud.js:3155,entry.js:3456,cloudui.js:3574,people.js:3878,surveys.js:4046,wanted.js:4141,talk.js:4234,cases.js:4453,gym.js:4523,player.js:4688,hub.js:4701,chat.js:4820,film.js:5042,safety.js:5077,shops.js:5132,usage.js:5398,ids.js:5438,rideowner.js:5611,team.js:5655,watch.js:5784,surprise-art.js:5876,surprise.js:6025,spread.js:6053,app.js:6161", KEY = "pantnagar-app:v1:crash", A_DAY = 10, CUT = "[...]";
   A.version = /^[0-9a-f]{12}$/.test(VERSION) ? VERSION : "dev";
   const str = (f) => { try { const v = f(); return typeof v === "string" ? v : ""; } catch { return ""; } };
 
@@ -737,6 +737,8 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
     const toLL = (x, z) => [LAT0 - z / M_LAT, LON0 + x / M_LON];
     const [W, S, E, N] = D.meta.bbox;
     const inside = (lat, lng) => lat >= S && lat <= N && lng >= W && lng <= E;
+    // Surely outside: a position that is only exact to `acc` metres must be further away than that.
+    const outside = (lat, lng, acc = 0) => { const a = (acc || 0) / M_LAT, b = (acc || 0) / M_LON; return lat < S - a || lat > N + a || lng < W - b || lng > E + b; };
 
     // --- Road graph (copied, so a plan being drawn in "Try an idea" never changes it) ---
     const GN = D.graph.nodes.slice(), GE = D.graph.edges.slice(), roads = D.roads.slice();
@@ -846,7 +848,7 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
       return name || "Campus road";
     }
     const headingOf = (x0, z0, x1, z1) => ((Math.atan2(x1 - x0, -(z1 - z0)) * 180) / Math.PI + 360) % 360;
-    return { D, GN, GE, len, adj, roads, drivable, toXZ, toLL, inside, nearestRoad, distancesFrom, places, popular, placeName, route, headingOf };
+    return { D, GN, GE, len, adj, roads, drivable, toXZ, toLL, inside, outside, nearestRoad, distancesFrom, places, popular, placeName, route, headingOf };
   };
 
   // Minutes to arrive, from road distance. Tuk-tuks here do 10 to 28 km/h; a parked one is assumed to do 15.
@@ -1057,9 +1059,9 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
       if (!/^https:\/\/[^/]+$|^http:\/\/localhost(:\d+)?$/.test(url) || !key || secret(key)) throw fail("failed");
       return (cfg = { url, key });
     };
-    // { status, body }. Throws `offline` when no answer came, also after 10 seconds.
-    const post = async (path, body, token) => {
-      const c = await settings(), stop = new AbortController(), t = wait(() => stop.abort(), 10000);
+    // { status, body }. Throws `offline` when no answer came, also after `ms`.
+    const post = async (path, body, token, ms = 10000) => {
+      const c = await settings(), stop = new AbortController(), t = wait(() => stop.abort(), ms);
       try {
         const r = await web(c.url + path, { method: "POST", signal: stop.signal, headers: { apikey: c.key, Authorization: "Bearer " + (token || c.key), "Content-Type": "application/json" }, body: JSON.stringify(body) }), text = await r.text();
         let v = null; try { v = text ? JSON.parse(text) : null; } catch { /* not JSON: a page of a hotspot, or the service is down */ if (r.ok) throw fail("offline"); }
@@ -1079,10 +1081,10 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
       write(v); return v;
     })().finally(() => { renewing = null; }));
     const session = async () => { const s = read(); if (!s) throw fail("login"); return s.until - now() > 60000 ? s : renew(s); };
-    const rpc = async (name, args = {}) => {
-      let s = await session(), r = await post("/rest/v1/rpc/ride_" + name, args, s.access);
+    const rpc = async (name, args = {}, ms) => {
+      let s = await session(), r = await post("/rest/v1/rpc/ride_" + name, args, s.access, ms);
       // The phone's clock may be wrong, so the server's word about the token counts.
-      if (r.status === 401) { const cur = read(); s = cur && cur.access !== s.access ? cur : await renew(s); r = await post("/rest/v1/rpc/ride_" + name, args, s.access); }
+      if (r.status === 401) { const cur = read(); s = cur && cur.access !== s.access ? cur : await renew(s); r = await post("/rest/v1/rpc/ride_" + name, args, s.access, ms); }
       if (r.status === 401) throw fail("login");
       if (r.status === 429 || r.status >= 500 && !(r.body && /^ride:/.test(r.body.message))) throw fail("offline");
       if (r.status >= 300) throw fail((/^ride:(\w+)$/.exec((r.body && r.body.message) || "") || [])[1] || "failed");
@@ -1117,11 +1119,11 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
         clock(v.now); const t = Date.parse(v.now); if (t < seen) return pick(local(v));   // an older answer that came late
         seen = t; state = pick(local(v)); live = true; bad = 0; tell(); return state;
       };
-      const plan = () => { unwait(timer); if (!heard.size) return; const s = bad ? Math.min(20, 2 ** bad) : pace(state); if (s) timer = wait(quiet, s * 1000); };
+      const plan = () => { unwait(timer); if (!heard.size) return; const p = pace(state), s = bad ? Math.min(p && p <= PACE.duty ? 5 : 20, 2 ** bad) : p; if (s) timer = wait(quiet, s * 1000); };
       const ask = () => {
         if (busy) return busy;
         unwait(timer);
-        busy = (async () => { try { return take(await rpc(...name())); } catch (e) {
+        busy = (async () => { try { const p = pace(state), [what, args] = name(); return take(await rpc(what, args, p && p <= PACE.duty ? 6000 : 10000)); } catch (e) {
           bad = Math.min(bad + 1, 6); live = false; const cur = read();
           if (e.code === "login" || !cur || (uid && cur.uid !== uid)) { clear(); uid = ""; state = pick({}); bad = 6; }   // nobody is logged in: nothing of the last person stays on the screen
           tell(); throw e;
@@ -1186,10 +1188,12 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
       // Never fails. The position goes out at once when it is time, otherwise with the next question.
       here: async (p) => {
         const lat = n(p && p.lat, -90, 90), lng = n(p && p.lng, -180, 180); if (lat === null || lng === null) return;
-        const first = !spot; spot = { t: now(), v: { lat, lng, heading: n(p.heading, -360, 720), speed: n(p.speed, 0, 60) } };
+        const first = !spot || (!spot.v.lat && !spot.v.lng); spot = { t: now(), v: { lat, lng, heading: n(p.heading, -360, 720), speed: n(p.speed, 0, 60) } };
         const s = driver.state; if (hidden() || !read() || (s && !s.duty) || (!first && Math.abs(now() - sent) < (s ? beat(s) : PACE.duty) * 1000)) return;
         try { if (!s) await driver.ask(); if (driver.state.duty) await driver.ask(); } catch { /* the loop tries again */ }
       },
+      // The driver left the campus. The server hears only that, not where: 0, 0 is outside, so it forgets the last place and offers no rides.
+      away: async () => { const was = spot; spot = { t: now(), v: { lat: 0, lng: 0, heading: null, speed: null } }; const s = driver.state; if ((was && !was.v.lat && !was.v.lng) || hidden() || !read() || (s && !s.duty)) return; try { await driver.ask(); } catch { /* the loop tries again */ } },
       watchDriver: driver.watch,
       answer: (offer, yes) => D("answer", { offer, yes: !!yes }),
       arrived: async (id) => (await D("arrived", { ride: id })).ride,
