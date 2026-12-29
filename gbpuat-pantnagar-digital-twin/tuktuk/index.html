@@ -437,6 +437,8 @@
     };
   };
   TT.rides = TT.createRides();
+  // A driver's account is only for driving: it sees neither the student's side nor the rest of the app (campus/app/cloudui.js does the same there).
+  TT.onlyDrives = () => { try { const p = JSON.parse(localStorage.getItem("pantnagar-app:v1:profile")); return !!(p && p.year === "Driver" && !p.admin && localStorage.getItem(KEY)); } catch { return false; } };
 })();
 
 </script>
@@ -887,7 +889,7 @@
         if (role) role.stop();
         name = who; root.dataset.role = who; root.lang = who === "driver" ? "hi" : "en"; key = null; u.unmark(); map.setRoute(null); u.net(""); u.middlePin(false);
         TT.kept.set("role", who);
-        const d = who === "driver"; $("[data-past]").hidden = d; $("[data-pill]").hidden = $("[data-gap2]").hidden = !d; $("[data-pill]").textContent = "आज / Today"; u.strip(""); u.round("");
+        const d = who === "driver"; $("[data-past]").hidden = d; $("[data-pill]").hidden = $("[data-gap2]").hidden = !d; $("[data-pill]").textContent = "आज / Today"; $("[data-back]").style.visibility = d && TT.onlyDrives() ? "hidden" : ""; u.strip(""); u.round("");
         history.replaceState(history.state, "", "#" + who);
         map.focus({ x: -330, z: -250, dist: 2300 });
         role = TT.rides ? (who === "driver" ? TT.driverRide : TT.studentRide)(u, opt) : null;
@@ -1229,7 +1231,7 @@
     // A slide for the hand, and below it a plain button for those who cannot slide.
     const slide = (id, hi, en) => `<div class="tt-slide" data-slide="${id}" aria-hidden="true"><i>${I.go}</i><span>${hi}<small lang="en">${en}</small></span></div><div class="tt-foot" style="margin-bottom:0"><button data-a="${id}" aria-label="${hi} / ${en}">या यहाँ दबाएँ / or tap here</button></div>`;
     const strip = '<button class="tt-gps" data-a="gps"><i class="tt-dot"></i><span data-gps></span></button>';
-    const student = '<div class="tt-foot"><button data-a="student">छात्र हैं? / Student?</button></div>';
+    const student = TT.onlyDrives() ? '<div class="tt-foot"><button data-a="mine">मेरा खाता / My account</button></div>' : '<div class="tt-foot"><button data-a="student">छात्र हैं? / Student?</button></div>';
 
     function show() {
       if (S.gone) return;
@@ -1261,7 +1263,7 @@
     const PAPERS = [["licence", "ड्राइविंग लाइसेंस", "Driving licence"], ["registration", "गाड़ी के कागज़ (RC)", "Registration of the tuk-tuk"], ["insurance", "बीमा (इंश्योरेंस)", "Insurance"]], photos = {}, shown = {};
     function apply(m) {
       const old = m.state === "papers";
-      u.draw("apply" + m.state + (m.note || ""), `<h2>${old ? two("ड्यूटी से पहले 3 कागज़ भेजें", "Send 3 papers before you go on duty") : two("टुक-टुक चलाना शुरू करें", "Start driving")}</h2>${m.note ? `<p class="tt-cash">${esc(m.note)}</p>` : ""}${old ? "<p>अब हर ड्राइवर के कागज़ ज़रूरी हैं। टीम की हाँ के बाद ड्यूटी चालू होगी।<br>Every driver now needs them. You can go on duty after the team says yes.</p>" : ""}<label>आपका नाम, जैसे लाइसेंस पर है / Your name, as on the licence<input name="name" maxlength="40" autocomplete="name"></label><label>टुक-टुक नंबर / Tuk-tuk number<input name="tag" maxlength="14" autocomplete="off" autocapitalize="characters" placeholder="UK06 TA 1234"></label><h3>तीनों की साफ़ फ़ोटो / A clear photo of each</h3>${PAPERS.map(([k, hi, en]) => `<label class="tt-paper" data-p="${k}"><img alt="" hidden><span><b>${hi}</b><small lang="en">${en}</small></span><em data-w></em><input type="file" accept="image/*" name="${k}" aria-label="${hi} / ${en}"></label>`).join("")}<p class="err" role="alert" data-e></p>${act("apply", "मंज़ूरी के लिए भेजें", "Send for approval", "go")}<p>कागज़ सिर्फ़ ऐप का मालिक देखता है, छात्र नहीं। जब तक आप चलाते हैं, तब तक रखे जाते हैं। <a href="../privacy.html">प्राइवेसी</a><br>Only the owner of the app sees the papers, students do not. They are kept while you drive. Students see your first name and number once a ride is agreed. <a href="../privacy.html">Privacy</a></p>${student}`, acts);
+      u.draw("apply" + m.state + (m.note || ""), `<h2>${old ? two("ड्यूटी से पहले 3 कागज़ भेजें", "Send 3 papers before you go on duty") : two("टुक-टुक चलाना शुरू करें", "Start driving")}</h2>${m.note ? `<p class="tt-cash">${esc(m.note)}</p>` : ""}${old ? "<p>अब हर ड्राइवर के कागज़ ज़रूरी हैं। टीम की हाँ के बाद ड्यूटी चालू होगी।<br>Every driver now needs them. You can go on duty after the team says yes.</p>" : ""}<label>आपका नाम, जैसे लाइसेंस पर है / Your name, as on the licence<input name="name" maxlength="40" autocomplete="name"></label><label>टुक-टुक नंबर / Tuk-tuk number<input name="tag" maxlength="14" autocomplete="off" autocapitalize="characters" placeholder="UK06 TA 1234"></label><h3>तीनों की साफ़ फ़ोटो / A clear photo of each</h3>${PAPERS.map(([k, hi, en]) => `<label class="tt-paper" data-p="${k}"><img alt="" hidden><span><b>${hi}</b><small lang="en">${en}</small></span><em data-w></em><input type="file" accept="image/*" name="${k}" aria-label="${hi} / ${en}"></label>`).join("")}<p class="err" role="alert" data-e></p>${act("apply", "मंज़ूरी के लिए भेजें", "Send for approval", "go")}<p>कागज़ सिर्फ़ ऐप की टीम देखती है, छात्र नहीं। जब तक आप चलाते हैं, तब तक रखे जाते हैं। <a href="../privacy.html">प्राइवेसी</a><br>Only the team of the app sees the papers, students do not. They are kept while you drive. Students see your first name and number once a ride is agreed. <a href="../privacy.html">Privacy</a></p>${student}`, acts);
       const n = u.$("[name=name]"), t = u.$("[name=tag]"); if (!n || n.dataset.f) return;
       n.dataset.f = 1; n.value = m.name || kept.get("name") || ""; t.value = m.tag || opt.auto || kept.get("tag") || "";
       for (const [k] of PAPERS) {
@@ -1347,7 +1349,7 @@
     // --- Doing things ---
     const done = async () => { kept.set("closed-d", S.ride.id); S.routed = ""; S.at = ""; show(); look(true); };
     const acts = {
-      again: (b) => u.once(b, who), student: () => { location.hash = "#student"; }, on: (b) => u.once(b, () => duty(true)), off: (b) => u.once(b, () => duty(false)), take: (b) => u.once(b, () => duty(true)), sound: () => { TT.sound.beep(); setTimeout(paint, 200); },
+      again: (b) => u.once(b, who), student: () => { location.hash = "#student"; }, mine: () => { location.href = "../app/#me"; }, on: (b) => u.once(b, () => duty(true)), off: (b) => u.once(b, () => duty(false)), take: (b) => u.once(b, () => duty(true)), sound: () => { TT.sound.beep(); setTimeout(paint, 200); },
       gps: async () => { if (["no", "off"].includes(S.gps) && !asking) { asking = true; const y = await u.gpsOff(); asking = false; if (y) { if (watching) { watching.G.clearWatch(watching.id); watching = null; } work(); } } },
       apply: (b) => u.once(b, async () => { const n = u.$("[name=name]").value.trim(), t = u.$("[name=tag]").value.trim().toUpperCase().replace(/\s+/g, " "), e = u.$("[data-e]"); if ((n.match(/\p{L}/gu) || []).length < 3) { e.textContent = "अपना पूरा नाम लिखें। / Write your full name."; return; } if (!/^(?=.*\d)[A-Z0-9 -]{4,14}$/.test(t)) { e.textContent = "टुक-टुक का नंबर लिखें, जैसे UK06 TA 1234। / Write the number of the tuk-tuk."; return; } const gone = PAPERS.filter(([k]) => !photos[k]); if (gone.length) { e.textContent = `अभी बाकी है: ${gone.map((x) => x[1]).join(", ")} / Still missing: ${gone.map((x) => x[2].toLowerCase()).join(", ")}.`; return; } e.textContent = "भेज रहे हैं… / Sending…"; try { if (!(await u.grown(async () => { await R.apply({ name: n, tag: t, papers: photos }); return true; }))) return; } finally { e.textContent = ""; } kept.set("name", n); kept.set("tag", t); for (const [k] of PAPERS) { if (shown[k]) URL.revokeObjectURL(shown[k]); delete photos[k]; delete shown[k]; } await who(); }),
       arrived: (b) => u.once(b, () => R.arrived(S.ride.id)),
@@ -1380,7 +1382,7 @@
       if (TT.fake) TT.fake.geo(ui.map.geo);   // only in the preview (rideFake.js)
       let last = "student";
       try { last = JSON.parse(localStorage.getItem("tuktuk-role")) || last; } catch { /* first visit */ }
-      const go = () => { const h = TT.parseHash(location.hash) || { role: last === "driver" ? "driver" : "student" }; ui.open(h.role, h); };
+      const go = () => { const h = TT.parseHash(location.hash) || { role: last === "driver" ? "driver" : "student" }; if (TT.onlyDrives()) h.role = "driver"; ui.open(h.role, h); };
       addEventListener("hashchange", go);
       go();
       boot.remove();
