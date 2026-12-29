@@ -16,7 +16,7 @@
   "use strict";
   const A = (window.CampusApp = window.CampusApp || {});
   // Filled in by tools/app_site.mjs, which puts all files into one page: the version, and the line on which each file begins.
-  const VERSION = "9692901b6950", FILES = "crash.js:11,phone-size.js:110,qrcode.min.js:704,radarGeo.js:711,lightMap.js:949,logic.js:1075,groups.js:1239,ask.js:1310,who.js:1338,art.js:1452,icons.js:1548,heritage.js:1582,sky.js:1642,weather.js:1683,fx.js:1880,find.js:1903,market.js:1977,outlines.js:2011,study.js:2031,guides.js:2146,studio.js:2151,learn.js:2267,quiz.js:2420,syllabus.js:2618,mindmap.js:2715,barcode.js:2760,reader.js:2826,exams.js:2945,services.js:2949,cloud.js:3009,entry.js:3310,cloudui.js:3428,people.js:3731,surveys.js:3898,wanted.js:3991,talk.js:4084,cases.js:4303,gym.js:4373,player.js:4538,hub.js:4551,chat.js:4670,film.js:4892,safety.js:4927,shops.js:4982,usage.js:5248,ids.js:5288,team.js:5461,watch.js:5588,surprise-art.js:5680,surprise.js:5829,app.js:5857", KEY = "pantnagar-app:v1:crash", A_DAY = 10, CUT = "[...]";
+  const VERSION = "0cd1500132bd", FILES = "crash.js:11,phone-size.js:110,qrcode.min.js:706,radarGeo.js:713,lightMap.js:951,logic.js:1077,groups.js:1241,ask.js:1312,who.js:1340,art.js:1454,icons.js:1550,heritage.js:1584,sky.js:1644,weather.js:1685,fx.js:1882,find.js:1905,market.js:1980,outlines.js:2014,study.js:2034,guides.js:2149,studio.js:2154,learn.js:2270,quiz.js:2423,syllabus.js:2621,mindmap.js:2718,barcode.js:2763,reader.js:2829,exams.js:2948,services.js:2952,cloud.js:3012,entry.js:3313,cloudui.js:3431,people.js:3735,surveys.js:3902,wanted.js:3997,talk.js:4090,cases.js:4309,gym.js:4379,player.js:4544,hub.js:4557,chat.js:4676,film.js:4898,safety.js:4933,shops.js:4988,usage.js:5254,ids.js:5294,team.js:5467,watch.js:5596,surprise-art.js:5688,surprise.js:5837,spread.js:5865,app.js:5973", KEY = "pantnagar-app:v1:crash", A_DAY = 10, CUT = "[...]";
   A.version = /^[0-9a-f]{12}$/.test(VERSION) ? VERSION : "dev";
   const str = (f) => { try { const v = f(); return typeof v === "string" ? v : ""; } catch { return ""; } };
 
@@ -194,6 +194,8 @@ input[type=file] { padding: 8px; color: var(--dim); font-size: 16px; } ::file-se
 .two .btn { min-height: 58px; margin: 0; padding: 8px 10px; font-size: 18px; line-height: 1.1; }
 .head.slim:has(+ .offer.full), .head:has(+ .clip) { border-radius: 0; }
 .acts { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; } .pills { display: grid; gap: 8px; }
+/* Share the app (spread.js): the message as it will arrive, and the poster as it will look. */
+.spread { white-space: pre-line; overflow-wrap: anywhere; } .poster { display: block; width: min(100%, 340px); height: auto; aspect-ratio: 9 / 16; margin: 14px auto 0; border-radius: 16px; background: #2a100b; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; } .chips button { min-height: 48px; padding: 6px 17px; border-radius: 99px; border: 0; background: var(--soft); font-weight: 600; } .chips [aria-pressed=true] { background: var(--ink); color: var(--bg); }
 .tabs { display: flex; gap: 6px; overflow-x: auto; margin: 14px -20px 4px; padding: 4px 20px 10px; scrollbar-width: none; } .tabs button { flex: none; min-height: 46px; padding: 0 18px; border-radius: 99px; border: 0; background: var(--soft); font-weight: 640; } .tabs [aria-selected=true] { background: var(--ink); color: var(--bg); }
 .err { color: var(--stop); font-weight: 640; } .err:empty { display: none; }
@@ -1598,13 +1600,13 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
   const lakhudiyar = tile(128, 34, `<rect width="128" height="34" fill="#cfc4b6"/><path d="M0 27q30-5 60-1t68-2v10H0z" fill="#bfb2a2"/><path d="M0 3q20 3 50 0t78 1V0H0z" fill="#dcd2c5"/>${[12, 28, 44, 60, 76].map((x, i) => man(x, i % 2)).join("")}${[10, 17, 24].map((y) => `<path d="M90 ${y}l4-4 4 4 4-4 4 4 4-4 4 4 4-4 4 4" fill="none" stroke="#7d2620" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>`).join("")}`);
   A.BAND = { vasudhara, likhai, dann, lakhudiyar };
   A.OLD = [
-    { id: "vasudhara", name: "Vasudhara", band: "vasudhara", tag: "The lines that finish an aipan", text: "Red earth is painted on the doorstep first. Then white rice paste runs down from the ring finger, line after line. People say an aipan is not finished without it. In this app the lines run down when a screen opens.", see: "Doorsteps all over Kumaon, above all at festivals", src: [["Kumaon Mandal Vikas Nigam", "https://kumaon.kmvn.in/Kumaon/Architecture"], ["Pahadi Kala", "https://pahadikala.com/aipan-designs"]] },
+    { id: "vasudhara", name: "Vasudhara", band: "vasudhara", tag: "The lines that finish an aipan", text: "Red earth is painted on the doorstep first. Then white rice paste runs down from the ring finger, line after line. People say an aipan is not finished without it. In this app the lines run down when a screen opens.", see: "Doorsteps all over Kumaon, above all at festivals", src: [["Google Arts & Culture", "https://artsandculture.google.com/story/pwUB1enKByW2Vg"], ["Pahadi Kala", "https://pahadikala.com/aipan-designs"]] },
     { id: "likhai", name: "Likhai", band: "likhai", tag: "Writing in wood", text: "The word means writing. Carvers covered door frames with lotuses, creepers, parrots and swans, sometimes in fourteen rows, one inside the other. The upper window of the house is the tyapari. Few carvers are left.", see: "Old houses in Almora and Munsiyari", src: [["Asia InCH", "https://asiainch.org/craft/likhaiwood-carving-of-uttrakhand/"], ["The Jugaad Project", "https://www.thejugaadproject.pub/home/likhai-wood-carving"]] },
     { id: "dann", name: "Dann", band: "dann", tag: "The knotted carpets of the high valleys", text: "The Rung and Shauka women of the border valleys knot these from sheep's wool. The borders have their own names: matu is the double key, changri a medallion with a flower and stem on each side, moti the pearls. The oldest carpets had only geometric designs.", see: "Looms in Dharchula and Munsiyari", src: [["MAP Academy", "https://imp-art.org/articles/bhotia-wool-weaving/"], ["Asia InCH", "https://www.asiainch.org/craft/bhotia-dann-rug-of-uttarakhand/"]] },
     { id: "lakhudiyar", name: "Lakhudiyar", band: "lakhudiyar", tag: "Painted with fingers on the rock", text: "A rock shelter near Almora. Long before Pantnagar, somebody painted rows of people, animals and zigzag waves here, with fingers, in red, black and white. They stand at the top of Groups in this app.", see: "Barechhina, on the road from Almora", src: [["Wikipedia", "https://en.wikipedia.org/wiki/Lakhudiyar_Caves"], ["Photographs", "https://commons.wikimedia.org/wiki/Category:Lakhudiyar_Caves"]] },
   ];
   A.MUSEUMS = [
-    ["Tribal Heritage Museum, Munsiyari", "Dr. Sher Singh Pangtey went from door to door and saved what people were throwing away: cooking pots, saddlebags, hookahs, jewellery.", "https://www.euttaranchal.com/tourism/tribal-heritage-museum.php"],
+    ["Tribal Heritage Museum, Munsiyari", "Dr. Sher Singh Pangtey went from door to door and saved what people were throwing away: cooking pots, saddlebags, hookahs, jewellery.", "https://lighttravelaction.com/munsiyari-tribal-heritage-museum-with-children/"],
     ["Folk Culture Museum, Bhimtal", "Founded in 1983 by the archaeologist and painter Dr. Yashodhar Mathpal, who copied the rock paintings by hand.", "https://en.wikipedia.org/wiki/Yashodhar_Mathpal"],
   ];
   // Which border belongs to which screen.
@@ -1940,7 +1942,8 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
     ["Messages", "Write to somebody in private", "#chats", "chats", "message messages chat dm private inbox talk to person"],
     ["My photo", "Add or change your picture", "#me/icon", "me", "profile photo picture dp pic face avatar"],
     ["What is new", "Everything added lately", "#new", "leaf", "new update whats new features added notice"],
-    ["Ask a senior", "How one question becomes real work", "#cases", "ask", "alumni senior mentor case study demo research problem bottleneck mission latency preprint electrode"],
+    ["Share the app", "Ready messages and posters", "#share", "leaf", "share invite friends poster message whatsapp forward bhejo भेजो"],
+    ["Ask a senior","How one question becomes real work", "#cases", "ask", "alumni senior mentor case study demo research problem bottleneck mission latency preprint electrode"],
     ["Discussions", "Write, reply, like", "#talk", "talk", "explore talk post tweet twitter feed photo reel video instagram alumni memories old discussion yaadein यादें"], ["Safety", "Report, block, helplines, rules", "#safety", "help", "safety safe report block ragging helpline women police cyber fraud suraksha madad"], ["Photos and reels", "Only from Pantnagar", "#photos", "photos", "explore photo reel video instagram gallery picture memories campus फोटो రీల్స్"], ["Pantnagar videos", "From YouTube", "#videos", "photos", "chakku talks youtube video instagram club society fest tour watch"], ["Reels", "Scroll through Pantnagar", "#reels", "photos", "reels shorts instagram scroll short video"], ["New post", "Words, photos or a reel", "#talk/new", "talk", "post photo reel upload share memory"],
     ["My groups", "Hostel, class and gym", "#groups", "groups", "hostel group hostels class batch gym chat classmates"],
     ["Phone numbers", "Emergency, hospital, wardens", "#help", "help", "emergency hospital ambulance police warden ragging security doctor मदद number call sos"],
@@ -3317,7 +3320,7 @@ window.CAMPUS_SERVICES = (() => {
   // --- Screens for guests ----------------------------------------------------------------------------------------
   // Names as in `S`. Each one works without a login and sends nothing about the guest to our server; what a guest marks or writes
   // there stays on the phone. A screen that is not in this list asks for an account, so a new screen is closed until it is added.
-  A.OPEN = ["guest", "help", "safety", "about", "exams", "fees", "papers", "study", "library", "hostels", "hostels/id", "colleges", "colleges/id", "sky", "sun", "old", "campus", "tag",
+  A.OPEN = ["guest", "help", "safety", "about", "exams", "fees", "papers", "study", "library", "hostels", "hostels/id", "colleges", "colleges/id", "sky", "sun", "old", "campus", "tag", "share",
     "learn", "learn/id", "learn/class", "learn/read", "learn/topic", "learn/cards", "learn/card", "learn/test", "learn/paper", "learn/more", "learn/studio", "learn/edit", "learn/add"];
   // `S` holds all screens: "#learn/give" is a screen of its own and must not pass as the course called "give".
   A.guestMay = (hash, S) => { const [a, b] = String(hash).replace(/^#/, "").split("?")[0].split("/"); return A.OPEN.includes(!b ? a : S[a + "/" + b] ? a + "/" + b : a + "/id"); };
@@ -3367,7 +3370,7 @@ window.CAMPUS_SERVICES = (() => {
         <h2>Help</h2>${ul(row("#help", "phone", "r", "Phone numbers", "Emergency, hospital, offices") + row("#safety", "flag", "r", "Safety", "Helplines, and what to do"))}
         <h2>University</h2>${ul(row("#fees", "fee", "o", "Fees and receipts", "Pay on the university site") + row("#papers", "dues", "c", "Certificates and forms", "Transcript, bonafide, leave") + row("#study", "exam", "p", "Registration and notices", "AMS, calendar, holidays") + row("#library", "study", "g", "Library", "Journals and theses") + row("#hostels", "house", "o", "Hostels", "Wardens and who to call") + row("#colleges", "board", "g", "Colleges", "Deans and departments"))}
         <h2>Campus</h2>${ul(row("#sky", "drop", "b", "Weather", "Pantnagar now") + row("../tuktuk/#student", "tuk", "b", "Tuk-tuk map", "See who is coming") + row("#campus", "cube", "k", "Campus in 3D", "Fly over Pantnagar") + row("#old", "tree", "g", "Old Kumaon", "The designs in this app"))}
-        <div class="card guestcard"><b>With an account</b><p>Messages, groups, discussions, the market, shops, and papers from classmates. From 18.</p><a class="btn main" href="#join">Create account</a><a class="btn wide" href="#join?login">Log in</a></div><p class="dim">Made by students, not an official university service. <a href="#about">What is real</a></p>`, "#home");
+        <div class="card guestcard"><b>With an account</b><p>Messages, groups, discussions, the market, shops, and papers from classmates. From 18.</p><a class="btn main" href="#join">Create account</a><a class="btn wide" href="#join?login">Log in</a></div><a class="btn wide" href="#share">Share the app</a><p class="dim">Made by students, not an official university service. <a href="#about">What is real</a></p>`, "#home");
     };
 
     // What is kept, who sees it, how it goes, and the tick. In one language, or in both for people who are already in.
@@ -3573,6 +3576,7 @@ window.CAMPUS_SERVICES = (() => {
       });
       sw($("[data-switch]"));
       bindLeave();
+      const ask2 = p.admin && $('a[href="#surveys"]'); if (ask2) A.may("news").then((yes) => { if (!yes) ask2.remove(); });
     };
     // --- Notifications ----------------------------------------------------------------------------------------
     const NOIOS = "On iPhone, install the app first, then turn this on inside it.";
@@ -3597,7 +3601,7 @@ window.CAMPUS_SERVICES = (() => {
     if ("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message", (e) => { const d = e.data || {}; if (d.ask === "app" && e.ports[0]) { e.ports[0].postMessage({ app: !!A.isApp && A.isApp(), have: !!A.haveApp }); return; } const h = d.go; if (typeof h === "string" && /^#[\w/.-]+$/.test(h)) { if (location.hash === h) go(); else location.hash = h; } });
     S.news = async () => {
       if (!live()) { location.hash = "#home"; return; }
-      const at = here(), boss = C.profile.admin; page("Notices", `${boss ? '<form><label>Title<input name="title" maxlength="60" required autocomplete="off"></label><label>Message <small>(optional)</small><textarea name="body" maxlength="240"></textarea></label><p class="err" role="alert"></p><button class="btn main" data-send>Send to everybody</button></form><h2>Sent</h2>' : ""}<div data-box><p class="dim">Loading…</p></div>`);
+      const at = here(), boss = !!C.profile.admin && await A.may("news"); if (here() !== at) return; page("Notices", `${boss ? '<form><label>Title<input name="title" maxlength="60" required autocomplete="off"></label><label>Message <small>(optional)</small><textarea name="body" maxlength="240"></textarea></label><p class="err" role="alert"></p><button class="btn main" data-send>Send to everybody</button></form><h2>Sent</h2>' : ""}<div data-box><p class="dim">Loading…</p></div>`);
       const draw = async () => { const box = $("[data-box]"); try { const l = await C.news(); if (here() !== at) return; box.innerHTML = l.length ? l.map((n) => `<div class="msg"><b>${esc(n.title)}</b>${n.body ? "\n" + esc(n.body) : ""}<small>${when(n.created_at)}</small>${boss ? `<button class="btn stop" data-x="${esc(n.id)}" style="margin-top:8px">Delete</button>` : ""}</div>`).join("") : "<p>No notices yet.</p>"; for (const b of box.querySelectorAll("[data-x]")) removeBtn(b, async () => { try { await C.dropNews(b.dataset.x); draw(); } catch (e) { toast(C.say(e)); } }); } catch (e) { if (here() === at) failed(box, e, draw); } };
       if (boss) { const b = $("[data-send]"), f = $("form"), calm = () => { delete b.dataset.sure; b.textContent = "Send to everybody"; }; f.oninput = calm; onForm((v) => { if (A.text(v.title).length < 3) return "Write a title."; if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = "Tap again: every phone gets it"; return ""; } b.disabled = true; C.putNews(v.title, v.body).then(() => { f.reset(); $(".err").textContent = ""; toast("Sent"); draw(); }).catch((e) => { $(".err").textContent = C.say(e); }).finally(() => { b.disabled = false; calm(); }); return ""; }); }
       await draw();
@@ -3871,11 +3875,11 @@ window.CAMPUS_SERVICES = (() => {
       const at = here(); page("Dashboard", '<div data-box><p class="dim">Loading…</p></div>', "#me");
       const day = (t) => new Date(t).toLocaleDateString("en-IN", { day: "numeric", month: "short" });
       const draw = async () => {
-        let d; try { d = await C.dashboard(); } catch (e) { if (here() === at) failed($("[data-box]"), e, draw); return; }
+        let d, news; try { [d, news] = await Promise.all([C.dashboard(), A.may("news")]); } catch (e) { if (here() === at) failed($("[data-box]"), e, draw); return; }
         if (here() !== at) return;
         const top = Math.max(1, ...d.days.map((x) => x.n)), names = { student: "Students", alumni: "Alumni", teacher: "Teachers", retired: "Retired teachers", staff: "Staff", driver: "Tuk-tuk drivers", "not said": "Not said yet" }, avg = d.feedback.length ? (d.feedback.reduce((n, f) => n + f.mood, 0) / d.feedback.length).toFixed(1) : "";
         $("[data-box]").innerHTML = `<div class="nums">${[[d.people, "people"], [d.today, "joined today"], [d.active, "came this week"], [d.installed, "installed it"], [d.answered, "answered the questions"], [d.notified, "get notifications"], [d.offers, "offers"], [d.posts, "group messages"]].map(([n, t]) => `<div><b>${n}</b><small>${t}</small></div>`).join("")}</div>
-          <div data-todo></div><h2>Run the app</h2>${ul([["#teaminbox", "ask", "p", "Team inbox", "Write to anyone as the team, and answer"], ["#numbers", "board", "b", "People and use", "Each day, week and month, who comes back, who stops"], ["#team", "group", "g", "Team", "Who may do what, and what was decided"], ["#keepers", "house", "o", "Group admins", "One person for each hostel and group"], ["#ids", "user", "y", "Student IDs", "By batch, women and men, hostel"], ["#shopnums", "market", "m", "Shops", "Orders and calls for each shop"], ["#news", "bell", "r", "Notices", "Write to everybody"], ["#surveys", "exam", "y", "Surveys", "Ask, and see the answers"], ["#talk/words", "flag", "k", "Held words", "Posts with these wait for you"]].map(([h, i, c, t, x]) => `<li><a class="hit" href="${h}"><span class="found t-${c}">${icon(i)}</span><span><b>${t}</b><small>${x}</small></span><span class="go" aria-hidden="true">›</span></a></li>`).join(""))}
+          <div data-todo></div><h2>Run the app</h2>${ul([["#teaminbox", "ask", "p", "Team inbox", "Write to anyone as the team, and answer"], ["#numbers", "board", "b", "People and use", "Each day, week and month, who comes back, who stops"], ["#team", "group", "g", "Team", "Who may do what, and what was decided"], ["#keepers", "house", "o", "Group admins", "One person for each hostel and group"], ["#ids", "user", "y", "Student IDs", "By batch, women and men, hostel"], ["#shopnums", "market", "m", "Shops", "Orders and calls for each shop"], ["#news", "bell", "r", "Notices", news ? "Write to everybody" : "What was sent"], ...(news ? [["#surveys", "exam", "y", "Surveys", "Ask, and see the answers"]] : []), ["#talk/words", "flag", "k", "Held words", "Posts with these wait for you"]].map(([h, i, c, t, x]) => `<li><a class="hit" href="${h}"><span class="found t-${c}">${icon(i)}</span><span><b>${t}</b><small>${x}</small></span><span class="go" aria-hidden="true">›</span></a></li>`).join(""))}
           <h2>New people, last 14 days</h2><div class="days" role="img" aria-label="${esc(d.days.map((x) => day(x.d) + ": " + x.n).join(", "))}">${d.days.map((x) => `<span><em>${x.n || ""}</em><i style="height:${Math.round((x.n / top) * 90)}px"></i></span>`).join("")}</div><div class="ends"><span>${day(d.days[0].d)}</span><span>Today</span></div>
           <h2>Who they are</h2>${ul(Object.entries(d.roles).sort((a, b) => b[1] - a[1]).map(([k, n]) => `<li><div class="row"><span>${names[k] || esc(k)}</span><b>${n}</b></div></li>`).join(""))}
           <h2>Feedback${avg ? `, ${avg} of 5` : ""}</h2>${d.feedback.length ? d.feedback.map((f) => `<div class="msg"><b>${esc((MOODS.find((m) => m[0] === f.mood) || [0, ""])[1])}</b>${f.body ? "\n" + esc(f.body) : ""}<small>${esc(f.name)}, ${day(f.created_at)}</small></div>`).join("") : "<p>None yet.</p>"}
@@ -3925,6 +3929,8 @@ window.CAMPUS_SERVICES = (() => {
 
   A.surveyScreens = ({ S, app, $, page, esc, ul, icon, toast, onForm }) => {
     const live = () => C.on && C.session && C.profile && C.profile.ready, here = () => location.hash, boss = () => live() && C.profile.admin;
+    // Only a teammate with the power for it may write surveys and read the answers.
+    const mayAsk = async () => { if (!boss()) { location.replace("#home"); return false; } const at = here(), yes = await A.may("news"); if (here() !== at) return false; if (!yes) page("Surveys", '<p>Surveys are written by teammates with the power "Notices and surveys". The owner gives it under Team.</p><a class="btn" href="#team">Team</a>', "#dashboard"); return yes; };
     const failed = (box, e, again) => { box.innerHTML = `<p class="err" role="alert">${esc(C.say(e))}</p><button class="btn" data-again>Try again</button>`; box.querySelector("[data-again]").onclick = again; };
     const sure = (b, ask, fn) => { b.onclick = async () => { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = ask; return; } b.disabled = true; try { await fn(); } catch (e) { b.disabled = false; toast(C.say(e)); } }; };
 
@@ -3953,12 +3959,12 @@ window.CAMPUS_SERVICES = (() => {
     const KEEP = "pantnagar-app:v1:survey-draft", blank = () => ({ title: "", qs: [{ t: "", k: "one", o: "" }], roles: [], college: "" });
     const load = () => { try { const d = JSON.parse(localStorage.getItem(KEEP)); return d && Array.isArray(d.qs) ? { ...blank(), ...d } : blank(); } catch { return blank(); } }, keep = (d) => { try { localStorage.setItem(KEEP, JSON.stringify(d)); } catch { /* typed again next time */ } };
     S.surveys = async () => {
-      if (!boss()) { location.replace("#home"); return; }
+      if (!(await mayAsk())) return;
       const at = here(); page("Surveys", '<a class="btn main" href="#surveys/new">Write a survey</a><div data-box><p class="dim">Loading…</p></div>', "#dashboard");
       try { const l = await C.surveys(); if (here() === at) $("[data-box]").innerHTML = l.length ? ul(l.map((v) => `<li><a href="#surveys/${v.id}"><span><b>${esc(v.title)}</b><small>To ${esc(A.audienceText(v.audience))}, ${new Date(v.created_at).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}</small></span><span class="tag${v.open ? " g" : ""}">${v.open ? "Open" : "Closed"}</span></a></li>`).join("")) : "<p>None yet. Yours will reach people on their home screen, and as a notification if they turned those on.</p>"; } catch (e) { if (here() === at) failed($("[data-box]"), e, S.surveys); }
     };
-    S["surveys/new"] = () => {
-      if (!boss()) { location.replace("#home"); return; }
+    S["surveys/new"] = async () => {
+      if (!(await mayAsk())) return;
       const d = load();
       const box = (q, i) => `<fieldset class="qbox"><legend>Question ${i + 1}</legend><label>Question<input data-f="t" data-i="${i}" maxlength="200" autocomplete="off" value="${esc(q.t)}"></label><label>How do they answer?<select data-f="k" data-i="${i}">${Object.entries(A.QKIND).map(([k, t]) => `<option value="${k}"${k === q.k ? " selected" : ""}>${t}</option>`).join("")}</select></label>${q.k === "one" || q.k === "many" ? `<label>Answers <small>(one on each line)</small><textarea data-f="o" data-i="${i}" rows="4">${esc(q.o)}</textarea></label>` : ""}${d.qs.length > 1 ? `<button type="button" class="plain" data-rm="${i}">Remove this question</button>` : ""}</fieldset>`;
       const draw = () => {
@@ -3975,7 +3981,7 @@ window.CAMPUS_SERVICES = (() => {
       draw();
     };
     S["surveys/id"] = async (id) => {
-      if (!boss() || !C.isId(id)) { location.replace("#home"); return; }
+      if (!C.isId(id)) { location.replace("#home"); return; } if (!(await mayAsk())) return;
       const at = here(); page("Answers", '<div data-box><p class="dim">Loading…</p></div>', "#surveys");
       let v, r; try { [v, r] = await Promise.all([C.surveys().then((l) => l.find((x) => x.id === id)), C.results(id)]); } catch (e) { if (here() === at) failed($("[data-box]"), e, () => S["surveys/id"](id)); return; }
       if (here() !== at) return; if (!v) { location.replace("#surveys"); return; }
@@ -5187,7 +5193,7 @@ window.CAMPUS_SERVICES = (() => {
     A.marketAd = async () => {
       if (shown || !live() || Date.now() > Date.parse(A.MARKET_AD.until) || document.querySelector("dialog[open]")) return; shown = true;
       let l; try { l = (await load()).filter((s) => s.live); } catch { return; }
-      if (!l.length || document.querySelector("dialog[open]") || (location.hash && location.hash !== "#home")) return;
+      if (!l.length || A.gate() || document.querySelector("dialog[open]") || (location.hash && location.hash !== "#home")) return;
       l.sort((a, b) => b.id - a.id); const foods = A.stallFoods(l), d = document.createElement("dialog"), at = [...new Set(l.map((s) => s.place))]; d.className = "mad"; d.setAttribute("aria-labelledby", "mad-h");
       d.innerHTML = `<div class="mad-in"><h2 id="mad-h" tabindex="-1" autofocus>Introducing Markets</h2><p>${at.length === 1 && at[0] ? `Pilot: ${esc(at[0])}. ` : ""}Make your order here, then call the shop.</p>${A.marketTiles(l.map((s) => ({ id: s.id, name: esc(A.shortShop(s.name)), food: foods[s.id], line: A.starLine(s, foods[s.id]) })))}</div><div class="mad-end"><a class="btn main" href="#shops">See ${l.length > 1 ? `all ${l.length} shops` : "the shop"}</a><button class="btn">Not now</button></div>`;
       d.onclick = (e) => { if (e.target === d || e.target.closest("a, button")) d.close(); }; d.onclose = () => d.remove(); document.body.append(d); d.showModal();
@@ -5428,7 +5434,7 @@ window.CAMPUS_SERVICES = (() => {
     A.askId = async () => {
       const K = "pantnagar-id", day = new Date().toDateString(); if (!student() || document.querySelector("dialog[open]")) return;
       try { if (localStorage.getItem(K) === day) return; } catch { return; }
-      let m; try { m = await A.idState(); } catch { return; } if (!m || !["none", "no"].includes(m.state) || document.querySelector("dialog[open]") || (location.hash && location.hash !== "#home")) return;
+      let m; try { m = await A.idState(); } catch { return; } if (!m || !["none", "no"].includes(m.state) || A.gate() || document.querySelector("dialog[open]") || (location.hash && location.hash !== "#home")) return;
       try { localStorage.setItem(K, day); } catch { /* asked again next time */ }
       const d = document.createElement("dialog"); d.className = "sheet"; d.setAttribute("aria-labelledby", "sheet-h");
       d.innerHTML = `<span class="found big2 t-o">${icon("house")}</span><h2 id="sheet-h" tabindex="-1" autofocus>${m.state === "no" ? "Your ID needs another look" : "Which hostel are you in?"}</h2><p>${m.state === "no" ? esc(m.why || "Please send it again.") : "Add your student ID once, and your hostel group opens. Women's groups have only women, men's groups only men."}</p><a class="btn main wide" href="#id">Add my student ID</a><button class="btn wide">Later</button>`;
@@ -5476,6 +5482,8 @@ window.CAMPUS_SERVICES = (() => {
     const load = async (title, back, get, draw, again) => { const at = here(); page(title, loading, back); try { const r = await get(); if (here() === at) draw(r); } catch (e) { if (here() === at) failed($("[data-box]"), e, again); } };
     A.isScreen = (k) => Object.prototype.hasOwnProperty.call(S, k) && typeof S[k] === "function";   // for crash.js: which names after # are screens
     let me = null, when = 0; A.teamMe = async (fresh) => { if (!live()) return null; if (!fresh && Date.now() - when < 2e4) return me; me = await C.teamMe(); when = Date.now(); return me; };
+    // Which form to show; the database decides again. Without an answer, as if not.
+    A.may = async (power) => { try { const m = await A.teamMe(); return !!m && m.powers.includes(power); } catch { return false; } };
     A.keeps = (id) => !!(me && me.groups && me.groups.includes(id));
 
     // Home: what waits for me. Then, once, the welcome.
@@ -5854,6 +5862,114 @@ window.CAMPUS_SERVICES = (() => {
 
 </script>
   <script>
+/* Share the app: ready messages and posters, inside the app. Nothing is sent from here by itself: a person taps Share and picks
+   where it goes. The posters are drawn on the phone, so they need no picture files and work without internet. */
+(() => {
+  "use strict";
+  const A = (window.CampusApp = window.CampusApp || {});
+
+  // The address to share (README, "Two addresses"). With "app/", so that a link with a screen after the # opens the app and not the 3D map.
+  A.SHARE_URL = "https://pantnagar-io.github.io/Campus-App/app/";
+  // Turn on in the same change that puts tuk-tuk booking live: until then nobody may be told about it.
+  A.RIDES_LIVE = false;
+
+  // [key, for whom, screen the link opens, Hinglish, English]
+  A.MESSAGES = [
+    ["app", "Anybody", "", "Exam dates, tuk-tuk, fees, campus market aur bahut kuch, Pantnagar ke liye ek app mein. Free hai, students ne banayi hai.", "Exam dates, tuk-tuks, fees, a campus market and more, in one app for Pantnagar. Free, made by students."],
+    ["exam", "Exam time", "#exams", "Exam chal rahe hain? Pantnagar Campus app mein apna course code daalo aur exam date dekho. Date dekhne ke liye account nahi chahiye. Students ki banayi free app hai, university ki official app nahi.", "Exams on? Type your course code in Pantnagar Campus to see your exam date. No account needed for that. Free, made by students, not an official university app."],
+    ["semester", "New semester", "#join/student", "Naya semester, sab ek jagah: apne hostel aur class ka group, warden aur emergency numbers, fees aur registration ke links. Account 18 saal se. Students ki banayi app, university ki official service nahi.", "New semester, one place: your hostel and class groups, warden and emergency numbers, links for fees and registration. Accounts from 18. Made by students, not an official university service."],
+    ["market", "Buy and sell", "#join", "Kuch bechna hai, koi skill offer karni hai, ya kuch banwana hai? Pantnagar Campus ke Market mein likho. Deal se pehle saamne milo aur saaman dekh lo. Account 18 saal se.", "Something to sell, a skill to offer, or something you want made? Post it in the Market on Pantnagar Campus. Meet in person and check the item before you pay. Accounts from 18."],
+    ["cr", "Class representative", "#join/student", "Hi, hum kuch students ne Pantnagar Campus app banayi hai (official university app nahi). Isme exam dates, study tools aur class group hai. Aapko theek lage to apni class mein share kar dijiye. Jo kami dikhe, app ke Feedback mein likhiye. Koi pressure nahi.", "Hi, a few of us students built the Pantnagar Campus app (it is not an official university app). It has exam dates, study tools and class groups. If you find it useful, please share it with your class. Tell us what is missing through Feedback in the app. No pressure at all."],
+    ["alumni", "Alumni", "#join/alumni", "Respected Sir/Ma'am, hum Pantnagar ke students ek app bana rahe hain jo students, teachers aur alumni ko jodti hai. Degree aur saal chunkar aap apna batch aur department dhoondh sakte hain. Yeh student project hai, university ki official service nahi. Aap judein aur batayein ki aapko kya theek lagta hai, to humein khushi hogi.", "Respected Sir/Ma'am, we are students at Pantnagar building an app that brings students, teachers and alumni together. Choose your degree and year to find your batch and department. It is a student project, not an official university service. We would be grateful if you joined and told us what you think."],
+  ];
+  A.RIDE_MESSAGES = [
+    ["ride", "Tuk-tuk: students", "../tuktuk/#student", "Ab Pantnagar Campus app mein tuk-tuk maango. Driver haan kare to map pe aata dekho, baithte waqt start code batao, kiraya driver se tay karke cash do. Account chahiye, sirf 18+. Students ki banayi app hai, university ki official service nahi.", "Ask for a tuk-tuk in Pantnagar Campus. When a driver accepts, watch it come on the map, tell the start code as you get in, and pay the driver in cash, at the fare you agree. Needs an account, 18 and over. Made by students, not an official university service."],
+    // For drivers there is one text, in Hindi.
+    ["driver", "Tuk-tuk: drivers", "#driver", "भैया, Pantnagar Campus ऐप में टुक-टुक बुकिंग है। चलाने के लिए चाहिए: इंटरनेट और लोकेशन वाला स्मार्टफ़ोन; ड्यूटी के समय ऐप का पेज स्क्रीन पर खुला रहे; और टीम की मंज़ूरी (ऐप में \"Driver\" चुनकर खाता बनाएँ, उम्र 18+, फिर अपना नाम और टुक-टुक नंबर भेजें)। किराया आप और सवारी तय करेंगे, पैसा नकद। यह छात्रों की बनाई ऐप है, विश्वविद्यालय की आधिकारिक सेवा नहीं।", ""],
+  ];
+  A.messages = (lang, rides = A.RIDES_LIVE) => [...(rides ? A.RIDE_MESSAGES : []), ...A.MESSAGES].map(([key, who, at, hi, en]) => ({ key, who, text: `${(lang === "en" && en) || hi}\n${new URL(at, A.SHARE_URL).href}` }));
+
+  const WORDS = {
+    hi: { foot: ["Students ki banayi app.", "University ki official service nahi."] },
+    en: { foot: ["Made by students.", "Not an official university app."] },
+  };
+  // head: one line each, the last one in yellow. steps: [what to do, a few words more].
+  A.POSTERS = [
+    { key: "exam", who: "Exam time", hi: { head: ["EXAM", "KAB HAI?"], line: "Course code daalo, date dekho.", note: "Free. Bina account ke." }, en: { head: ["WHEN IS", "YOUR PAPER?"], line: "Type the course code, see the date.", note: "Free. No account needed." } },
+    { key: "campus", who: "Campus life", hi: { head: ["HOSTEL.", "CLASS.", "CAMPUS."], line: "Groups, zaroori numbers, market aur 3D campus, phone par.", note: "Free. Account 18+." }, en: { head: ["HOSTEL.", "CLASS.", "CAMPUS."], line: "Groups, important numbers, a market and the campus in 3D, on your phone.", note: "Free. Accounts from 18." } },
+    { key: "ride", who: "Tuk-tuk", rides: true, hi: { head: ["TUK-TUK", "BULAO"], steps: [["App mein tuk-tuk maango", "Kahan se, kahan tak"], ["Map pe aata dekho", "Jab driver haan kar de"], ["Start code batao", "Baithte waqt, driver ko"], ["Cash do", "Kiraya driver se tay karo"]], note: "Account chahiye. Sirf 18+." }, en: { head: ["CALL A", "TUK-TUK"], steps: [["Ask in the app", "From where, to where"], ["Watch it on the map", "Once a driver accepts"], ["Tell the start code", "To the driver, as you get in"], ["Pay in cash", "Agree the fare with the driver"]], note: "Needs an account. 18 and over." } },
+  ];
+  A.posters = (rides = A.RIDES_LIVE) => A.POSTERS.filter((p) => rides || !p.rides);
+
+  // Lines of `text` that fit into `width`, in the font that is set on the canvas.
+  A.wrap = (ctx, text, width) => String(text).split(" ").reduce((l, w) => { const t = l.length ? l[l.length - 1] + " " + w : w; if (l.length && ctx.measureText(t).width <= width) l[l.length - 1] = t; else l.push(w); return l; }, []);
+
+  if (typeof document === "undefined") return;
+
+  // Drawn on a sheet 1080 wide and as tall as the shape asks: 1920 for a status, 1528 for A4.
+  function draw(canvas, W, H, poster, lang) {
+    const ctx = canvas.getContext("2d"), u = W / 1080, h = H / u, p = poster[lang], head = "Anek, Inter, sans-serif", body = "Inter, Anek, sans-serif";
+    canvas.width = W; canvas.height = H; ctx.scale(u, u);
+    const box = (x, y, w, ht, r, fill) => { ctx.beginPath(); ctx.roundRect(x, y, w, ht, r); ctx.fillStyle = fill; ctx.fill(); };
+    const say = (t, x, y, weight, size, colour, family = body) => { ctx.font = `${weight} ${size}px ${family}`; ctx.fillStyle = colour; ctx.fillText(t, x, y); };
+    ctx.fillStyle = "#2a100b"; ctx.fillRect(0, 0, 1080, h); ctx.textBaseline = "alphabetic";
+    ctx.beginPath(); ctx.arc(92, 104, 22, Math.PI, 0); ctx.fillStyle = "#ffc83d"; ctx.fill();
+    say("Pantnagar Campus app", 130, 104, 700, 34, "#fff3e4");
+    // The headline, as large as its longest line allows.
+    ctx.font = `800 200px ${head}`; const size = Math.min(230, (200 * 940) / Math.max(...p.head.map((t) => ctx.measureText(t).width)));
+    let y = 130;
+    p.head.forEach((t, i) => { y += size * 0.95; say(t, 70, y, 800, size, i === p.head.length - 1 ? "#ffc83d" : "#fff3e4", head); });
+    y += 40;
+    if (p.line) { ctx.font = `600 46px ${body}`; for (const t of A.wrap(ctx, p.line, 940)) { y += 60; say(t, 70, y, 600, 46, "#dbb8a0"); } y += 24; }
+    for (const [i, [a, b]] of (p.steps || []).entries()) {
+      box(70, y, 940, 116, 28, "#4a1d10"); ctx.beginPath(); ctx.arc(140, y + 58, 38, 0, 2 * Math.PI); ctx.fillStyle = "#e2572f"; ctx.fill();
+      ctx.textAlign = "center"; say(String(i + 1), 140, y + 74, 800, 46, "#fff"); ctx.textAlign = "left";
+      say(a, 206, y + 54, 750, 40, "#fff3e4"); say(b, 206, y + 94, 500, 28, "#dbb8a0"); y += 130;
+    }
+    // Our rising sun and a road, in whatever room is left above the foot.
+    const foot = h - 270, r = Math.min(400, foot - y - 60);
+    if (r > 90) {
+      for (const [k, fill] of [[1, "#e2572f"], [0.68, "#f29537"], [0.36, "#ffc83d"]]) { ctx.beginPath(); ctx.arc(540, foot - 30, r * k, Math.PI, 0); ctx.fillStyle = fill; ctx.fill(); }
+      ctx.setLineDash([46, 30]); ctx.lineWidth = 10; ctx.strokeStyle = "#fff3e4"; ctx.beginPath(); ctx.moveTo(70, foot - 16); ctx.lineTo(1010, foot - 16); ctx.stroke(); ctx.setLineDash([]);
+    }
+    const q = window.qrcode(0, "M"); q.addData(A.SHARE_URL); q.make(); const n = q.getModuleCount(), cell = Math.floor(200 / n), side = cell * n, top = h - 250;
+    box(70, top, 220, 220, 20, "#fff"); ctx.fillStyle = "#2a100b";
+    for (let row = 0; row < n; row++) for (let col = 0; col < n; col++) if (q.isDark(row, col)) ctx.fillRect(70 + (220 - side) / 2 + col * cell, top + (220 - side) / 2 + row * cell, cell, cell);
+    say(p.note, 324, top + 48, 750, 36, "#fff3e4");
+    WORDS[lang].foot.forEach((t, i) => say(t, 324, top + 98 + i * 40, 500, 29, "#dbb8a0"));
+    say(A.SHARE_URL.replace(/^https:\/\/|\/$/g, ""), 324, top + 204, 700, 29, "#ffc83d");
+  }
+
+  A.spreadScreens = ({ S, app, page, esc, share, download, toast }) => {
+    const SIZES = { status: [1080, 1920], a4: [1240, 1754] };
+    S.share = async (_, q) => {
+      const lang = q && q.get("l") === "en" ? "en" : "hi", list = A.messages(lang), posters = A.posters(), at = location.hash;
+      page("Share the app", `<p>Ready messages and posters. Nothing goes anywhere until you pick who gets it. In a group, ask its admin first.</p>
+        <nav class="segs" aria-label="Language">${[["hi", "Hinglish"], ["en", "English"]].map(([k, t]) => `<a href="#share?l=${k}"${k === lang ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</nav>
+        <h2>Messages</h2>${list.map((m, i) => `<div class="card"><b>${esc(m.who)}</b><p class="spread">${esc(m.text)}</p><div class="acts"><button class="btn" data-send="${i}">Share</button><button class="btn" data-copy="${i}">Copy</button></div></div>`).join("")}
+        <h2>Posters</h2>${posters.map((p, i) => `<div class="card"><b>${esc(p.who)}</b><canvas class="poster" data-poster="${i}" role="img" aria-label="${esc(p[lang].head.join(" ") + " " + (p[lang].line || ""))}"></canvas><div class="acts"><button class="btn" data-pic="${i}" data-size="status">Share for status</button><button class="btn" data-pic="${i}" data-size="a4">A4 to print</button></div></div>`).join("")}`);
+      for (const b of app.querySelectorAll("[data-send]")) b.onclick = () => share("Pantnagar Campus", list[+b.dataset.send].text);
+      for (const b of app.querySelectorAll("[data-copy]")) b.onclick = async () => { try { await navigator.clipboard.writeText(list[+b.dataset.copy].text); toast("Copied."); } catch { toast("Could not copy."); } };
+      // A canvas does not wait for a font, so the app's two fonts are asked for first.
+      try { await Promise.all([document.fonts.load("800 100px Anek"), document.fonts.load("600 100px Inter")]); } catch { /* the phone's own font is drawn */ }
+      if (location.hash !== at) return;
+      for (const c of app.querySelectorAll("[data-poster]")) draw(c, ...SIZES.status, posters[+c.dataset.poster], lang);
+      for (const b of app.querySelectorAll("[data-pic]")) b.onclick = () => {
+        const p = posters[+b.dataset.pic], size = b.dataset.size, c = document.createElement("canvas"), name = `pantnagar-campus-${p.key}-${size}.png`;
+        draw(c, ...SIZES[size], p, lang);
+        c.toBlob(async (blob) => {
+          if (!blob) { toast("Could not make the picture on this phone."); return; }
+          const file = new File([blob], name, { type: "image/png" });
+          try { if (size === "status" && navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file] }); return; } } catch (e) { if (e.name === "AbortError") return; }
+          download(name, "image/png", blob);
+        }, "image/png");
+      };
+    };
+  };
+})();
+
+</script>
+  <script>
 /* Pantnagar Campus App, a digital university: the screens. Calculations and records on the phone are in logic.js, the server in
    cloud.js; the map comes from ../tuktuk. How the files fit together: docs/app.md. Why it exists: docs/vision.md. */
 (() => {
@@ -5877,7 +5993,7 @@ window.CAMPUS_SERVICES = (() => {
   const toast = (s) => { const t = document.getElementById("toast"); t.textContent = s; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 4500); };
   const save = (list, r) => { const ok = db.put(list, r); toast(ok ? "Saved on this phone" : "Could not save. This browser is blocking storage or it is full."); return ok; };
   // The colour and icon of each section. `page` opens every screen with them.
-  const SEC = { guest: ["y", "house"], exams: ["y", "exam"], learn: ["g", "study"], market: ["m", "market"], wanted: ["m", "ask"], shops: ["m", "market"], shop: ["m", "market"], dish: ["m", "market"], shopedit: ["m", "market"], shoporder: ["m", "market"], shopnums: ["m", "exam"], chats: ["m", "ask"], tuk: ["b", "tuk"], fees: ["o", "fee"], dues: ["c", "dues"], asks: ["p", "ask"], groups: ["t", "group"], signin: ["t", "group"], help: ["r", "phone"], papers: ["c", "dues"], study: ["p", "exam"], library: ["g", "study"], gym: ["k", "gym"], id: ["o", "house"], ids: ["o", "house"], team: ["g", "group"], teamchat: ["g", "group"], teaminbox: ["g", "group"], keepers: ["o", "house"], keeper: ["o", "house"], campus: ["k", "cube"], hostels: ["o", "house"], old: ["r", "cube"], next: ["g", "tree"], colleges: ["g", "board"], person: ["k", "user"], feedback: ["p", "ask"], dashboard: ["k", "exam"], circles: ["t", "group"], survey: ["y", "exam"], surveys: ["y", "exam"],people: ["t", "group"], talk: ["b", "ask"], photos: ["r", "leaf"], videos: ["r", "leaf"], club: ["r", "leaf"], waiting: ["t", "group"], join: ["y", "user"], report: ["r", "flag"], trees: ["g", "tree"], tag: ["g", "tree"], food: ["o", "bowl"], water: ["t", "drop"], bikes: ["b", "bike"], news: ["y", "bell"], me: ["k", "user"] };
+  const SEC = { guest: ["y", "house"], exams: ["y", "exam"], learn: ["g", "study"], market: ["m", "market"], wanted: ["m", "ask"], shops: ["m", "market"], shop: ["m", "market"], dish: ["m", "market"], shopedit: ["m", "market"], shoporder: ["m", "market"], shopnums: ["m", "exam"], chats: ["m", "ask"], tuk: ["b", "tuk"], fees: ["o", "fee"], dues: ["c", "dues"], asks: ["p", "ask"], groups: ["t", "group"], signin: ["t", "group"], help: ["r", "phone"], share: ["y", "group"],papers: ["c", "dues"], study: ["p", "exam"], library: ["g", "study"], gym: ["k", "gym"], id: ["o", "house"], ids: ["o", "house"], team: ["g", "group"], teamchat: ["g", "group"], teaminbox: ["g", "group"], keepers: ["o", "house"], keeper: ["o", "house"], campus: ["k", "cube"], hostels: ["o", "house"], old: ["r", "cube"], next: ["g", "tree"], colleges: ["g", "board"], person: ["k", "user"], feedback: ["p", "ask"], dashboard: ["k", "exam"], circles: ["t", "group"], survey: ["y", "exam"], surveys: ["y", "exam"],people: ["t", "group"], talk: ["b", "ask"], photos: ["r", "leaf"], videos: ["r", "leaf"], club: ["r", "leaf"], waiting: ["t", "group"], join: ["y", "user"], report: ["r", "flag"], trees: ["g", "tree"], tag: ["g", "tree"], food: ["o", "bowl"], water: ["t", "drop"], bikes: ["b", "bike"], news: ["y", "bell"], me: ["k", "user"] };
   const sec = (k) => SEC[k] || ["k", "more"];
   let where = ["home", ""]; const ROOTS = ["learn", "market", "wanted", "chats", "groups", "people", "videos", "photos", "talk"];   // the tabs of the dock and their parts: no way back needed
   const page = (title, html, back = "#home") => { const [c, ic] = sec(where[0]), main = !where[1] && back === "#home"; const tree = where[0] === "cases" && A.barkOf(where[1]); app.innerHTML = `<header class="head t-${c}${main ? "" : " slim"}${tree ? " bark b-" + tree : ""}">${back && !(main && ROOTS.includes(where[0])) ? `<a class="back noprint" href="${back === "#home" && where[0] !== "guest" ? A.front() : back}" aria-label="Back">${BACK}</a>` : ""}<h1 tabindex="-1">${esc(title)}</h1>${tree ? "" : icon(ic) + `<i class="band b-${A.bandOf(where[0])}"></i>`}</header>${html}`; };
@@ -5985,11 +6101,11 @@ window.CAMPUS_SERVICES = (() => {
       <a class="film" href="#campus"><b>Campus in 3D</b><small>Fly over Pantnagar</small></a>
       ${oldCard()}
       <div data-count></div>
-      <div class="acts"><button class="btn" data-invite>Invite friends</button>${A.cloud.session ? '<a class="btn" href="#feedback">Feedback</a>' : ""}<a class="btn" href="#more">Everything else</a></div>
+      <div class="acts"><a class="btn" href="#share">Invite friends</a>${A.cloud.session ? '<a class="btn" href="#feedback">Feedback</a>' : ""}<a class="btn" href="#more">Everything else</a></div>
       <p class="foot">Made by students. Not an official university service. The sun is drawn from the campus roads, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>. <a href="mailto:teerthasrirathodbanoth@gmail.com?subject=Pantnagar%20Campus%20app%3A%20my%20idea">Suggest an idea</a></p>`;
     A.badge($("[data-unread2]")); if (inn) A.cloud.cardSweep(); if (inn) A.groupAsks($("[data-asks]")).then(() => A.teamHome($("[data-asks]")));
-    A.homeWeather(); A.shutters(); setTimeout(() => { if (location.hash === "#home" || !location.hash) { A.whatsNew(); A.askBought(); A.marketAd().finally(A.askId); } }, 1400);
-    A.surveyCard($("[data-survey]")); A.homeGroups($("[data-people]")); A.talkCard($("[data-talk]")); A.countLine($("[data-count]")); A.pushCard($("[data-push]")); A.fresh($("[data-fresh]")); A.wantRows($("[data-wants]")); putCard($("[data-put]")); $("[data-invite]").onclick = invite;
+    A.homeWeather(); A.shutters(); setTimeout(() => { if (!A.gate() && (location.hash === "#home" || !location.hash)) { A.whatsNew(); A.askBought(); A.marketAd().finally(A.askId); } }, 1400);
+    A.surveyCard($("[data-survey]")); A.homeGroups($("[data-people]")); A.talkCard($("[data-talk]")); A.countLine($("[data-count]")); A.pushCard($("[data-push]")); A.fresh($("[data-fresh]")); A.wantRows($("[data-wants]")); putCard($("[data-put]"));
   };
   // One box that looks through screens, official links, phone numbers, courses and the market.
   S.find = (_, query) => {
@@ -6010,7 +6126,7 @@ window.CAMPUS_SERVICES = (() => {
     const open = db.all("reports").filter((r) => !r.done).length, pill = (h, t) => `<a class="btn big" href="${h}">${t}</a>`;
     page("Everything else", `<h2>From the university</h2><div class="pills">${pill("#papers", "Certificates and forms")}${pill("#study", "Registration and notices")}${pill("#library", "Library")}${pill("#fees", "Fees")}${pill("#help", "Phone numbers")}${pill("#safety", "Safety")}</div>
       <h2>Tools to try</h2><p class="dim">What you enter stays on this phone.</p><div class="pills">${pill("#report", "Report a problem" + (open ? ` (${open})` : ""))}${pill("#trees", "Tree tags")}${pill("#food", "Food waste")}${pill("#water", "Water reuse")}${pill("#bikes", "Bicycles")}</div>
-      <h2>About</h2><div class="pills">${pill("#old", "Old Kumaon")}${pill("#about", "What is real")}${pill("../privacy.html", "Privacy")}${pill("../terms.html", "Terms")}${pill("#backup", "Backup")}<button class="btn big" data-big></button></div>`);
+      <h2>About</h2><div class="pills">${pill("#old", "Old Kumaon")}${pill("#about", "What is real")}${pill("#share", "Share the app")}${pill("../privacy.html", "Privacy")}${pill("../terms.html", "Terms")}${pill("#backup", "Backup")}<button class="btn big" data-big></button></div>`);
     const big = $("[data-big]"), on = () => { try { return localStorage.getItem("pantnagar-big") === "1"; } catch { return false; } }, say = () => { big.textContent = on() ? "Normal text size" : "Bigger text"; };
     say(); big.onclick = () => { try { if (on()) localStorage.removeItem("pantnagar-big"); else localStorage.setItem("pantnagar-big", "1"); } catch { return; } window.fitPhone(); say(); };
   };
@@ -6659,6 +6775,7 @@ window.CAMPUS_SERVICES = (() => {
   A.usageScreens({ S, app, $, page, esc, ul, toast });
   A.safetyScreens({ S, app, $, page, esc, ul, toast });
   A.hubScreens({ S, app, $, page, esc, ul, icon, toast, onForm, share });
+  A.spreadScreens({ S, app, page, esc, share, download, toast });
   A.idScreens({ S, app, $, page, esc, ul, icon, toast, onForm });
   A.teamScreens({ S, app, $, page, esc, ul, icon, toast, onForm, removeBtn });
   A.talkScreens({ S, app, $, page, esc, icon, share, toast, onForm });
@@ -6761,6 +6878,8 @@ window.CAMPUS_SERVICES = (() => {
     document.getElementById("pick").hidden = true;
     app.onclick = null; app.classList.remove("chatting");
     const gate = A.gate(), first = needsApp(a) ? S.getapp : gate;
+    // A poster that came before we knew about a question (slow internet) must not cover it.
+    if (gate && A.cloud.session) for (const d of document.querySelectorAll("dialog[open]")) d.close();
     if (first) first(); else (f || S.home)(b, new URLSearchParams(query));
     showDock(!first && !(a === "teamchat" || ((a === "chats" || a === "groups" || a === "shop" || (a === "market" && b !== "new")) && b)));
     scrollTo(0, 0);
