@@ -16,7 +16,7 @@
   "use strict";
   const A = (window.CampusApp = window.CampusApp || {});
   // Filled in by tools/app_site.mjs, which puts all files into one page: the version, and the line on which each file begins.
-  const VERSION = "c208c8871483", FILES = "crash.js:11,phone-size.js:110,qrcode.min.js:706,radarGeo.js:713,lightMap.js:860,rides.js:1005,logic.js:1220,groups.js:1384,ask.js:1455,who.js:1483,art.js:1597,icons.js:1693,heritage.js:1727,sky.js:1787,weather.js:1828,fx.js:2025,find.js:2048,market.js:2123,outlines.js:2157,study.js:2177,guides.js:2292,studio.js:2297,learn.js:2413,quiz.js:2566,syllabus.js:2764,mindmap.js:2861,barcode.js:2906,reader.js:2972,exams.js:3091,services.js:3095,cloud.js:3155,entry.js:3456,cloudui.js:3574,people.js:3878,surveys.js:4046,wanted.js:4141,talk.js:4234,cases.js:4453,gym.js:4523,player.js:4688,hub.js:4701,chat.js:4820,film.js:5042,safety.js:5077,shops.js:5132,usage.js:5398,ids.js:5438,rideowner.js:5611,team.js:5655,watch.js:5784,surprise-art.js:5876,surprise.js:6025,spread.js:6053,app.js:6161", KEY = "pantnagar-app:v1:crash", A_DAY = 10, CUT = "[...]";
+  const VERSION = "dddb757ba9f5", FILES = "crash.js:11,phone-size.js:110,qrcode.min.js:706,radarGeo.js:713,lightMap.js:860,rides.js:1005,logic.js:1241,groups.js:1405,ask.js:1476,who.js:1504,art.js:1618,icons.js:1714,heritage.js:1748,sky.js:1808,weather.js:1849,fx.js:2046,find.js:2069,market.js:2144,outlines.js:2178,study.js:2198,guides.js:2313,studio.js:2318,learn.js:2434,quiz.js:2587,syllabus.js:2785,mindmap.js:2882,barcode.js:2927,reader.js:2993,exams.js:3112,services.js:3116,cloud.js:3176,entry.js:3477,cloudui.js:3595,people.js:3899,surveys.js:4067,wanted.js:4162,talk.js:4255,cases.js:4474,gym.js:4544,player.js:4709,hub.js:4722,chat.js:4841,film.js:5063,safety.js:5098,shops.js:5153,usage.js:5419,ids.js:5459,rideowner.js:5632,team.js:5689,watch.js:5818,surprise-art.js:5910,surprise.js:6059,spread.js:6087,app.js:6195", KEY = "pantnagar-app:v1:crash", A_DAY = 10, CUT = "[...]";
   A.version = /^[0-9a-f]{12}$/.test(VERSION) ? VERSION : "dev";
   const str = (f) => { try { const v = f(); return typeof v === "string" ? v : ""; } catch { return ""; } };
 
@@ -1031,6 +1031,7 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
     riding: ["The ride has already begun.", "सवारी शुरू हो चुकी है।"],
     on_duty: ["You are on duty as a driver. End that first.", "आप ड्यूटी पर हैं। पहले उसे खत्म करें।"],
     not_allowed: ["This is not yours to change.", "इसे आप नहीं बदल सकते।"],
+    papers: ["All three papers are needed: licence, registration and insurance.", "तीनों कागज़ ज़रूरी हैं: लाइसेंस, गाड़ी के कागज़ और बीमा।"],
     failed: ["That did not work. Try again.", "यह नहीं हुआ। फिर कोशिश करें।"],
   };
   const fail = (code, more) => { const c = SAY[code] ? code : "failed"; return Object.assign(new Error(SAY[c][0]), { code: c, say: SAY[c][0], hi: SAY[c][1] }, more); };
@@ -1068,6 +1069,18 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
         return { status: r.status, body: v };
       } catch (e) { throw e.code === "offline" ? e : fail("offline"); } finally { unwait(t); }
     };
+    // The papers of drivers: private photos. A big one over a slow line may take a minute. Only the driver and the owner can open them.
+    const PAPERS = ["licence", "registration", "insurance"], BOX = "driver_papers";
+    const file = async (method, path, body, type = "application/json") => {
+      const c = await settings(), s = await session(), stop = new AbortController(), t = wait(() => stop.abort(), 60000);
+      try {
+        const r = await web(c.url + "/storage/v1/object/" + path, { method, signal: stop.signal, headers: { apikey: c.key, Authorization: "Bearer " + s.access, ...(body ? { "Content-Type": type } : {}) }, body });
+        if (r.status === 401) throw fail("login"); if (r.status === 429 || r.status >= 500) throw fail("offline"); if (!r.ok) throw fail("failed"); return r;
+      } catch (e) { throw e.code && SAY[e.code] ? e : fail("offline"); } finally { unwait(t); }
+    };
+    // What this driver sent before and no longer needs. Never fails: it is tried again with the next papers.
+    const tidy = async (keep) => { try { const { uid } = await session(), l = JSON.parse(await (await file("POST", "list/" + BOX, JSON.stringify({ prefix: uid, limit: 100 }))).text()), old = l.map((f) => `${uid}/${f.name}`).filter((x) => !keep.includes(x)); if (old.length) await file("DELETE", BOX, JSON.stringify({ prefixes: old })); } catch { /* next time */ } };
+    const word = () => Array.from(crypto.getRandomValues(new Uint8Array(15)), (b) => (b % 36).toString(36)).join("");
     // The session is read fresh each time: the app may have renewed it in another window, or somebody else may have logged in.
     // One that the app must renew is never deleted here: only the app logs people out.
     let renewing = null;
@@ -1183,7 +1196,14 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
       report: (id, why, note) => V("report", { ride: id, reason: text(why, 60), words: text(note, 300) }).then(() => {}),
 
       me: () => V("driver_me"),
-      apply: ({ name, tag }) => V("apply", { called: text(name, 40), number: text(tag, 14) }),
+      // `papers` has a photo (Blob) for each of the three. A photo that has arrived is replaced by its place there, so a second try sends only the rest.
+      apply: async ({ name, tag, papers = {} }) => {
+        if (PAPERS.some((k) => !papers[k])) throw fail("papers");
+        for (const k of PAPERS) if (typeof papers[k] !== "string") { const to = `${(await session()).uid}/${word()}.jpg`; await file("POST", `${BOX}/${to}`, papers[k], "image/jpeg"); papers[k] = to; }
+        const l = PAPERS.map((k) => papers[k]), r = await V("apply", { called: text(name, 40), number: text(tag, 14), licence: l[0], registration: l[1], insurance: l[2] }); await tidy(l); return r;
+      },
+      paper: async (path) => (await file("GET", `authenticated/${BOX}/${path}`)).blob(),
+      remind: () => V("remind"),
       duty: async (yes, phone) => { const s = await D("duty", { yes: !!yes, device: text(phone, 40) }); if (!yes) spot = null; else if (spot) { try { return await driver.ask(); } catch { /* the loop goes on */ } } return s; },
       // Never fails. The position goes out at once when it is time, otherwise with the next question.
       here: async (p) => {
@@ -1207,7 +1227,8 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
       testers: async () => local(await V("testers")),
       setTester: (id, yes) => V("set_tester", { who: id, yes: !!yes }).then(() => {}),
       drivers: async () => local(await V("drivers")),
-      decide: (id, what, note) => V("decide", { who: id, what, words: text(note, 300) }).then(() => {}),
+      // After a no the photos are deleted: they are not needed any more.
+      decide: async (id, what, note, papers) => { await V("decide", { who: id, what, words: text(note, 300) }); if (what === "no" && papers) await file("DELETE", BOX, JSON.stringify({ prefixes: PAPERS.map((k) => papers[k]) })).catch(() => {}); },
       reports: async () => local(await V("reports")),
       closeReport: (id, note) => V("report_close", { report: id, words: text(note, 300) }).then(() => {}),
     };
@@ -1550,7 +1571,7 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
     return { profile: p };
   };
   // Saying yes to the terms and the privacy policy. The version is the later "Last changed" of the two pages. A new one asks everybody once more.
-  A.TERMS = "2026-12-30";
+  A.TERMS = "2026-12-31";
   A.badAgree = (x) => (!x.terms ? "Tick the box if you agree. सहमत हैं तो बॉक्स पर टिक करें।" : "");
   // Older accounts said only a year; it tells who most of them are.
   A.guessRole = (p) => (p.role || (p.year === "Teacher" ? "teacher" : p.year === "Staff" ? "staff" : p.year ? "student" : ""));
@@ -3266,7 +3287,7 @@ window.CAMPUS_SERVICES = (() => {
   };
   C.signOut = async () => { await C.push.off().catch(() => {}); try { await call("/auth/v1/logout?scope=local", { method: "POST" }); } catch { /* gone anyway */ } C.forget(); };
   // Every file goes before the account does: afterwards nobody is left who may delete them. So a box that cannot be emptied stops it, and the person can try again.
-  C.BOXES = ["cards", "offers", "study", "talk", "chat"];
+  C.BOXES = ["cards", "offers", "study", "talk", "chat", "driver_papers"];
   C.emptyBox = async (box) => {
     for (let gone = new Set(); ;) {
       const l = (await call(`/storage/v1/object/list/${box}`, { method: "POST", body: { prefix: C.uid(), limit: 1000 } }).catch((e) => { if (/bucket not found/i.test(e.message)) return []; throw e; })) || [];   // a database without this box yet
@@ -5625,13 +5646,26 @@ window.CAMPUS_SERVICES = (() => {
         let l, r, on, tests; try { [l, r, on, tests] = await Promise.all([R.drivers(), R.reports(), R.open ? R.open() : true, R.testers ? R.testers() : []]); } catch (e) { if (here() !== at) return; $("[data-box]").innerHTML = `<p class="err" role="alert">${esc((e && e.say) || "That did not work. Try again.")}</p><button class="btn main" style="min-height:58px" data-again>Try again</button>`; $("[data-again]").onclick = draw; return; }
         if (here() !== at) return;
         const of = (s) => l.filter((d) => d.state === s), note = '<label>Note to the driver <small>(they can read it)</small><input data-note style="min-height:58px" maxlength="200" autocomplete="off"></label>';
-        const card = (d, acts, more = "") => `<article class="pane" data-d="${esc(d.id)}"><h3>${esc(d.name)}</h3><p><b>${esc(d.tag)}</b></p>${more}${note}<div class="acts">${acts}</div></article>`;
-        $("[data-box]").innerHTML = `${R.setOpen ? `<article class="pane"><h3>Booking is ${on ? "open" : "closed"}</h3><p>${on ? "Every student can ask for a ride. Closing it lets rides that have begun go on, and takes drivers off duty." : "Only you and the testers below can ask or drive. Everybody else reads that it opens soon."}</p><div class="acts"><button class="btn ${on ? "stop" : "main"}" style="min-height:58px" data-open>${on ? "Close booking" : "Open booking for everyone"}</button></div></article>` : ""}<p>A driver gets rides only after your yes. Check the name and the number on the tuk-tuk first.</p>
-          <h2>Waiting for your yes</h2>${of("waiting").map((d) => card(d, '<button class="btn main" style="min-height:58px" data-to="ok">Let them drive</button><button class="btn stop" style="min-height:58px" data-to="no">No</button>', d.asked_at ? `<p class="dim">Asked on ${day(d.asked_at)}</p>` : "")).join("") || "<p>Nobody is waiting.</p>"}
+        const papers = (d) => (d.papers ? `<button class="btn" style="min-height:58px;width:100%" data-papers>See the 3 papers</button><div data-pics></div>` : "");
+        const card = (d, acts, more = "") => `<article class="pane" data-d="${esc(d.id)}"><h3>${esc(d.name)}</h3><p><b>${esc(d.tag)}</b></p>${more}${papers(d)}${note}<div class="acts">${acts}</div></article>`;
+        $("[data-box]").innerHTML = `${R.setOpen ? `<article class="pane"><h3>Booking is ${on ? "open" : "closed"}</h3><p>${on ? "Every student can ask for a ride. Closing it lets rides that have begun go on, and takes drivers off duty." : "Only you and the testers below can ask or drive. Everybody else reads that it opens soon."}</p><div class="acts"><button class="btn ${on ? "stop" : "main"}" style="min-height:58px" data-open>${on ? "Close booking" : "Open booking for everyone"}</button></div></article>` : ""}<p>A driver gets rides only after your yes. Open the papers first: the name, the number of the tuk-tuk, and that no date is over. The app does not check them with the transport office.</p>
+          <h2>Waiting for your yes</h2>${of("waiting").map((d) => card(d, '<button class="btn main" style="min-height:58px" data-to="ok" data-first disabled>Open the papers first</button><button class="btn stop" style="min-height:58px" data-to="no">No</button>', d.asked_at ? `<p class="dim">Asked on ${day(d.asked_at)}</p>` : "")).join("") || "<p>Nobody is waiting.</p>"}
+          ${of("papers").length ? `<h2>Papers missing</h2><p>They cannot go on duty until all three have come and you have said yes.</p><button class="btn main" style="min-height:58px" data-remind>Send them an alert</button>${of("papers").map((d) => card(d, '<button class="btn stop" style="min-height:58px" data-to="stopped">Stop this driver</button>')).join("")}` : ""}
           <h2>Reports</h2>${r.map((x) => `<article class="pane" data-r="${esc(x.id)}"><h3>${esc(x.why)}</h3>${x.note ? `<p>${esc(x.note)}</p>` : ""}<p class="dim">From the ${x.by === "driver" ? "driver" : "student"}, ${day(x.at)}. ${esc(x.from)} to ${esc(x.to)}.<br>Driver: ${esc((x.driver && x.driver.name) || "none yet")}${x.driver && x.driver.tag ? `, ${esc(x.driver.tag)}` : ""}. Student: ${esc((x.rider && x.rider.name) || "")}.</p><label>What you did <small>(only for the team)</small><input data-note style="min-height:58px" maxlength="200" autocomplete="off"></label><div class="acts"><button class="btn main" style="min-height:58px" data-close>Answered</button></div></article>`).join("") || "<p>No open reports.</p>"}
           <h2>Drivers</h2>${of("ok").map((d) => card(d, '<button class="btn stop" style="min-height:58px" data-to="stopped">Stop this driver</button>', `<p class="dim">${d.on ? "On duty now" : "Off duty"}, ${Number(d.rides) || 0} rides${d.rating ? `, ★ ${Number(d.rating).toFixed(1)}` : ""}</p>`)).join("") || "<p>No drivers yet.</p>"}
           ${of("stopped").length ? `<h2>Stopped</h2>${of("stopped").map((d) => card(d, '<button class="btn main" style="min-height:58px" data-to="ok">Let them drive again</button>', d.note ? `<p class="dim">${esc(d.note)}</p>` : "")).join("")}` : ""}${R.setTester ? `<h2>Testers</h2><p>They can try rides while booking is closed. They meet only each other and you.</p>${tests.length ? ul(tests.map((t) => `<li><div class="row"><b>${esc(t.name)}</b><button class="btn stop" style="min-height:58px" data-untest="${esc(t.id)}">Remove</button></div></li>`).join("")) : ""}<label>Add a driver or a public person<input type="search" data-find style="min-height:58px" autocomplete="off" placeholder="Name"></label><div data-found></div>` : ""}<p class="dim">The app knows no fare: student and driver agree on it, in cash.</p>`;
         const op = $("[data-open]"); if (op) op.onclick = async () => { if (!op.dataset.sure) { op.dataset.sure = 1; op.textContent = "Tap again"; return; } op.disabled = true; try { await R.setOpen(!on); toast("Saved"); if (here() === at) await draw(); } catch (e) { op.disabled = false; toast((e && e.say) || "That did not work. Try again."); } };
+        const rem = $("[data-remind]"); if (rem) rem.onclick = async () => { rem.disabled = true; try { const v = await R.remind(); rem.textContent = v.told ? "Alert sent" : "No phone takes alerts"; toast(v.told === v.missing ? `Sent to ${v.told}` : `Sent to ${v.told} of ${v.missing}. The others see it when they open the tuk-tuk page.`); } catch (e) { rem.disabled = false; toast((e && e.say) || "That did not work. Try again."); } };
+        const NAMES = { licence: "Driving licence", registration: "Registration", insurance: "Insurance" };
+        for (const b of app.querySelectorAll("[data-papers]")) b.onclick = async () => {
+          const art = b.closest("article"), d = l.find((x) => x.id === art.dataset.d), box = art.querySelector("[data-pics]"); b.disabled = true; b.textContent = "Loading…";
+          try {
+            const urls = await Promise.all(Object.keys(NAMES).map(async (k) => [k, URL.createObjectURL(await R.paper(d.papers[k]))])); if (!box.isConnected) { urls.forEach(([, x]) => URL.revokeObjectURL(x)); return; }
+            box.innerHTML = urls.map(([k, x]) => `<p><b>${NAMES[k]}</b></p><img src="${x}" alt="${NAMES[k]} of ${esc(d.name)}" style="display:block;width:100%;border-radius:14px;cursor:zoom-in" data-pic>`).join(""); b.hidden = true;
+            for (const i of box.querySelectorAll("[data-pic]")) i.onclick = () => { const big = i.style.width !== "250%"; i.parentNode.style.overflowX = "auto"; i.style.width = big ? "250%" : "100%"; i.style.maxWidth = "none"; i.style.cursor = big ? "zoom-out" : "zoom-in"; };
+            const y = art.querySelector("[data-first]"); if (y) { y.disabled = false; y.textContent = "Let them drive"; }
+          } catch (e) { b.disabled = false; b.textContent = "Try again"; toast((e && e.say) || "The papers did not open."); }
+        };
         const test = async (b, id, yes) => { b.disabled = true; try { await R.setTester(id, yes); toast("Saved"); if (here() === at) await draw(); } catch (e) { b.disabled = false; toast((e && e.say) || "That did not work. Try again."); } };
         for (const b of app.querySelectorAll("[data-untest]")) b.onclick = () => test(b, b.dataset.untest, false);
         const find = $("[data-find]"); let run = 0; if (find) find.oninput = async () => {
@@ -5642,7 +5676,7 @@ window.CAMPUS_SERVICES = (() => {
         };
         // A no and a stop take effect at once, so they are asked twice.
         const go = (b, sure, fn) => { b.onclick = async () => { if (sure && !b.dataset.sure) { b.dataset.sure = 1; b.textContent = "Tap again"; return; } b.disabled = true; try { await fn(b.closest("article").querySelector("[data-note]").value.trim()); toast("Saved"); if (here() === at) await draw(); } catch (e) { b.disabled = false; toast((e && e.say) || "That did not work. Try again."); } }; };
-        for (const b of app.querySelectorAll("[data-to]")) go(b, b.dataset.to !== "ok", (n) => R.decide(b.closest("[data-d]").dataset.d, b.dataset.to, n));
+        for (const b of app.querySelectorAll("[data-to]")) go(b, b.dataset.to !== "ok", (n) => { const id = b.closest("[data-d]").dataset.d; return R.decide(id, b.dataset.to, n, (l.find((x) => x.id === id) || {}).papers); });
         for (const b of app.querySelectorAll("[data-close]")) go(b, false, (n) => { const id = b.closest("[data-r]").dataset.r, x = r.find((o) => String(o.id) === id); return R.closeReport(x.id, n); });
       };
       await draw();
