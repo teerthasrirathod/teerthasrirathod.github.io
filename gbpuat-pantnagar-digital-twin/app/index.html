@@ -16,7 +16,7 @@
   "use strict";
   const A = (window.CampusApp = window.CampusApp || {});
   // Filled in by tools/app_site.mjs, which puts all files into one page: the version, and the line on which each file begins.
-  const VERSION = "93b448ad0ad8", FILES = "crash.js:11,phone-size.js:110,qrcode.min.js:703,radarGeo.js:710,lightMap.js:948,logic.js:1074,groups.js:1238,ask.js:1309,who.js:1337,art.js:1451,icons.js:1547,heritage.js:1581,sky.js:1641,weather.js:1682,fx.js:1879,find.js:1902,market.js:1976,outlines.js:2010,study.js:2030,guides.js:2145,studio.js:2150,learn.js:2266,quiz.js:2419,syllabus.js:2617,mindmap.js:2714,barcode.js:2759,reader.js:2825,exams.js:2944,services.js:2948,cloud.js:3008,entry.js:3301,cloudui.js:3419,people.js:3722,surveys.js:3889,wanted.js:3982,talk.js:4075,cases.js:4294,gym.js:4364,player.js:4529,hub.js:4542,chat.js:4661,film.js:4883,safety.js:4920,shops.js:4975,usage.js:5241,ids.js:5281,team.js:5454,watch.js:5581,surprise-art.js:5673,surprise.js:5822,app.js:5850", KEY = "pantnagar-app:v1:crash", A_DAY = 10, CUT = "[...]";
+  const VERSION = "ad427a172b5f", FILES = "crash.js:11,phone-size.js:110,qrcode.min.js:704,radarGeo.js:711,lightMap.js:949,logic.js:1075,groups.js:1239,ask.js:1310,who.js:1338,art.js:1452,icons.js:1548,heritage.js:1582,sky.js:1642,weather.js:1683,fx.js:1880,find.js:1903,market.js:1977,outlines.js:2011,study.js:2031,guides.js:2146,studio.js:2151,learn.js:2267,quiz.js:2420,syllabus.js:2618,mindmap.js:2715,barcode.js:2760,reader.js:2826,exams.js:2945,services.js:2949,cloud.js:3009,entry.js:3302,cloudui.js:3420,people.js:3723,surveys.js:3890,wanted.js:3983,talk.js:4076,cases.js:4295,gym.js:4365,player.js:4530,hub.js:4543,chat.js:4662,film.js:4884,safety.js:4919,shops.js:4974,usage.js:5240,ids.js:5280,team.js:5453,watch.js:5580,surprise-art.js:5672,surprise.js:5821,app.js:5849", KEY = "pantnagar-app:v1:crash", A_DAY = 10, CUT = "[...]";
   A.version = /^[0-9a-f]{12}$/.test(VERSION) ? VERSION : "dev";
   const str = (f) => { try { const v = f(); return typeof v === "string" ? v : ""; } catch { return ""; } };
 
@@ -243,7 +243,6 @@ body:has(.gate) { background: #2a100b; } .gate { position: relative; display: fl
 .pw { position: relative; display: block; } .pw input { padding-right: 86px; } .pw button { position: absolute; right: 6px; bottom: 5px; height: 46px; padding: 0 14px; border: 0; background: none; color: var(--link); font-weight: 640; } .google { width: 100%; min-height: 60px; margin-top: 12px; gap: 12px; font-size: 19px; background: #fff; color: #1f1f1f; }
 
 /* The install guide */
-#guide { width: min(440px, calc(100% - 24px)); max-height: calc(100% - 24px); overflow: auto; padding: 26px 22px 20px; border: 0; border-radius: 34px; background: var(--card); color: var(--ink); text-align: center; } #guide::backdrop { background: #1a0805c0; } #guide > img { border-radius: 22px; } #guide h2 { margin: 12px 0 4px; font-size: 30px; } #guide ol { list-style: none; counter-reset: n; margin: 14px 0; padding: 0; text-align: left; } #guide li { counter-increment: n; display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 8px 0; font-size: 20px; line-height: 1.25; } #guide li + li { border-top: 1px solid var(--line); } #guide li::before { content: counter(n); flex: none; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: var(--lamp); color: #3a1509; font-weight: 780; } #guide .ios { width: 27px; height: 27px; vertical-align: -7px; color: var(--link); } #guide .btn { width: 100%; margin-top: 8px; min-height: 56px; }
 .sw { flex: none; width: 58px; height: 34px; border-radius: 99px; background: var(--dim); position: relative; } .sw::after { content: ""; position: absolute; left: 4px; top: 4px; width: 26px; height: 26px; border-radius: 50%; background: #fff; transition: transform .18s; } [aria-checked=true] .sw { background: #0f8a57; } [aria-checked=true] .sw::after { transform: translateX(24px); } .row:disabled .sw { opacity: .4; }
 
 /* Market and messages */
@@ -423,11 +422,9 @@ html, body { overflow-x: clip; }
 .bid { margin: 12px 0; } .bid b { display: block; font-size: 19px; } .bid strong { display: block; font-size: 22px; font-weight: 720; margin: 2px 0; } .bid p { margin: 6px 0; white-space: pre-wrap; overflow-wrap: anywhere; } .bid .acts { margin-bottom: 0; }
 /* iPhone: fields of at least 16 px, or Safari zooms the page in when somebody types. The arrow of the install guide. */
 @supports (-webkit-touch-callout: none) { input:not([type=checkbox], [type=radio]), select, textarea { font-size: max(17px, calc(16.5px / var(--z, 1))) !important; } }
-#guide.to-right, #guide.to-mid { margin-bottom: 74px; } #guide.to-top { margin-top: 74px; } #guide .point { position: fixed; bottom: 6px; left: 50%; width: 34px; height: 54px; margin-left: -17px; background: var(--lamp, #ffc83d); clip-path: polygon(35% 0, 65% 0, 65% 55%, 100% 55%, 50% 100%, 0 55%, 35% 55%); animation: point 1s ease-in-out infinite alternate; } #guide.to-right .point { left: auto; right: 22px; margin: 0; } #guide.to-top .point { bottom: auto; top: 6px; left: auto; right: 22px; margin: 0; rotate: 180deg; } @keyframes point { to { translate: 0 6px; } }
 /* The newest Safari counts cqw differently inside an enlarged or shrunk page, which left a strip beside the photo. Percent is the same everywhere. */
 .sky .ph:not(.day) { width: max(114%, calc(425px + 3.260 * env(safe-area-inset-top,0px))); left: 50%; margin-left: calc(max(114%, calc(425px + 3.260 * env(safe-area-inset-top,0px))) / -2); }
 .gate.hills .ph { left: -14%; width: 128%; } @media (min-width: 700px) { .sky .ph:not(.day) { width: 100%; left: 0; margin-left: 0; } .gate.hills .ph { left: 0; width: 100%; } }
-#guide.to-right, #guide.to-mid, #guide.to-top { padding: 18px 20px 14px; } #guide[class] > img { width: 52px; height: 52px; border-radius: 15px; } #guide[class] h2 { font-size: 25px; margin-top: 6px; outline: 0; } #guide[class] ol { margin: 6px 0; } #guide[class] li { min-height: 52px; padding: 5px 0; font-size: 18px; } #guide[class] li::before { width: 34px; height: 34px; } #guide[class] p { margin: 8px 0; font-size: 16px; } #guide[class] .btn { min-height: 46px; }
 
 /* Pantnagar: the campus as a rising sun. The sky takes its colours from where the real sun stands. */
 .sky.sunny { height: calc(430px + env(safe-area-inset-top,0px)); background: linear-gradient(var(--sky)) 0 0 / 100% 78% no-repeat #3d5a2c; } .sky.sunny.day::before { display: none; }
@@ -620,7 +617,6 @@ form > .btn:not(.main):last-child { margin-top: 14px; }
 .pw { list-style: none; margin: 0 0 16px; padding: 14px 18px; border-radius: 20px; background: var(--soft); text-align: left; } .pw li + li { margin-top: 10px; } .pw b, .pw small, .latt b, .latt small { display: block; } .pw small, .latt small { color: var(--dim); font-weight: 450; font-size: 14.500px; } .log p { margin: 0; padding: 9px 0; border-bottom: .5px solid var(--line); font-size: 15.500px; } .log small { color: var(--dim); white-space: nowrap; }
 
 /* A conversation: head, bubbles, ticks, the box to write in, windows from the bottom */
-#tabline { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; border: 0; padding: calc(9px + env(safe-area-inset-top,0px)) 20px 9px; background: var(--ink); color: var(--bg); font-size: 14px; text-align: left; } #tabline b { white-space: nowrap; font-weight: 640; text-decoration: underline; text-underline-offset: 3px; }
 main, .prev, .tones button { --me: #3a5bd0; } [data-tone=green] { --me: #1d7a50 !important; } [data-tone=violet] { --me: #6d43c4 !important; } [data-tone=rose] { --me: #b52f63 !important; } [data-tone=teal] { --me: #0f7280 !important; } [data-tone=ink] { --me: #3b3b43 !important; }
 main { --r: 20px; --r2: 6px; } [data-shape=soft] { --r: 13px !important; --r2: 5px !important; } [data-shape=sharp] { --r: 4px !important; --r2: 0px !important; }
 .chatting .chead.head:not(.bark) { position: sticky; z-index: 5; top: 0; flex-direction: row; align-items: center; gap: 10px; margin: 0 -20px; padding: calc(9px + env(safe-area-inset-top,0px)) 14px 9px; background: var(--bg); background: color-mix(in srgb, var(--bg) 88%, #0000); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); border-bottom: .5px solid var(--line); } .chead .back { flex: none; margin: 0 !important; width: 40px !important; height: 40px !important; background: none !important; }
@@ -667,7 +663,6 @@ main .btn.wide + .btn.wide { margin-top: 10px; }
 /* The name in the email, under the name */
 .mailn { display: block; color: var(--dim); font-size: 13px !important; line-height: 1.25; font-weight: 450; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .mailn:empty { display: none !important; } .person .mailn { font-size: 15px !important; margin-top: 2px; } .b .mailn { margin: -1px 0 3px; }
 /* The little phone that shows how to install */
-#guide.filmed { padding: 18px 20px 14px; } #guide.filmed h2 { margin: 0 0 12px; font-size: 24px; outline: 0; } #guide.filmed ol { position: absolute; left: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; } #guide.filmed .btn { min-height: 48px; } #guide.filmed p { margin: 8px 0; font-size: 15px; }
 .fphone { position: relative; width: 186px; height: 330px; margin: 0 auto; border: 6px solid #0c0c0e; border-radius: 34px; overflow: hidden; background: #f3f3f6; color: #16161a; box-shadow: 0 0 0 1.500px #8a8a94, 0 18px 40px -22px #000; font-size: 12px; text-align: left; }
 .fscreen { position: absolute; inset: 0; opacity: 0; transition: opacity .3s; } .fscreen.on { opacity: 1; } .fphone svg { flex: none; width: 17px; height: 17px; color: #0a62d8; }
 .fsite { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; gap: 9px; padding-top: 74px; background: linear-gradient(#fbe9d3, #f3f3f6 60%); } .fsite img { width: 58px; height: 58px; border-radius: 15px; } .fsite i { width: 62%; height: 8px; border-radius: 4px; background: #0000001c; }
@@ -678,8 +673,8 @@ main .btn.wide + .btn.wide { margin-top: 10px; }
 .fask { position: absolute; left: 8%; right: 8%; top: 38%; display: grid; gap: 7px; padding: 14px; border-radius: 16px; background: #fff; box-shadow: 0 0 0 400px #0006; } .fask u { justify-self: end; }
 .fhome { position: absolute; inset: 0; box-sizing: border-box; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-content: start; gap: 16px 12px; padding: 40px 16px; background: linear-gradient(160deg, #33507e, #a9654a); } .fhome i { aspect-ratio: 1; border-radius: 12px; background: #ffffff38; } .fhome span { display: grid; justify-items: center; gap: 3px; } .fhome img { width: 100%; border-radius: 12px; animation: fpop .5s .25s both cubic-bezier(.2, 1.6, .4, 1); } .fhome em { color: #fff; font: 600 9.500px/1 inherit; font-style: normal; font-size: 9.500px; }
 .ftap { position: absolute; z-index: 2; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; background: #e2572f66; border: 3px solid #e2572f; } .ftap[hidden] { display: none; } .ftap.go { animation: ftap 1.300s ease-in-out infinite; } @keyframes ftap { 0% { transform: scale(1.500); opacity: 0; } 35% { transform: scale(1); opacity: 1; } 55% { transform: scale(.74); } 75%, 100% { transform: scale(1.150); opacity: 0; } } @keyframes fpop { from { transform: scale(0); } }
-#guide .fsay { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; margin: 12px 0 2px; font-size: 17px; line-height: 1.25; text-align: left; } .fsay span { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--lamp); color: #3a1509; font-weight: 780; } .fsay em { font-style: normal; } .fdots { display: flex; justify-content: center; } .fdots button { width: 32px; height: 32px; padding: 0; border: 0; background: none; } .fdots button::before { content: ""; display: block; width: 8px; height: 8px; margin: auto; border-radius: 50%; background: var(--dim); opacity: .4; } .fdots .on::before { background: var(--accent); opacity: 1; }
-@media (max-height: 640px) { .fphone { zoom: .8; } } @media (prefers-reduced-motion: reduce) { .ftap.go, .fhome img { animation: none; } #guide.filmed ol { position: static; width: auto; height: auto; clip-path: none; } .fscreen { transition: none; } }
+.fsay { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; margin: 12px 0 2px; font-size: 17px; line-height: 1.25; text-align: left; } .fsay span { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--lamp); color: #3a1509; font-weight: 780; } .fsay em { font-style: normal; } .fdots { display: flex; justify-content: center; } .fdots button { width: 32px; height: 32px; padding: 0; border: 0; background: none; } .fdots button::before { content: ""; display: block; width: 8px; height: 8px; margin: auto; border-radius: 50%; background: var(--dim); opacity: .4; } .fdots .on::before { background: var(--accent); opacity: 1; }
+@media (max-height: 640px) { .fphone { zoom: .8; } } @media (prefers-reduced-motion: reduce) { .ftap.go, .fhome img { animation: none; } .fscreen { transition: none; } }
 /* Saying yes to the terms: what is kept, the age, the tick */
 .deal { list-style: none; margin: 18px 0 0; padding: 4px 18px; border-radius: 24px; background: var(--card); } .deal li { padding: 13px 0; } .deal li + li { border-top: 1px solid var(--line); } .deal b { display: block; font-size: 18px; line-height: 1.25; } .deal span { display: block; margin-top: 3px; font-size: 15.500px; line-height: 1.4; } .deal [lang=hi], .yes small { color: var(--dim); }
 .yes { display: flex; align-items: flex-start; gap: 14px; margin: 18px 0 0; padding: 16px 18px; border-radius: 22px; background: var(--soft); font-size: 17px; line-height: 1.35; font-weight: 600; cursor: pointer; } .yes input { flex: none; width: 28px; height: 28px; min-height: 0; margin: 0; padding: 0; accent-color: var(--accent); } .yes span { flex: 1; min-width: 0; } .yes small { display: block; margin-top: 4px; font-size: 15px; font-weight: 450; } .yes a { color: var(--link); }
@@ -691,6 +686,12 @@ main .btn.wide + .btn.wide { margin-top: 10px; }
 .cmp li { padding: 10px 0; border-top: 1px solid var(--line); } .cmp button { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: 15.500px; text-align: left; } .cmp button span { display: flex; align-items: center; gap: 8px; color: var(--dim); } .cmp details button span, .dishes details .cmp button span { color: var(--ink); } .cmp button b { flex: none; font-weight: 620; } .dishes > .cmp { padding: 0 14px; border-radius: 18px; background: var(--card); box-shadow: var(--lift); } .dishes > .cmp > li:first-child { border-top: 0; } .dishes details .cmp li { padding: 0; } .buybar .btn small { display: inline; margin-left: 10px; font-weight: 500; opacity: .8; }
 .rich .b.me .nm { color: #ffffffd9; } .cmp button { min-height: 38px; } .foods { grid-template-columns: repeat(3, 1fr); } .foods a { min-height: 84px; padding: 12px; } .foods b { font-size: 15px; } .foods small { font-size: 12.500px; line-height: 1.25; }
 .gate[lang="hi"] h1 { line-height: 1.12; } .guestcard .btn.wide { margin-top: 10px; }
+
+/* The install page: all that a phone sees before the app is on it */
+.gate.getapp { background: radial-gradient(120% 60% at 50% 28%, #8a2a14, #2a100b 78%); align-items: center; text-align: center; --dim: #f3d9c6; } .gate.getapp .in { margin: auto; padding-top: calc(20px + env(safe-area-inset-top,0px)); } .getapp .in > img { border-radius: 30px; box-shadow: 0 20px 44px -18px #000; } .gate.getapp h1 { margin: 22px 0 28px; font-size: 34px; line-height: 1.05; }
+.gate.getapp .btn.main { width: 100%; min-height: 68px; margin: 0; font-size: 24px; } .gate.getapp .btn.main:disabled { opacity: 1; background: #ffffff26; color: #fff; } .gate.getapp .tell { min-height: 56px; margin: 18px 0 0; font-size: 17px; line-height: 1.4; color: #ffe3b0; } .gate.getapp > .small { flex: none; margin: 0; padding: 14px 20px calc(18px + env(safe-area-inset-bottom,0px)); color: #f3d9c6; font-size: 14px; }
+.gate.getapp.ios h1 { margin: 0 0 18px; font-size: 28px; } .gate.getapp.ios .fsay { font-size: 19px; color: #fff; margin: 16px 0 2px !important; } .gate.getapp.ios.out .in { padding-top: 14px; padding-bottom: 4px; } .gate.getapp.ios.out > .small { padding: 6px 0 12px; } .gate.getapp.ios .tell { min-height: 0; margin: 10px 0 0; font-size: 15px; } .gate.getapp.ios .btn.main { margin-top: 12px; } .unseen { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); }
+.gate.getapp.ios:not(.out) > .small { padding-bottom: calc(66px + env(safe-area-inset-bottom,0px)); } .getapp .point { position: fixed; z-index: 3; bottom: 6px; left: 50%; width: 34px; height: 54px; margin-left: -17px; background: #ffc83d; clip-path: polygon(35% 0, 65% 0, 65% 55%, 100% 55%, 50% 100%, 0 55%, 35% 55%); animation: point 1s ease-in-out infinite alternate; } .getapp .point.right { left: auto; right: 22px; margin: 0; } .getapp .point.up { bottom: auto; top: 6px; left: auto; right: 22px; margin: 0; rotate: 180deg; } @keyframes point { to { translate: 0 6px; } } @media (prefers-reduced-motion: reduce) { .getapp .point { animation: none; } }
 </style>
 </head>
 <body>
@@ -4881,12 +4882,12 @@ window.CAMPUS_SERVICES = (() => {
 </script>
   <script>
 /* Installing, shown on a small phone: where to tap, one step after the other, again and again. Drawn with page elements, so it needs no video.
-   Only for browsers without an install button of their own (iPhone, and Android browsers other than Chrome). */
+   Only for iPhone and iPad: Apple gives web pages no install button. Android never sees it. */
 (() => {
   "use strict";
   const A = (window.CampusApp = window.CampusApp || {});
   const I = (d, w = 2) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-  const SHARE = I('<path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/>'), DOTS = I('<path d="M5 12h.01M12 12h.01M19 12h.01"/>', 4), UP = I('<path d="M12 5h.01M12 12h.01M12 19h.01"/>', 4), PLUS = I('<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/>');
+  const SHARE = I('<path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/>'), DOTS = I('<path d="M5 12h.01M12 12h.01M19 12h.01"/>', 4), PLUS = I('<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/>');
   const LOGO = '<img src="logo-poster-192.png" alt="">', site = `<div class="fsite">${LOGO}<b>Pantnagar Campus</b><i></i><i></i></div>`;
   const row = (t, i, on) => `<p class="${on ? "on" : ""}"><span>${t}</span>${i}</p>`, grey = '<p class="g"><span></span></p>';
   const sheet = `<div class="fsheet">${grey}${grey}${row("Add to Home Screen", PLUS, 1)}${grey}</div>`, add = `<div class="fsheet full"><header><u>Cancel</u><u class="on">Add</u></header><div class="fadd">${LOGO}<b>Pantnagar</b></div></div>`;
@@ -4901,8 +4902,6 @@ window.CAMPUS_SERVICES = (() => {
     ioschrome: [[page(bar("top", "", SHARE)), 87, 8, "Tap <b>Share</b> at the top, beside the address"], ...end],
     iosother: [[page(bar("low", "", DOTS)), 86, 92, "Open the browser menu"], [page(bar("low", "", DOTS), `<div class="fmenu low">${row("Share", SHARE, 1)}${grey}${grey}</div>`), 62, 51, "Tap <b>Share</b>"], ...end],
     inapp: [[page(bar("top", "", "")) + '<div class="fbtn">Open in Safari</div>', 50, 78, "Tap <b>Open in Safari</b> below"], [page(bar("low", "", DOTS)) + '<div class="fbtn">Install the app</div>', 50, 74, "In Safari, tap <b>Install the app</b>. It shows the rest"]],
-    tochrome: [[page(bar("top", "", "")) + '<div class="fbtn">Open in Chrome</div>', 50, 78, "Tap <b>Open in Chrome</b> below"], [page(bar("top", "", UP)) + '<div class="fbtn">Install the app</div>', 50, 78, "In Chrome, tap <b>Install the app</b>"], [page(bar("top", "", UP), '<div class="fask"><b>Install app</b><span>Pantnagar</span><u class="on">Install</u></div>'), 78, 60, "Tap <b>Install</b>"], [home, 0, 0, "Done. Open <b>Pantnagar</b> from your home screen"]],
-    chrome: [[page(bar("top", "", UP)), 88, 8, "Tap <b>⋮</b> at the top right"], [page(bar("top", "", UP), `<div class="fmenu top">${grey}${grey}${row("Add to Home screen", PLUS, 1)}${grey}</div>`), 62, 34, "Tap <b>Add to Home screen</b>"], [page(bar("top", "", UP), '<div class="fask"><b>Install app</b><span>Pantnagar</span><u class="on">Install</u></div>'), 78, 60, "Tap <b>Install</b>"], [home, 0, 0, "Done. Open <b>Pantnagar</b> from your home screen"]],
   };
   // Puts the film into `box` and runs it until the box is gone. A tap on a dot shows that step and stays there a little longer.
   A.playFilm = (box, kind) => {
@@ -6627,18 +6626,17 @@ window.CAMPUS_SERVICES = (() => {
   };
 
   // --- Landing page: what a person sees who opens the link in a browser ------------------------------------------
-  // Installed, or a classmate's shared outline or offer: straight in. Otherwise: what this is, and one Install button.
   // With "Desktop site" on, Chrome does not say Android: phone-size.js has noticed the finger and the tall screen.
   const UA = navigator.userAgent, ANDROID = /Android/i.test(UA) || !!window.PHONE_AS_DESKTOP, IOS = /iPhone|iPad|iPod/i.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1);
   const INAPP = /; wv\)|FBAN|FBAV|Instagram|WhatsApp|Line\//i.test(UA), installed = () => ["standalone", "fullscreen", "minimal-ui"].some((m) => matchMedia(`(display-mode: ${m})`).matches) || navigator.standalone === true;
-  const STEPS = (list) => `<ol class="steps">${list.map((x) => `<li>${x}</li>`).join("")}</ol>`;
   // On Android only Google Chrome is sure to make a real app. Other browsers (Firefox, Edge, Opera, Brave, phone makers' own,
   // Samsung's on other phones) often put a mere shortcut on the home screen, even when they offer to "install".
   const BRANDS = navigator.userAgentData && navigator.userAgentData.brands, CHROME = !INAPP && !navigator.brave && (BRANDS && BRANDS.length ? BRANDS.some((b) => b.brand === "Google Chrome") : A.isChrome(UA));
   const viaChrome = ANDROID && !IOS && !CHROME;
   // The same screen in Chrome. The part after # cannot travel in such a link, so it goes as ?go= and is put back on arrival.
   const inChrome = (install) => { const here = location.href.split(/[?#]/)[0], go = location.hash.slice(1), q = new URLSearchParams({ ...(install ? { install: 1 } : {}), ...(A.goodScreen(go) ? { go } : {}) }).toString(), back = here + "?" + (install ? q + "&nochrome=1" : q); return `intent://${here.replace(/^https?:\/\//, "")}${q ? "?" + q : ""}#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(back)};end`; };
-  const came = new URLSearchParams(location.search), arrived = { install: came.has("install"), nochrome: came.has("nochrome") };
+  const returning = /[?&](code|error)=/.test(location.search);   // from the Google login
+  const came = new URLSearchParams(location.search), arrived = { nochrome: came.has("nochrome") };
   if (came.has("install") || came.has("go")) { const g = came.get("go") || location.hash.slice(1); history.replaceState(null, "", location.pathname + (A.goodScreen(g) ? "#" + g : "")); }
   // Sign-in, account and the shared market (cloudui.js). Off until registering is enabled in Supabase.
   A.dropLocal = (id) => db.remove("offers", id);
@@ -6659,61 +6657,48 @@ window.CAMPUS_SERVICES = (() => {
   A.cloudScreens({ S, app, $, page, esc, ul, opts, icon, kindBar, shrink, share, toast, onForm, removeBtn, local: () => db.all("offers"), inapp: INAPP && !installed(), chrome: () => (IOS ? inSafari() : inChrome()), go: () => go(), more: () => `<h2>More</h2>${ul([["#news", "Notices", "News for everybody"], ["#more", "Everything else", "Certificates, library, tools to try"], ["#about", "What is real", "What works, and who makes this"], ["#backup", "Backup", "Save or move your lists"]].map(([h, t, x]) => link(h, t, x)).join(""))}<button class="btn" data-install hidden>Install the app</button>` });
   // Leaves the browser inside Instagram and the like. Works from about iOS 17; older ones copy the link.
   const inSafari = () => "x-safari-" + location.href;
-  // Apple gives web pages no install button, so this shows the exact taps for the browser in use. From version 26,
-  // Safari keeps Share behind the three dots.
-  function guide(title, steps, after, film) {
-    const box = document.createElement("dialog"); box.id = "guide"; box.setAttribute("aria-labelledby", "guide-h");
-    if (film) box.className = "filmed"; box.innerHTML = `${film ? "" : '<img src="logo-poster-192.png" alt="" width="76" height="76">'}<h2 id="guide-h" tabindex="-1" autofocus>${title}</h2>${film ? "<div data-film></div>" : ""}<ol>${steps.map((x) => `<li><span>${x}</span></li>`).join("")}</ol>${after}<button class="btn" data-x>Close</button>`;
-    document.body.append(box); box.onclose = () => box.remove(); $("[data-x]", box).onclick = () => box.close(); box.showModal(); if (film) A.playFilm($("[data-film]", box), film); return box;
-  }
-  const iosGuide = () => {
-    const pic = (d) => `<svg class="ios" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-    const SHARE = pic('<path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/>'), DOTS = pic('<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="4"/>'), PLUS = pic('<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/>');
-    const chrome = /CriOS/.test(UA), other = /FxiOS|EdgiOS|OPiOS|OPT\//.test(UA), stuck = INAPP || /GSA\//.test(UA) || !/Safari\//.test(UA), v = +(/Version\/(\d+)/.exec(UA) || [])[1] || 0;
-    const add = [`Scroll down and tap <b>Add to Home Screen</b> ${PLUS}`, "Tap <b>Add</b> at the top right"];
-    const steps = stuck ? ["Tap <b>Open in Safari</b> below", "Tap <b>Install the app</b> there"]
-      : chrome ? [`Tap <b>Share</b> ${SHARE} at the top, beside the address`, ...add] : other ? [`Open the browser menu and tap <b>Share</b> ${SHARE}`, ...add]
-      : v >= 26 ? [`Tap the <b>three dots</b> ${DOTS} next to the address bar`, `Tap <b>Share</b> ${SHARE}`, ...add] : [`Tap <b>Share</b> ${SHARE} in the Safari bar`, ...add];
-    const box = guide(stuck ? "Open it in Safari first" : "Install on iPhone", steps, stuck ? `<a class="btn main" href="${esc(inSafari())}">Open in Safari</a><button class="btn" data-copy>Nothing opens? Copy the link</button>` : `<p>Then open <b>Pantnagar</b> from your home screen${A.cloud.session ? " and log in once more with the same number and PIN" : ""}.</p><p class="dim">${!chrome && !other && v >= 26 ? "Do you already see Share? Then skip step 1. " : ""}Not in the list? Tap <b>View More</b> or scroll to the end.</p>`, stuck ? "inapp" : chrome ? "ioschrome" : other ? "iosother" : v >= 26 ? "safari26" : "safari");
-    // An arrow towards the button that has to be tapped first: Safari's is at the bottom, Chrome's at the top.
-    if (!stuck && !other && !/iPad|Macintosh/.test(UA)) { box.classList.add(chrome ? "to-top" : v >= 26 ? "to-right" : "to-mid"); box.insertAdjacentHTML("beforeend", '<i class="point" aria-hidden="true"></i>'); }
-    const c = $("[data-copy]", box); if (c) c.onclick = async () => { const u = location.href.split(/[?#]/)[0]; try { await navigator.clipboard.writeText(u); c.textContent = "Copied. Now open Safari"; } catch { c.outerHTML = `<input readonly aria-label="Link" value="${esc(u)}">`; } };
-  };
-  // Installing: Chrome's own question where it exists, otherwise the exact taps.
-  const canInstall = () => web && !installed() && !A.haveApp && (!!installer || IOS || ANDROID);
-  const OLD = '<p class="dim">Already have a Pantnagar icon that opens in a browser? That is only a shortcut. Hold it, tap <b>Remove</b>, then install.</p>';
-  const chromeGuide = (none) => {
-    const box = guide(none ? "Chrome did not open" : "Install it with Chrome", none ? ["Get Chrome from the Play Store", "Open this page in Chrome", "Tap <b>Install the app</b>"] : ["Open this page in Chrome", "Tap <b>Install the app</b> there", "Log in with the same number or email"],
-      `<p>Other browsers often add only a shortcut, not the real app.</p>${none ? '<a class="btn main" href="https://play.google.com/store/apps/details?id=com.android.chrome">Get Chrome</a>' : `<a class="btn main" href="${esc(inChrome(true))}">Open in Chrome</a>`}<button class="btn" data-copy>Copy the link</button>${OLD}${none ? "" : '<p class="dim">Nothing opens? <a href="https://play.google.com/store/apps/details?id=com.android.chrome">Get Chrome</a>, or copy the link and paste it there.</p>'}`, none ? "" : "tochrome");
-    const c = $("[data-copy]", box); c.onclick = async () => { const u = location.href.split("?")[0]; try { await navigator.clipboard.writeText(u); c.textContent = "Copied. Paste it in Chrome"; } catch { c.outerHTML = `<input readonly aria-label="Link" value="${esc(u)}">`; } };
-  };
-  // In a browser tab although the app is on this phone: a thin line at the top leads back into the app. Without the app it installs it.
+  // --- The install page --------------------------------------------------------------------------------------------
+  // A phone that opens the link in a browser sees this page and nothing else of the app: one button. The app itself runs only
+  // when it is opened from its icon (or, on Android, from a link after installing: Android then opens the app by itself).
+  // Open without installing: emergency numbers and safety. A computer uses the app in the browser as before.
   A.isApp = installed; A.haveApp = false;
-  const intoApp = () => { const u = location.href.split(/[?#]/)[0].replace(/^https?:\/\//, ""), g = location.hash.slice(1); location.href = `intent://${u}${A.goodScreen(g) ? "?" + new URLSearchParams({ go: g }) : ""}#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end`; setTimeout(() => { if (!document.hidden) toast("Close this tab and open Pantnagar from your home screen."); }, 1600); };
-  const tabLine = () => {
-    let b = document.getElementById("tabline"); const on = web && !installed() && !INAPP && (ANDROID || IOS) && !!A.cloud.session && !document.querySelector(".gate"); if (!on) { if (b) b.remove(); return; }
-    if (!b) { b = document.createElement("button"); b.id = "tabline"; b.type = "button"; app.before(b); }
-    b.innerHTML = A.haveApp ? "<span>You are in the browser</span><b>Open the app</b>" : "<span>Full screen, with message alerts</span><b>Install the app</b>"; b.onclick = () => (A.haveApp ? intoApp() : install());
+  const needsApp = (screen) => web && !returning && (ANDROID || IOS) && !installed() && !["help", "safety"].includes(screen);
+  const canInstall = () => web && !installed() && !!installer;   // on a computer
+  const install = async () => { if (!installer) return false; const i = installer; installer = null; await i.prompt(); return (await i.userChoice).outcome === "accepted"; };
+  // Leads from the browser into the installed Android app.
+  const intoApp = () => { const u = location.href.split(/[?#]/)[0].replace(/^https?:\/\//, ""), g = location.hash.slice(1); location.href = `intent://${u}${A.goodScreen(g) ? "?" + new URLSearchParams({ go: g }) : ""}#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end`; setTimeout(() => { if (!document.hidden) toast("Open Pantnagar from your home screen."); }, 1600); };
+  const copyLink = async (b) => { const u = location.href.split(/[?#]/)[0]; try { await navigator.clipboard.writeText(u); b.textContent = "Copied"; } catch { b.outerHTML = `<input readonly aria-label="Link" value="${esc(u)}">`; } };
+  // Android. Chrome gives its install question only after one tap and about 30 seconds on the page (web.dev/articles/install-criteria).
+  // So a tap that comes too early waits here and says so. `at`: "" | wait | menu | putting | done | nochrome.
+  const since = Date.now(), WAIT = 40000; let at = arrived.nochrome && viaChrome ? "nochrome" : "", ticking = 0;
+  const MENU = "Tap <b>\u22ee</b> at the top right, then <b>Add to Home screen</b>, then <b>Install</b>.";
+  const androidPage = () => {
+    const have = A.haveApp || at === "done", [label, words] = have ? ["Open the app", "It is on your phone."] : { "": ["Install now", ""], wait: ["Getting ready\u2026", `Chrome needs up to 30 seconds the first time. Keep this page open.<br><br>Do not want to wait? ${MENU}`], menu: ["", MENU], putting: ["Installing\u2026", "This takes a few seconds."], nochrome: ["Get Chrome", "The app installs with Google Chrome. Get it, then open this link in Chrome."] }[at];
+    app.innerHTML = `<div class="gate getapp"><div class="in"><img src="logo-poster-192.png" alt="" width="112" height="112"><h1 tabindex="-1">Pantnagar Campus</h1>${label ? `<button class="btn main" data-get${["wait", "putting"].includes(at) && !have ? " disabled" : ""}>${label}</button>` : ""}<p class="tell" role="status">${words}</p>${at === "nochrome" ? '<button class="plain" data-copy>Copy the link</button>' : ""}</div><a class="small" href="#help">Emergency numbers</a></div>`;
+    const c = $("[data-copy]"), b = $("[data-get]"); if (c) c.onclick = () => copyLink(c);
+    if (b) b.onclick = async () => {
+      if (have) { intoApp(); return; }
+      if (at === "nochrome") { location.href = "https://play.google.com/store/apps/details?id=com.android.chrome"; return; }
+      // If Chrome opens, this page goes to the back and the next line is never seen.
+      if (viaChrome) { location.href = inChrome(true); setTimeout(() => { if (!document.hidden) step("nochrome"); }, 1800); return; }
+      if (!installer) { step("wait"); return; }
+      if (await install()) { step("putting"); setTimeout(() => { if (at === "putting") step("done"); }, 20000); } else step("");
+    };
   };
-  if (ANDROID && web && !installed() && navigator.getInstalledRelatedApps) navigator.getInstalledRelatedApps().then((l) => { if (l.length) { A.haveApp = true; bindInstall(); tabLine(); } }).catch(() => {});
-  const install = async () => {
-    // If Chrome opens, this page goes to the back and the guide is never seen.
-    if (viaChrome) { location.href = inChrome(true); setTimeout(() => { if (!document.hidden && !document.querySelector("dialog[open]")) chromeGuide(); }, 1200); return; }
-    if (installer) { const i = installer; installer = null; await i.prompt(); return; }
-    if (IOS) iosGuide(); else guide("Install the app", ["Tap <b>\u22ee</b> at the top right of Chrome", "Tap <b>Add to Home screen</b>, then <b>Install</b>"], `<p class="dim">Already installed? Open <b>Pantnagar</b> from your home screen.</p>${OLD}`, "chrome");
+  const step = (x) => {
+    at = x; clearInterval(ticking); if (needsApp(where[0])) S.getapp();
+    if (x === "wait") ticking = setInterval(() => { if (installer) step(""); else if (Date.now() - since > WAIT) step("menu"); }, 500);
   };
-  // Sent here from another browser to install.
-  const arrive = () => {
-    // On an iPhone inside Instagram or Facebook nothing can be installed, so the way out is shown at once, one time a day.
-    if (IOS && INAPP && web) { const K = "pantnagar-app:v1:out", d = new Date().toDateString(); try { if (localStorage.getItem(K) === d) return; localStorage.setItem(K, d); } catch { /* shown again */ } iosGuide(); return; }
-    // The first visit in a browser without an install button of its own: how to install is shown at once, one time.
-    if (web && !installed() && !arrived.install && (IOS || viaChrome)) { const K = "pantnagar-app:v1:shown-how"; let seen; try { seen = localStorage.getItem(K); if (!seen) localStorage.setItem(K, "1"); } catch { seen = "1"; } if (!seen) setTimeout(() => { if (!document.querySelector("dialog[open]") && !document.hidden && !A.haveApp) (IOS ? iosGuide : chromeGuide)(); }, 1500); return; }
-    if (!arrived.install || installed() || !web) return;
-    if (viaChrome) { if (arrived.nochrome) chromeGuide(true); return; }
-    if (!ANDROID) return;
-    const box = guide("One more tap", ["Tap <b>Install the app</b>", "Open <b>Pantnagar</b> from your home screen", "Log in with the same number or email"], `<button class="btn main" data-go>Install the app</button>${OLD}`);
-    $("[data-go]", box).onclick = () => { box.close(); install(); };
+  // iPhone and iPad. Apple gives web pages no install button, so the taps are shown for the browser in use. From version 26,
+  // Safari keeps Share behind the three dots.
+  const iosPage = () => {
+    const pad = /iPad|Macintosh/.test(UA), chrome = /CriOS/.test(UA), other = /FxiOS|EdgiOS|OPiOS|OPT\//.test(UA), stuck = INAPP || /GSA\//.test(UA) || !/Safari\//.test(UA), v = +(/Version\/(\d+)/.exec(UA) || [])[1] || 0;
+    const film = stuck ? "inapp" : chrome ? "ioschrome" : other ? "iosother" : v >= 26 ? "safari26" : "safari", signed = !!A.cloud.session;
+    app.innerHTML = `<div class="gate getapp ios${stuck ? " out" : ""}"><div class="in"><h1 tabindex="-1">${stuck ? "Open it in Safari first" : `Install on your ${pad ? "iPad" : "iPhone"}`}</h1><div data-film></div><ol class="unseen">${A.FILMS[film].map((f) => `<li>${f[3]}</li>`).join("")}</ol>${stuck ? `<a class="btn main" href="${esc(inSafari())}">Open in Safari</a><button class="plain" data-copy>Nothing opens? Copy the link</button>` : `<p class="tell">Installed already? Open <b>Pantnagar</b> from your home screen${signed ? " and log in there once" : ""}.</p>`}</div><a class="small" href="#help">Emergency numbers</a>${stuck || other || pad ? "" : `<i class="point ${chrome ? "up" : v >= 26 ? "right" : ""}" aria-hidden="true"></i>`}</div>`;
+    A.playFilm($("[data-film]"), film); const c = $("[data-copy]"); if (c) c.onclick = () => copyLink(c);
   };
+  S.getapp = () => (IOS ? iosPage() : androidPage());
+  if (ANDROID && web && !installed() && navigator.getInstalledRelatedApps) navigator.getInstalledRelatedApps().then((l) => { if (l.length) { A.haveApp = true; if (needsApp(where[0])) S.getapp(); } }).catch(() => {});
   const invite = () => share("Pantnagar Campus", `Exam dates, tuk-tuks, fees, a campus market and more, in one app for Pantnagar. Free, made by students.\n${location.href.split(/[?#]/)[0]}`);
   // Why to install, shown where it helps. "Later" keeps it away for two days.
   const LATER = "pantnagar-app:v1:install-later";
@@ -6723,7 +6708,7 @@ window.CAMPUS_SERVICES = (() => {
     box.innerHTML = `<section class="put"><div class="mini" aria-hidden="true">${"<i></i>".repeat(5)}<img src="logo-poster-192.png" alt=""><i></i><i></i></div><div><h2>Know when someone messages you</h2><p>Install the app and turn on alerts. It opens full screen, and exam dates open without internet.</p><button class="btn main" data-install>Install the app</button><button class="plain" data-no>Later</button></div></section>`;
     $("[data-no]", box).onclick = () => { try { localStorage.setItem(LATER, String(Date.now() + 1728e5)); } catch { /* shown again next time */ } box.innerHTML = ""; }; bindInstall();
   };
-  const bindInstall = () => { for (const b of document.querySelectorAll("[data-install]")) { b.hidden = !canInstall(); b.onclick = install; if (viaChrome) b.textContent = "Install with Chrome"; } };
+  const bindInstall = () => { for (const b of document.querySelectorAll("[data-install]")) { b.hidden = !canInstall(); b.onclick = install; } };
   A.install = { bind: bindInstall };
   // The moments (A.MOMENTS). In a browser: install. In the app with alerts off: turn them on. It waits until the person has
   // stopped typing and no other window is open, for three minutes at most.
@@ -6736,7 +6721,7 @@ window.CAMPUS_SERVICES = (() => {
       if (++n > 180 || !kind()) { clearInterval(waits); waits = 0; return; }
       calm = document.hidden || document.querySelector("dialog[open]") || document.activeElement && document.activeElement.matches("input, textarea") ? 0 : calm + 1; if (calm < 3) return;
       clearInterval(waits); waits = 0; const way = kind(), [t, x] = M[way](name && esc(String(name).slice(0, 40)));
-      note("shown"); const d = A.sheet(`<h2>${t}</h2><p>${x}</p><button class="btn main wide" data-yes>${way === "app" ? (viaChrome ? "Install with Chrome" : "Install the app") : "Turn on alerts"}</button><button class="btn wide" data-no>Not now</button>`);
+      note("shown"); const d = A.sheet(`<h2>${t}</h2><p>${x}</p><button class="btn main wide" data-yes>${way === "app" ? "Install the app" : "Turn on alerts"}</button><button class="btn wide" data-no>Not now</button>`);
       $("[data-no]", d).onclick = () => { note("no"); d.close(); }; $("[data-yes]", d).onclick = (e) => { if (way === "app") { d.close(); install(); } else A.alertsOn(e.currentTarget, () => d.close()); };
     }, 1000);
   };
@@ -6763,11 +6748,10 @@ window.CAMPUS_SERVICES = (() => {
     where = f ? [a, b || ""] : ["home", ""];
     document.getElementById("pick").hidden = true;
     app.onclick = null; app.classList.remove("chatting");
-    const first = A.gate();
+    const gate = A.gate(), first = needsApp(a) ? S.getapp : gate;
     if (first) first(); else (f || S.home)(b, new URLSearchParams(query));
     showDock(!first && !(a === "teamchat" || ((a === "chats" || a === "groups" || a === "shop" || (a === "market" && b !== "new")) && b)));
     scrollTo(0, 0);
-    tabLine();
     if (go.ran && !(f === S.find && document.activeElement && document.activeElement.matches("input"))) { const h = $("h1"); if (h) h.focus({ preventScroll: true }); }
     go.ran = true;
   }
@@ -6783,12 +6767,11 @@ window.CAMPUS_SERVICES = (() => {
     if (!still) app.animate([{ transform: `translateX(${way ? 22 : -22}px)`, opacity: 0.5 }, { transform: "none", opacity: 1 }], { duration: 150, easing: "cubic-bezier(.2,.8,.3,1)" });
   };
   let installer = null;
-  addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installer = e; bindInstall(); const b = $("[data-put]"); if (b && !b.innerHTML) putCard(b); });
-  addEventListener("appinstalled", () => { installer = null; bindInstall(); toast("Installed. Open Pantnagar from your home screen."); });
+  addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installer = e; bindInstall(); if (at === "wait" || at === "menu") step(""); const b = $("[data-put]"); if (b && !b.innerHTML) putCard(b); });
+  addEventListener("appinstalled", () => { installer = null; bindInstall(); if (needsApp(where[0])) step("done"); else toast("Installed. Open Pantnagar from your home screen."); });
   addEventListener("hashchange", move);
-  const known = () => [A.cloud.on, !!A.cloud.session, !!A.cloud.mustAgree, !!A.cloud.askAge, !!(A.cloud.profile && A.cloud.profile.ready), ...["role", "admin", "confirmed", "listed"].map((k) => A.cloud.profile && A.cloud.profile[k])].join(), before = known(), returning = /[?&](code|error)=/.test(location.search);
+  const known = () => [A.cloud.on, !!A.cloud.session, !!A.cloud.mustAgree, !!A.cloud.askAge, !!(A.cloud.profile && A.cloud.profile.ready), ...["role", "admin", "confirmed", "listed"].map((k) => A.cloud.profile && A.cloud.profile[k])].join(), before = known();
   if (returning) app.innerHTML = '<p style="padding:40vh 0;text-align:center">Signing in…</p>'; else go();
-  arrive();
   // The ways to log in may have changed since the last visit: draw them again, unless someone is already typing.
   const ways = () => !!A.cloud.ways.google + "," + !!A.cloud.ways.password, shown = ways();
   if (web) A.cloud.start({ installed: installed() }).then(() => { if (returning || known() !== before || (ways() !== shown && !A.cloud.session && !$("form"))) go(); });
