@@ -16,7 +16,7 @@
   "use strict";
   const A = (window.CampusApp = window.CampusApp || {});
   // Filled in by tools/app_site.mjs, which puts all files into one page: the version, and the line on which each file begins.
-  const VERSION = "6c8c4f4e0eeb", FILES = "crash.js:11,phone-size.js:110,qrcode.min.js:696,radarGeo.js:703,lightMap.js:941,logic.js:1067,groups.js:1231,ask.js:1302,who.js:1330,art.js:1441,icons.js:1537,heritage.js:1571,sky.js:1631,weather.js:1672,fx.js:1869,find.js:1892,market.js:1966,outlines.js:2000,study.js:2020,guides.js:2135,studio.js:2140,learn.js:2256,quiz.js:2409,syllabus.js:2607,mindmap.js:2704,barcode.js:2749,reader.js:2804,exams.js:2919,services.js:2923,cloud.js:2983,cloudui.js:3250,people.js:3525,surveys.js:3692,wanted.js:3785,talk.js:3878,cases.js:4097,gym.js:4167,player.js:4332,hub.js:4345,chat.js:4464,film.js:4686,safety.js:4723,shops.js:4778,usage.js:5044,ids.js:5084,team.js:5215,watch.js:5342,surprise-art.js:5434,surprise.js:5583,app.js:5611", KEY = "pantnagar-app:v1:crash", A_DAY = 10, CUT = "[...]";
+  const VERSION = "93b448ad0ad8", FILES = "crash.js:11,phone-size.js:110,qrcode.min.js:703,radarGeo.js:710,lightMap.js:948,logic.js:1074,groups.js:1238,ask.js:1309,who.js:1337,art.js:1451,icons.js:1547,heritage.js:1581,sky.js:1641,weather.js:1682,fx.js:1879,find.js:1902,market.js:1976,outlines.js:2010,study.js:2030,guides.js:2145,studio.js:2150,learn.js:2266,quiz.js:2419,syllabus.js:2617,mindmap.js:2714,barcode.js:2759,reader.js:2825,exams.js:2944,services.js:2948,cloud.js:3008,entry.js:3301,cloudui.js:3419,people.js:3722,surveys.js:3889,wanted.js:3982,talk.js:4075,cases.js:4294,gym.js:4364,player.js:4529,hub.js:4542,chat.js:4661,film.js:4883,safety.js:4920,shops.js:4975,usage.js:5241,ids.js:5281,team.js:5454,watch.js:5581,surprise-art.js:5673,surprise.js:5822,app.js:5850", KEY = "pantnagar-app:v1:crash", A_DAY = 10, CUT = "[...]";
   A.version = /^[0-9a-f]{12}$/.test(VERSION) ? VERSION : "dev";
   const str = (f) => { try { const v = f(); return typeof v === "string" ? v : ""; } catch { return ""; } };
 
@@ -658,6 +658,9 @@ dialog.player { width: 100vw; height: 100dvh; max-height: none; padding: 0; bord
 .slist { list-style: none; margin: 10px 0 0; padding: 0; max-height: 42vh; overflow-y: auto; } .slist li { display: flex; gap: 12px; padding: 10px 0; font-size: 17px; } .slist li + li { border-top: .5px solid var(--line); } .slist li b { flex: none; min-width: 34px; } .slist span { flex: 1; min-width: 0; overflow-wrap: anywhere; } .slist em { font-style: normal; color: var(--dim); } .stotal { display: flex; justify-content: space-between; margin: 6px 0 0; padding-top: 12px; border-top: 1px solid var(--line); font-size: 19px; }
 .pin.named { padding: 0; } button.pin { pointer-events: auto; cursor: pointer; } .pin.named span { position: absolute; left: 50%; top: 50%; width: max-content; max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 4px 10px; border-radius: 99px; background: #fff; color: #111; font-size: 13px; font-weight: 640; line-height: 1.3; box-shadow: 0 2px 8px #0005; transform: rotate(45deg) translate(-50%, 16px); transform-origin: 0 0; } @media (max-width: 345px) { .tabs button { padding: 0 14px; } }
 .cardgone { display: flex; align-items: center; gap: 14px; margin: 18px 0; padding: 14px 16px; border-radius: 20px; background: var(--card); box-shadow: var(--lift); } .cardgone span { flex: 1; min-width: 0; } .cardgone b { display: block; } .cardgone small { color: var(--dim); } .cardgone .btn { flex: none; width: auto; margin: 0; }
+.fits.tips { list-style: disc; padding-left: 20px; } .fits.tips li + li { margin-top: 5px; }
+.idno { margin: 16px 0 4px; padding: 16px 18px; border-radius: 20px; background: var(--card); box-shadow: var(--lift); } .idno > b { display: block; font-size: 28px; line-height: 1.25; font-variant-numeric: tabular-nums; letter-spacing: .04em; } .idno small { display: block; color: var(--dim); } .idno p { margin: 0; }
+.says { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 10px 0 0; font-size: 16px; } .says dt { color: var(--dim); } .says dd { margin: 0; overflow-wrap: anywhere; } .idc .says { margin-bottom: 16px; } .idc .lab { margin: 14px 0 6px; } .idc .tag { white-space: normal; margin: 0 0 2px; } .idc .acts { margin-bottom: 0; }
 .readbar { height: 6px; margin: 12px 0; border-radius: 3px; background: var(--soft); overflow: hidden; } .readbar i { display: block; height: 100%; width: 6%; border-radius: 3px; background: var(--accent); transition: width .3s; } .fits { list-style: none; margin: 8px 0; padding: 0; }
 .slist.all { max-height: none; margin-top: 0; }
 main .btn.wide + .btn.wide { margin-top: 10px; }
@@ -677,6 +680,9 @@ main .btn.wide + .btn.wide { margin-top: 10px; }
 .ftap { position: absolute; z-index: 2; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; background: #e2572f66; border: 3px solid #e2572f; } .ftap[hidden] { display: none; } .ftap.go { animation: ftap 1.300s ease-in-out infinite; } @keyframes ftap { 0% { transform: scale(1.500); opacity: 0; } 35% { transform: scale(1); opacity: 1; } 55% { transform: scale(.74); } 75%, 100% { transform: scale(1.150); opacity: 0; } } @keyframes fpop { from { transform: scale(0); } }
 #guide .fsay { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; margin: 12px 0 2px; font-size: 17px; line-height: 1.25; text-align: left; } .fsay span { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--lamp); color: #3a1509; font-weight: 780; } .fsay em { font-style: normal; } .fdots { display: flex; justify-content: center; } .fdots button { width: 32px; height: 32px; padding: 0; border: 0; background: none; } .fdots button::before { content: ""; display: block; width: 8px; height: 8px; margin: auto; border-radius: 50%; background: var(--dim); opacity: .4; } .fdots .on::before { background: var(--accent); opacity: 1; }
 @media (max-height: 640px) { .fphone { zoom: .8; } } @media (prefers-reduced-motion: reduce) { .ftap.go, .fhome img { animation: none; } #guide.filmed ol { position: static; width: auto; height: auto; clip-path: none; } .fscreen { transition: none; } }
+/* Saying yes to the terms: what is kept, the age, the tick */
+.deal { list-style: none; margin: 18px 0 0; padding: 4px 18px; border-radius: 24px; background: var(--card); } .deal li { padding: 13px 0; } .deal li + li { border-top: 1px solid var(--line); } .deal b { display: block; font-size: 18px; line-height: 1.25; } .deal span { display: block; margin-top: 3px; font-size: 15.500px; line-height: 1.4; } .deal [lang=hi], .yes small { color: var(--dim); }
+.yes { display: flex; align-items: flex-start; gap: 14px; margin: 18px 0 0; padding: 16px 18px; border-radius: 22px; background: var(--soft); font-size: 17px; line-height: 1.35; font-weight: 600; cursor: pointer; } .yes input { flex: none; width: 28px; height: 28px; min-height: 0; margin: 0; padding: 0; accent-color: var(--accent); } .yes span { flex: 1; min-width: 0; } .yes small { display: block; margin-top: 4px; font-size: 15px; font-weight: 450; } .yes a { color: var(--link); }
 /* A shop's menu: closed groups, one row for one thing, its sizes beside it. */
 .foods { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .foods a { display: grid; align-content: space-between; gap: 6px; min-height: 76px; padding: 13px 14px; border-radius: 18px; background: var(--card); box-shadow: var(--lift); color: inherit; text-decoration: none; } .foods b { font-size: 16.500px; line-height: 1.2; } .foods small { color: var(--dim); font-size: 13.500px; }
 .dishes ul { list-style: none; margin: 0; padding: 0; } .dishes details { margin: 8px 0; padding: 0 14px; border-radius: 18px; background: var(--card); box-shadow: var(--lift); } .dishes summary { display: flex; align-items: center; gap: 10px; min-height: 60px; list-style: none; cursor: pointer; } .dishes summary::-webkit-details-marker { display: none; } .dishes summary > span { flex: 1; min-width: 0; } .dishes summary b { display: block; font-size: 17px; line-height: 1.2; } .dishes summary small { color: var(--dim); font-size: 13.500px; } .dishes summary i { width: 9px; height: 9px; margin-right: 4px; border: solid var(--dim); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .18s; } .dishes details[open] summary i { transform: rotate(-135deg); } .dishes summary em { min-width: 24px; height: 24px; padding: 0 7px; border-radius: 99px; background: var(--accent); color: #fff; font: 700 14px/24px inherit; font-style: normal; line-height: 24px; text-align: center; } .dishes summary em:empty { display: none; }
@@ -684,6 +690,7 @@ main .btn.wide + .btn.wide { margin-top: 10px; }
 .sign { flex: none; display: inline-grid; place-items: center; width: 14px; height: 14px; border: 1.5px solid #1a8d37; border-radius: 3px; } .sign::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #1a8d37; } .sign.n { border-color: #b3261e; } .sign.n::after { background: #b3261e; } .sign.e { border-color: #c98a00; } .sign.e::after { background: #c98a00; } .pills > button:has(.sign) { display: flex; align-items: center; gap: 7px; }
 .cmp li { padding: 10px 0; border-top: 1px solid var(--line); } .cmp button { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: 15.500px; text-align: left; } .cmp button span { display: flex; align-items: center; gap: 8px; color: var(--dim); } .cmp details button span, .dishes details .cmp button span { color: var(--ink); } .cmp button b { flex: none; font-weight: 620; } .dishes > .cmp { padding: 0 14px; border-radius: 18px; background: var(--card); box-shadow: var(--lift); } .dishes > .cmp > li:first-child { border-top: 0; } .dishes details .cmp li { padding: 0; } .buybar .btn small { display: inline; margin-left: 10px; font-weight: 500; opacity: .8; }
 .rich .b.me .nm { color: #ffffffd9; } .cmp button { min-height: 38px; } .foods { grid-template-columns: repeat(3, 1fr); } .foods a { min-height: 84px; padding: 12px; } .foods b { font-size: 15px; } .foods small { font-size: 12.500px; line-height: 1.25; }
+.gate[lang="hi"] h1 { line-height: 1.12; } .guestcard .btn.wide { margin-top: 10px; }
 </style>
 </head>
 <body>
@@ -1396,6 +1403,9 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
     if (["public", "private"].includes(v.seen_as)) p.seen_as = v.seen_as;
     return { profile: p };
   };
+  // Saying yes to the terms and the privacy policy. The version is the later "Last changed" of the two pages. A new one asks everybody once more.
+  A.TERMS = "2026-12-29";
+  A.badAgree = (x) => (!x.terms ? "Tick the box if you agree. सहमत हैं तो बॉक्स पर टिक करें।" : "");
   // Older accounts said only a year; it tells who most of them are.
   A.guessRole = (p) => (p.role || (p.year === "Teacher" ? "teacher" : p.year === "Staff" ? "staff" : p.year ? "student" : ""));
 
@@ -1832,7 +1842,7 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
     S.sky = () => {
       const app = document.getElementById("app") || document.querySelector("main"), calm = matchMedia("(prefers-reduced-motion: reduce)").matches, day0 = A.dayStart(Date.now()); let off = null, day = 0, play = 0, view = null, wasDay = -1;
       app.innerHTML = `<section id="skyview"><canvas role="img" aria-label="The centre of campus seen from the air, looking south, with the light of the chosen time"></canvas><i class="rain" hidden></i>
-        <header><a class="round" href="#home" aria-label="Back">←</a><h1 tabindex="-1"><span data-when></span><b data-temp></b></h1></header>
+        <header><a class="round" href="${A.front()}" aria-label="Back">←</a><h1 tabindex="-1"><span data-when></span><b data-temp></b></h1></header>
         <footer><dl data-facts></dl><input type="range" min="0" max="1439" step="1" data-time aria-label="Time of day"><div class="when"><div role="group" aria-label="Day" data-days></div><button class="btn" data-now>Now</button>${calm ? "" : '<button class="btn main" data-play>Play the day</button>'}</div><p data-from></p></footer></section>`;
       const box = app.querySelector("#skyview"), $ = (q) => box.querySelector(q), cv = $("canvas"), time = $("[data-time]");
       const at = () => (off == null ? Date.now() : day0 + day * 864e5 + off * 6e4), num = (v, d = 0) => (Number.isFinite(v) ? v.toFixed(d) : "–");
@@ -2357,7 +2367,7 @@ window.CAMPUS_GUIDES = {"AACN306":{"source":"From the printed course outline, De
     S["learn/class"] = (_, q) => {
       const k = q.get("k"), c = A.CLASSES[k]; if (!c) { S.learn(); return; }
       const own = C && C.profile && /^[1-4]/.test(C.profile.year || "") ? +C.profile.year[0] : 3, y = +q.get("y") || kept(YKEY, 0) || own; if (q.get("y")) keep(YKEY, y);
-      page(c.name, `<div class="g-years" role="group" aria-label="Year">${[1, 2, 3, 4].map((n) => `<a href="#learn/class?k=${k}&y=${n}"${n === y ? ' aria-current="true"' : ""}>${YEAR[n]}</a>`).join("")}</div><div data-days></div><h2>Is an exam missing?</h2><p>Add it here. Everyone in ${esc(c.name)}, ${YEAR[y].toLowerCase()}, will see it.</p><input type="search" data-q placeholder="Course code or name" aria-label="Course code or name" autocomplete="off"><div data-found></div><p class="dim">Dates are from the university's exam list. Check the notices again the day before. The guides were ${AI[0].toLowerCase() + AI.slice(1)}</p>`, "#learn");
+      page(c.name, `<div class="g-years" role="group" aria-label="Year">${[1, 2, 3, 4].map((n) => `<a href="#learn/class?k=${k}&y=${n}"${n === y ? ' aria-current="true"' : ""}>${YEAR[n]}</a>`).join("")}</div><div data-days></div>${A.guest() ? "" : `<h2>Is an exam missing?</h2><p>Add it here. Everyone in ${esc(c.name)}, ${YEAR[y].toLowerCase()}, will see it.</p><input type="search" data-q placeholder="Course code or name" aria-label="Course code or name" autocomplete="off"><div data-found></div>`}<p class="dim">Dates are from the university's exam list. Check the notices again the day before. The guides were ${AI[0].toLowerCase() + AI.slice(1)}</p>`, "#learn");
       let extra = kept(PAPERS, {})[k] || [];
       const draw = () => {
         const box = $("[data-days]"); if (!box) return;
@@ -2369,15 +2379,15 @@ window.CAMPUS_GUIDES = {"AACN306":{"source":"From the printed course outline, De
       };
       const load = () => { if (!C || !C.session) return; const at = location.hash; C.papers(k).then((l) => { extra = l; keep(PAPERS, { ...kept(PAPERS, {}), [k]: l }); if (location.hash === at) draw(); }).catch(() => { /* offline: what was last seen */ }); };
       const f = $("[data-q]"), found = $("[data-found]");
-      f.oninput = () => { const hit = findExams(f.value).slice(0, 8), on = new Set([...c.years[y], ...extra.filter((x) => x.year === y).map((x) => x.code)]); found.innerHTML = hit.length ? ul(hit.map((e) => `<li><div class="row"><span><b>${esc(e[1])}</b><small>${esc(e[0])} · ${dayName(e[2])}, ${HOURS[e[3]].toLowerCase()}</small></span>${on.has(e[0]) ? '<span class="tag g">On the list</span>' : `<button class="btn" data-add="${esc(e[0])}">Add</button>`}</div></li>`).join("")) : f.value.trim().length > 1 ? '<p class="dim">Not in the university\'s exam list. Try only the letters and numbers of the code.</p>' : ""; };
-      found.onclick = async (e) => { const b = e.target.closest("[data-add]"); if (!b) return; if (!C || !C.session) { toast("Log in first."); return; } b.disabled = true; try { await C.addPaper(k, y, b.dataset.add); setCodes([...myCodes(), b.dataset.add]); extra = [...extra, { year: y, code: b.dataset.add, person: C.uid() }]; f.value = ""; found.innerHTML = ""; toast("Added for your class and to your exams."); draw(); } catch (x) { b.disabled = false; toast(C.say(x)); } };
+      if (f) f.oninput = () => { const hit = findExams(f.value).slice(0, 8), on = new Set([...c.years[y], ...extra.filter((x) => x.year === y).map((x) => x.code)]); found.innerHTML = hit.length ? ul(hit.map((e) => `<li><div class="row"><span><b>${esc(e[1])}</b><small>${esc(e[0])} · ${dayName(e[2])}, ${HOURS[e[3]].toLowerCase()}</small></span>${on.has(e[0]) ? '<span class="tag g">On the list</span>' : `<button class="btn" data-add="${esc(e[0])}">Add</button>`}</div></li>`).join("")) : f.value.trim().length > 1 ? '<p class="dim">Not in the university\'s exam list. Try only the letters and numbers of the code.</p>' : ""; };
+      if (found) found.onclick = async (e) => { const b = e.target.closest("[data-add]"); if (!b) return; if (!C || !C.session) { toast("Log in first."); return; } b.disabled = true; try { await C.addPaper(k, y, b.dataset.add); setCodes([...myCodes(), b.dataset.add]); extra = [...extra, { year: y, code: b.dataset.add, person: C.uid() }]; f.value = ""; found.innerHTML = ""; toast("Added for your class and to your exams."); draw(); } catch (x) { b.disabled = false; toast(C.say(x)); } };
       draw(); load();
     };
 
     // --- Proofreading: who approved a guide, and what should change ---
     const named = (r, i) => `<li><a href="${r.me ? "#me" : "#chats/p." + r.id}"><span class="mid"><b>Approved by ${i + 1}: ${esc(r.name)}</b><small>${r.as_a === "teacher" ? (r.sure ? "Teacher, confirmed" : "Says: teacher") : "Student"}${r.line ? " · " + esc(r.line) : ""}</small></span><span class="tag">${r.me ? "You" : "Message"}</span></a></li>`;
     const checks = (code) => {
-      const box = $("[data-checks]"); if (!box) return;
+      const box = $("[data-checks]"); if (!box || A.guest()) return;   // proofreading carries a name
       box.innerHTML = `<h2>Is this right?</h2><p>This was written by AI. We want any teacher or student of this course to proofread it.</p><div data-who></div><a class="btn" href="#learn/check?c=${enc(code)}" style="width:100%">Proofread this course</a>`;
       if (C && C.session) C.checks(code).then((v) => { const w = box.querySelector("[data-who]"); if (v && w) w.innerHTML = (v.ok.length ? ul(v.ok.map(named).join("")) : '<p class="dim">Nobody has approved it yet.</p>') + (v.changes ? `<p class="dim">${v.changes} ${v.changes === 1 ? "person has" : "people have"} suggested changes.</p>` : ""); }).catch(() => {});
     };
@@ -2518,15 +2528,15 @@ window.CAMPUS_GUIDES = {"AACN306":{"source":"From the printed course outline, De
     // --- Practice paper ---------------------------------------------------------------------------------------------
     const PAPERS = "pantnagar-app:v1:paper-words", kept = () => { try { return JSON.parse(storage.getItem(PAPERS)) || {}; } catch { return {}; } };
     const drawPaper = (code, ex, o, g, n) => {
-      const olds = (kept()[code] || []), topics = o.units.flatMap((u) => u.topics), facts = olds.map((t) => A.paperFacts(t, topics)), asked = A.askedTopics(olds, topics), p = A.makePaper(code, o.units, g, asked, n), like = facts.find((f) => f.total || f.hours); let no = 0;
+      const olds = A.guest() ? [] : kept()[code] || [], topics = o.units.flatMap((u) => u.topics), facts = olds.map((t) => A.paperFacts(t, topics)), asked = A.askedTopics(olds, topics), p = A.makePaper(code, o.units, g, asked, n), like = facts.find((f) => f.total || f.hours); let no = 0;
       page("Practice paper", `<div class="note noprint"><b>Practice, not a prediction.</b> ${olds.length ? `The topics of ${plural(olds.length, "old paper")} come first here.` : "It covers every unit. When somebody gives an old paper, its topics come first here."}${like ? ` The old paper: ${[like.total ? like.total + " marks" : "", like.hours ? like.hours + " hours" : ""].filter(Boolean).join(", ")}.` : ""}</div>
         <div class="q-sheet"><header><b>${esc(ex[1])}</b><span>${esc(code)} · Practice paper ${n}</span><span>${p.hours} hours · ${p.total} marks</span></header>${p.parts.map((s) => `<section><h2>${s.name}<small>${s.need} × ${s.each} = ${s.need * s.each}</small></h2><p class="dim">${s.say}</p><ol start="${no + 1}">${s.qs.map((x) => { no++; return `<li>${esc(x.q)}${x.options ? `<ul>${x.options.map((y, i) => `<li>(${"abcd"[i]}) ${esc(y)}</li>`).join("")}</ul>` : ""}${x.a ? `<details class="noprint"><summary>Answer</summary><p>${x.options ? `(${"abcd"[x.options.indexOf(x.a)]}) ` : ""}${esc(x.a)}${x.why ? `<br><span class="dim">${esc(x.why)}</span>` : ""}</p></details>` : x.at ? `<a class="noprint q-see" href="#learn/read?c=${enc(code)}&t=${x.at.join(",")}">Read this topic</a>` : ""}</li>`; }).join("")}</ol></section>`).join("")}</div>
-        <div class="acts noprint"><button class="btn main" data-other>Another paper</button><button class="btn" data-print>Print or save as PDF</button></div>${asked.length ? `<div class="noprint"><h2>Asked in old papers</h2>${ul(asked.slice(0, 12).map(([t, k]) => `<li><div class="row"><span>${esc(t)}</span><span class="tag">${plural(k, "paper")}</span></div></li>`).join(""))}<p class="dim">Found by matching words, so check with the papers themselves.</p></div>` : ""}<a class="btn noprint" href="#learn/give?k=paper&c=${enc(code)}" style="width:100%">I have an old paper</a><p class="dim noprint">${g ? NOTE : "There is no study guide for this course yet, so this paper has no model answers. The topics are from the course outline."}</p>`, home(code));
+        <div class="acts noprint"><button class="btn main" data-other>Another paper</button><button class="btn" data-print>Print or save as PDF</button></div>${asked.length ? `<div class="noprint"><h2>Asked in old papers</h2>${ul(asked.slice(0, 12).map(([t, k]) => `<li><div class="row"><span>${esc(t)}</span><span class="tag">${plural(k, "paper")}</span></div></li>`).join(""))}<p class="dim">Found by matching words, so check with the papers themselves.</p></div>` : ""}${A.guest() ? "" : `<a class="btn noprint" href="#learn/give?k=paper&c=${enc(code)}" style="width:100%">I have an old paper</a>`}<p class="dim noprint">${g ? NOTE : "There is no study guide for this course yet, so this paper has no model answers. The topics are from the course outline."}</p>`, home(code));
       $("[data-other]").onclick = () => { drawPaper(code, ex, o, g, (n % 6) + 1); scrollTo(0, 0); }; $("[data-print]").onclick = () => window.print();
     };
     S["learn/paper"] = (_, q) => {
       const code = q.get("c"), ex = examOf(code), o = ex && outlineOf(code); if (!ex) { S.learn(); return; }
-      if (!o) { page("Practice paper", `<p>We need the course outline first. Then the paper is made from its topics.</p><a class="btn main" href="#learn/give?k=outline&c=${enc(code)}">Give the outline</a>`, home(code)); return; }
+      if (!o) { page("Practice paper", `<p>We need the course outline first. Then the paper is made from its topics.</p><a class="btn main" href="#learn/${A.guest() ? "edit?" : "give?k=outline&"}c=${enc(code)}">${A.guest() ? "Add" : "Give"} the outline</a>`, home(code)); return; }
       const draw = (g) => { drawPaper(code, ex, o, g, 1); if (!live()) return; const at = here(); C.studyOf(code).then((l) => { const words = l.filter((x) => x.kind === "paper" && x.body).map((x) => x.body.slice(0, 8000)).slice(0, 8), had = JSON.stringify(kept()[code] || []); if (JSON.stringify(words) === had) return; try { storage.setItem(PAPERS, JSON.stringify({ ...kept(), [code]: words })); } catch { return; } if (here() === at && !app.querySelector("details[open]")) drawPaper(code, ex, o, g, 1); }).catch(() => {}); };
       if (A.GUIDES[code]) guideFor(code, "Practice paper", draw); else draw(null);
     };
@@ -2778,7 +2788,8 @@ window.CAMPUS_GUIDES = {"AACN306":{"source":"From the printed course outline, De
     return "";
   };
   // Many thin lines across the picture, straight and slightly tilted. The light is judged around each point, so shadows do not matter.
-  A.findBarcode = (px, w, h) => {
+  // It gives the word back after each line, so that the page stays alive while a photo without a barcode is searched.
+  A.seekBarcode = function* (px, w, h) {
     const line = (at, n) => {
       const v = new Float32Array(n), s = new Float32Array(n + 1); for (let i = 0; i < n; i++) { v[i] = at(i); s[i + 1] = s[i] + v[i]; }
       const R = Math.max(14, Math.round(n / 28)), runs = []; let on = null, len = 0, first = false;
@@ -2792,10 +2803,20 @@ window.CAMPUS_GUIDES = {"AACN306":{"source":"From the printed course outline, De
         // from the middle outwards
         const mid = LINES / 2 + (k % 2 ? 1 : -1) * Math.ceil(k / 2) / 1, c = mid / LINES * m, at = (i) => { const o = c + (i - n / 2) * tilt; let t = 0; for (let q = -1; q < 2; q++) { const y = Math.max(0, Math.min(m - 1, Math.round(o + q))); t += side ? px[i * w + y] : px[y * w + i]; } return t / 3; };
         if (mid <= 0 || mid >= LINES) continue; const [runs, first] = line(at, n); if (runs.length < 25) continue;
-        const a = A.code128(runs, first); if (a) return { text: a, dir: side ? 3 : 0 }; const z = A.code128(...back(runs, first)); if (z) return { text: z, dir: side ? 1 : 2 };
+        yield; const a = A.code128(runs, first); if (a) return { text: a, dir: side ? 3 : 0 }; const z = A.code128(...back(runs, first)); if (z) return { text: z, dir: side ? 1 : 2 };
       }
     }
     return null;
+  };
+  A.findBarcode = (px, w, h) => { const s = A.seekBarcode(px, w, h); let r; do r = s.next(); while (!r.done); return r.value; };
+  // Why nothing could be read: "blank" (a wall, a table, the dark), "blur" (no sharp edge anywhere), or "" (a clear picture of something).
+  A.photoFault = (px, w, h) => {
+    const at = (l, q) => l.sort((a, b) => a - b)[Math.floor((l.length - 1) * q)] || 0, B = Math.max(4, Math.round(Math.max(w, h) / 90)), cols = Math.floor(w / B), rows = Math.floor(h / B), grid = [], step = [], edge = [];
+    for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) { let t = 0; for (let j = 0; j < B; j += 2) for (let i = 0; i < B; i += 2) t += px[(y * B + j) * w + x * B + i]; grid.push(t / Math.ceil(B / 2) ** 2); }
+    for (let y = 1; y < rows; y++) for (let x = 1; x < cols; x++) step.push(Math.abs(grid[y * cols + x] - grid[y * cols + x - 1]), Math.abs(grid[y * cols + x] - grid[(y - 1) * cols + x]));
+    if (at(step, 0.97) < 9) return "blank";
+    for (let y = 1; y < h - 1; y += 3) for (let x = 1; x < w - 1; x += 3) { const i = y * w + x; edge.push(Math.abs(4 * px[i] - px[i - 1] - px[i + 1] - px[i - w] - px[i + w])); }
+    return at(edge, 0.985) < 22 ? "blur" : "";
   };
 })();
 
@@ -2861,25 +2882,29 @@ window.CAMPUS_GUIDES = {"AACN306":{"source":"From the printed course outline, De
     const k = Math.min(max, size / Math.max(w, h)), W = Math.round(w * k), H = Math.round(h * k), c = document.createElement("canvas"); c.width = dir % 2 ? H : W; c.height = dir % 2 ? W : H;
     const g = c.getContext("2d", { willReadFrequently: true }); g.imageSmoothingQuality = "high"; g.translate(c.width / 2, c.height / 2); g.rotate(dir * Math.PI / 2); g.drawImage(img, -W / 2, -H / 2, W, H); return c;
   };
+  const grey = (c) => { const d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data, g = new Uint8Array(c.width * c.height); for (let i = 0; i < g.length; i++) g[i] = (d[i * 4] * 77 + d[i * 4 + 1] * 151 + d[i * 4 + 2] * 28) >> 8; return g; };
   // A student card, read here on the phone. First the barcode: it holds the number and shows which way up the card is (a wide card is
-  // mostly photographed with the phone held upright, so it lies on its side). Then the words, until number, name and card are sure.
-  // Without a barcode a small copy is read in each direction: only the right one gives the card's own labels. Gives back what was
-  // found, never the picture.
-  A.readCard = async (file, num, name, say) => {
-    const img = await loadImage(file), w = img.width || img.naturalWidth, h = img.height || img.naturalHeight, state = {}; let text = "", done = 0, top = 0, bar = null;
-    for (const size of [1500, 2400, 900]) { const c = turn(img, w, h, 0, size, 1.6), d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data, g = new Uint8Array(c.width * c.height); for (let i = 0; i < g.length; i++) g[i] = (d[i * 4] * 77 + d[i * 4 + 1] * 151 + d[i * 4 + 2] * 28) >> 8; bar = A.findBarcode(g, c.width, c.height); if (bar && /^\d{4,7}$/.test(bar.text)) break; bar = null; }
-    const fits = () => A.cardFits(text, num, name, bar ? bar.text : "");
-    const read = async (c, mode, part) => { state.say = (p) => { top = Math.max(top, done + p * part); say(Math.min(1, top)); }; await state.worker.setParameters({ tessedit_pageseg_mode: mode }); const t = (await state.worker.recognize(c, { rotateAuto: true })).data.text; done += part; state.say(0); text += "\n" + t; return t; };
+  // mostly photographed with the phone held upright, so it lies on its side). Without it nothing goes on. Then the printed words, until
+  // everything on the card was read. What counts as a card and what its words mean is in A.CARD (ids.js).
+  // Gives { no: why } or { num, name, degree, branch, joined }: what was found, never the picture.
+  A.readStudentCard = async (file, me, say = () => {}) => {
+    const img = await loadImage(file), w = img.width || img.naturalWidth, h = img.height || img.naturalHeight, small = turn(img, w, h, 0, 900, 1), fault = A.photoFault(grey(small), small.width, small.height), end = performance.now() + 9000; let bar = null, late = false;
+    if (fault === "blank") return { no: "blank" };
+    for (const [n, size] of [1500, 2400, 900].entries()) {
+      const c = turn(img, w, h, 0, size, 1.6), seek = A.seekBarcode(grey(c), c.width, c.height); let r, k = 0, rest = performance.now() + 30;
+      while (!late && !(r = seek.next()).done) { k++; if (performance.now() < rest) continue; say(0.4 * (n + Math.min(1, k / 890)) / 3); await new Promise((go) => setTimeout(go)); rest = performance.now() + 30; late = rest > end; }
+      if (r && r.done && r.value) { bar = { num: A.CARD.fromBarcode(r.value.text), dir: r.value.dir }; if (bar.num) break; } if (late) break;
+    }
+    if (!bar) return { no: fault || "nobar" }; if (!bar.num) return { no: "number" };
+    const state = {}, big = turn(img, w, h, bar.dir, 1800, 3), texts = []; let top = 0.4;
     try {
       await ocr(state, Object.assign(document.createElement("canvas"), { width: 40, height: 40 }), () => {}).catch(() => {}); if (!state.worker) throw new Error("offline");
-      let dirs = bar ? [bar.dir] : [];
-      if (!bar) { const seen = []; for (const dir of h > w ? [3, 1, 0, 2] : [0, 2, 3, 1]) { const n = A.cardLabels(await read(turn(img, w, h, dir, 1200, 1), "11", 0.08)); seen.push([dir, n]); if (fits().ok) return fits(); if (n > 2) break; } dirs = seen.sort((a, b) => b[1] - a[1]).slice(0, 2).map((x) => x[0]); done = Math.max(done, 0.32); }
-      for (const [n, dir] of dirs.entries()) {
-        const big = turn(img, w, h, dir, 1800, 3), ways = [[() => big, "11"], [() => flatten(big, big.width, big.height), "6"], [() => flatten(big, big.width, big.height), "11"]];
-        for (const [make, mode] of n ? ways.slice(0, 1) : ways) { await read(make(), mode, bar ? 0.33 : 0.17); if (fits().ok) return fits(); }
+      for (const [n, [make, mode]] of [[() => big, "11"], [() => flatten(big, big.width, big.height), "6"], [() => flatten(big, big.width, big.height), "11"]].entries()) {
+        state.say = (p) => { top = Math.max(top, 0.4 + (n + p) * 0.2); say(Math.min(1, top)); }; await state.worker.setParameters({ tessedit_pageseg_mode: mode });
+        texts.push((await state.worker.recognize(make(), { rotateAuto: true })).data.text); const r = A.CARD.read(texts, me); if ((r.ok && r.name && r.degree && r.joined) || (!r.labels && r.words > 11)) break;   // all found, or clearly something else
       }
-      return fits();
     } finally { if (state.worker) await state.worker.terminate(); }
+    const r = A.CARD.read(texts, me); return r.ok ? { num: bar.num, name: r.name, degree: r.degree, branch: r.branch, joined: r.joined } : { no: r.words > 11 ? "other" : "unclear" };
   };
   const loadImage = async (f) => { try { return await createImageBitmap(f, { imageOrientation: "from-image" }); } catch { const i = new Image(); i.src = URL.createObjectURL(f); await i.decode(); return i; } };
 
@@ -2986,10 +3011,10 @@ window.CAMPUS_SERVICES = (() => {
 (() => {
   "use strict";
   const A = (window.CampusApp = window.CampusApp || {});
-  const KEY = "pantnagar-app:v1:session", ON = "pantnagar-app:v1:cloud", WHO = "pantnagar-app:v1:profile", VER = "pantnagar-app:v1:verifier", BACK = "pantnagar-app:v1:back", WAYS = "pantnagar-app:v1:ways";
+  const KEY = "pantnagar-app:v1:session", ON = "pantnagar-app:v1:cloud", WHO = "pantnagar-app:v1:profile", VER = "pantnagar-app:v1:verifier", BACK = "pantnagar-app:v1:back", WAYS = "pantnagar-app:v1:ways", MUST = "pantnagar-app:v1:must-agree", SAID = "pantnagar-app:v1:said-yes";
   const read = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
   const write = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch { /* storage is blocked: signed in until the page closes */ } };
-  const C = (A.cloud = { on: /^http/.test(location.protocol) && read(ON) !== false, session: read(KEY), profile: read(WHO), error: "", busy: false, ways: read(WAYS) || { password: true, google: true } });  // registering is shown at once, also when the internet is slow
+  const C = (A.cloud = { on: /^http/.test(location.protocol) && read(ON) !== false, session: read(KEY), profile: read(WHO), mustAgree: !!read(MUST), error: "", busy: false, ways: read(WAYS) || { password: true, google: true } });  // registering is shown at once, also when the internet is slow
   const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
   let cfg = null, renewing = null;
   C.isId = (s) => UUID.test(String(s));
@@ -3005,8 +3030,17 @@ window.CAMPUS_SERVICES = (() => {
     if (!r.ok) throw Object.assign(new Error((v && (v.message || v.msg || v.error_description || v.error)) || "HTTP " + r.status), { status: r.status, code: v && (v.code || v.error_code) });
     return v;
   };
-  const keep = (v) => { C.session = { access: v.access_token, refresh: v.refresh_token, until: Date.now() + (v.expires_in || 3600) * 1000, uid: v.user.id, email: v.user.email || "" }; write(KEY, C.session); };
-  C.forget = () => { C.session = C.profile = null; write(KEY, null); write(WHO, null); };
+  // A new person's yes: 18 or older (never the month or year, see entry.js), and yes to this version of the terms. `who` is empty until
+  // there is an account and then its number, so that it never counts for the next person on this phone. `kept`: the server has it,
+  // with the server's time.
+  let said = read(SAID);
+  const setSaid = (v) => { said = v; write(SAID, v); }, must = (on) => { C.mustAgree = on; write(MUST, on || null); };
+  C.sayYes = (yes) => { setSaid(yes ? { who: C.uid(), version: A.TERMS, kept: false } : null); if (yes && C.session) return tellYes(); };
+  C.saidYes = () => !!said && said.who === C.uid();
+  const agree = (version, adult) => call("/rest/v1/rpc/agree", { method: "POST", body: { version, adult } });
+  const tellYes = async () => { if (!C.session || !C.saidYes() || said.kept) return; C.askAge = false; const a = said; try { await agree(a.version, true); if (said === a) setSaid({ ...a, kept: true }); } catch { /* no internet, or the database cannot keep it yet: sent when the app opens again */ } };
+  const keep = (v) => { C.session = { access: v.access_token, refresh: v.refresh_token, until: Date.now() + (v.expires_in || 3600) * 1000, uid: v.user.id, email: v.user.email || "" }; write(KEY, C.session); if (said && !said.who) setSaid({ ...said, who: C.uid() }); };
+  C.forget = () => { setSaid(null); must(false); C.askAge = false; C.session = C.profile = null; write(KEY, null); write(WHO, null); };
   const token = async () => {
     if (!C.session) throw new Error("signed out");
     if (C.session.until - Date.now() > 60000) return C.session.access;
@@ -3018,7 +3052,9 @@ window.CAMPUS_SERVICES = (() => {
 
   // --- Sign in with Google (code flow with a one-time secret kept on this phone) ---
   const b64 = (u) => btoa(String.fromCharCode(...u)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-  C.signIn = async () => {
+  // Google sends the name and email as soon as it opens, so the age and the yes come first. `have`: the person says that they have an account.
+  C.signIn = async (have) => {
+    if (have) C.sayYes(false); else if (!C.saidYes()) throw new Error("age first");
     const c = await config(), secret = b64(crypto.getRandomValues(new Uint8Array(48))), hash = b64(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(secret))));
     write(VER, secret); write(BACK, location.hash);
     location.href = `${c.supabaseUrl}/auth/v1/authorize?` + new URLSearchParams({ provider: "google", redirect_to: C.here(), code_challenge: hash, code_challenge_method: "s256", prompt: "select_account" });
@@ -3026,6 +3062,7 @@ window.CAMPUS_SERVICES = (() => {
   // Called once when the page opens. Resolves when it is known whether sign-in is available and who is here.
   C.start = async ({ installed }) => {
     const q = new URLSearchParams(location.search), code = q.get("code"), bad = q.get("error_description") || q.get("error");
+    if (!code && !C.session) C.sayYes(false);   // said by somebody who then left without an account
     if (code || bad) {
       const back = read(BACK) || ""; history.replaceState(null, "", C.here() + (/^#[\w/-]*/.test(back) ? back : ""));
       if (bad) C.error = /denied/i.test(bad) ? "Sign-in was cancelled." : "Google sign-in did not work. Try again.";
@@ -3039,7 +3076,15 @@ window.CAMPUS_SERVICES = (() => {
   };
   const load = async (installed) => {
     const me = await call(`/rest/v1/profiles?id=eq.${C.uid()}`, { method: "PATCH", headers: { Prefer: "return=representation" }, body: { last_seen: new Date().toISOString(), ...(installed ? { installed: true } : {}) } });
-    if (me && me[0]) { C.profile = me[0]; write(WHO, C.profile); } else C.forget();
+    if (me && me[0]) { C.profile = me[0]; write(WHO, C.profile); } else { C.forget(); return; }
+    await tellYes();
+    try { must(!(C.saidYes() && !said.kept && said.version >= A.TERMS) && !((await call("/rest/v1/rpc/my_agreement", { method: "POST", body: {} })) >= A.TERMS)); } catch { /* offline, or a database without this yet: nobody is kept out */ }
+    if (A.ageOnce && A.ageOnce() && !C.saidYes()) try { C.askAge = !(await call("/rest/v1/rpc/said_adult", { method: "POST", body: {} })); } catch { /* not known: nobody is asked */ }
+  };
+  // For people who already have an account: yes to today's terms. The age is asked by itself (A.AGE_ONCE in entry.js).
+  C.agree = async () => {
+    try { await agree(A.TERMS, false); } catch (e) { if (e.code !== "PGRST202") throw e; } // the database does not have it yet
+    must(false);
   };
   // --- Register and log in with a password. The password goes to Supabase only and is never kept here. ---
   // `email` may also be a phone number (see A.loginId). Nothing is sent to either, so neither is proven.
@@ -3053,11 +3098,12 @@ window.CAMPUS_SERVICES = (() => {
   };
   // `who` is what A.readWho made of the answers.
   C.join = async ({ name, email, password, who }) => {
+    if (!C.saidYes()) throw new Error("age first");
     const v = await plain("/auth/v1/signup", { method: "POST", body: { email: A.loginId(email), password } });
     if (!v || !v.access_token) throw new Error("no session");
-    keep(v); await C.saveProfile({ name: A.text(name, 60), ...who });
+    keep(v); await tellYes(); await C.saveProfile({ name: A.text(name, 60), ...who });
   };
-  C.enter = async (email, password) => { keep(await plain("/auth/v1/token?grant_type=password", { method: "POST", body: { email: A.loginId(email), password } })); await load(false); };
+  C.enter = async (email, password) => { C.sayYes(false); keep(await plain("/auth/v1/token?grant_type=password", { method: "POST", body: { email: A.loginId(email), password } })); await load(false); };
   C.saveProfile = async (v) => {
     const put = (b) => call(`/rest/v1/profiles?id=eq.${C.uid()}`, { method: "PATCH", headers: { Prefer: "return=representation" }, body: { ...b, ready: true } });
     let r; try { r = await put(v); } catch (e) { if (e.code !== "PGRST204") throw e; r = await put({ name: v.name, college: v.college, year: v.year }); } // the database does not have the newer columns yet
@@ -3074,6 +3120,11 @@ window.CAMPUS_SERVICES = (() => {
       gone = new Set(l.map((f) => f.name));
       await call(`/storage/v1/object/${box}`, { method: "DELETE", body: { prefixes: l.map((f) => `${C.uid()}/${f.name}`) } });
     }
+  };
+  // Deletes an account that was never filled in. Asked fresh, because it may have been finished on another phone: then it stays.
+  C.dropEmpty = async () => {
+    const l = await call(`/rest/v1/profiles?id=eq.${C.uid()}`); if (l && l[0] && l[0].ready) { C.profile = l[0]; write(WHO, C.profile); return false; }
+    await C.deleteMe(); return true;
   };
   C.deleteMe = async () => {
     for (const box of C.BOXES) await C.emptyBox(box);
@@ -3247,6 +3298,124 @@ window.CAMPUS_SERVICES = (() => {
 
 </script>
   <script>
+/* The way in: which screens open without an account, and the age and the yes to the terms before an account is made.
+   The rule (28 December 2026): accounts only from 18, useful pages open to everybody. docs/app.md says how it fits together.
+   The model part has no DOM code; the screens are added by A.entryScreens (called from cloudui.js). */
+(() => {
+  "use strict";
+  const A = (window.CampusApp = window.CampusApp || {});
+
+  // --- Screens for guests ----------------------------------------------------------------------------------------
+  // Names as in `S`. Each one works without a login and sends nothing about the guest to our server; what a guest marks or writes
+  // there stays on the phone. A screen that is not in this list asks for an account, so a new screen is closed until it is added.
+  A.OPEN = ["guest", "help", "safety", "about", "exams", "fees", "papers", "study", "library", "hostels", "hostels/id", "colleges", "colleges/id", "sky", "sun", "old", "campus", "tag",
+    "learn", "learn/id", "learn/class", "learn/read", "learn/topic", "learn/cards", "learn/card", "learn/test", "learn/paper", "learn/more", "learn/studio", "learn/edit", "learn/add"];
+  // `S` holds all screens: "#learn/give" is a screen of its own and must not pass as the course called "give".
+  A.guestMay = (hash, S) => { const [a, b] = String(hash).replace(/^#/, "").split("?")[0].split("/"); return A.OPEN.includes(!b ? a : S[a + "/" + b] ? a + "/" + b : a + "/id"); };
+
+  // --- Age ----------------------------------------------------------------------------------------------------------
+  // The day of birth is not asked. So in the month of the 18th birthday a person still counts as younger.
+  A.isAdult = (month, year, now = new Date()) => (now.getFullYear() - year) * 12 + now.getMonth() + 1 - month > 216;
+  // What was typed -> { adult } or { wrong: "month" | "year" }.
+  A.readAge = (v, now = new Date()) => {
+    const n = (x) => { const s = String(x == null ? "" : x).trim().replace(/[०-९]/g, (d) => "०१२३४५६७८९".indexOf(d)); return /^\d{1,4}$/.test(s) ? +s : NaN; }, m = n(v.born_month), y = n(v.born_year);
+    if (!(m >= 1 && m <= 12)) return { wrong: "month" };
+    if (!(y >= 1900) || y * 12 + m > now.getFullYear() * 12 + now.getMonth() + 1) return { wrong: "year" };
+    return { adult: A.isAdult(m, y, now) };
+  };
+  // Asking everybody who already has an account, once. OFF: the owner has not decided the day on which accounts of people under 18
+  // close, or what happens to accounts that never answer. It stays off without that day, also when `on` is true.
+  A.AGE_ONCE = { on: false, closes: "" };   // closes: "2027-04-30"
+  A.ageOnce = (o = A.AGE_ONCE) => !!o.on && /^20\d\d-\d\d-\d\d$/.test(o.closes);
+
+  // Draft wording, for the lawyer to check. The age: campus/legal/consent-step.md.
+  A.AGE_SAY = {
+    en: { start: "Before you join", title: "When were you born?", tick: 'I have read the <a href="../terms.html" target="_blank" rel="noopener">terms</a> and the <a href="../privacy.html" target="_blank" rel="noopener">privacy policy</a>, and I agree.', untick: "Tick the box if you agree.",
+      deal: [["We keep what you give us", "Your name, email or phone, studies, and what you write here."], ["Others see your name and posts", "Never your phone number or full email. The team can open messages only for a report, a fault or the law."], ["You can delete your account", "Any time, under You. Your photos and messages go with it."]], month: "Month", year: "Year", choose: "Choose", next: "Agree and go on", check: "Next", months: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+      why: "You must be 18 or older to make an account. We use this only to check your age. We do not keep the month or year, only that you said you are 18 or older.",
+      wrong: { month: "Choose the month.", year: "Write the year with four digits, like 1990." }, young: "Not yet", when: "You can make an account when you are 18. We have not kept anything about you.", call: "In danger, call 112. Child helpline: 1098.",
+      open: "You can use exams, maps and helplines without an account.", go: "Open these pages", back: "Back", other: "हिन्दी" },
+    hi: { start: "शुरू करने से पहले", title: "आपका जन्म कब हुआ?", tick: 'मैंने <a href="../terms.html" target="_blank" rel="noopener">शर्तें</a> और <a href="../privacy.html" target="_blank" rel="noopener">प्राइवेसी पॉलिसी</a> पढ़ ली हैं और मैं सहमत हूं।', untick: "सहमत हैं तो बॉक्स पर टिक करें।",
+      deal: [["आप जो देते हैं, वह हम रखते हैं", "आपका नाम, ईमेल या फ़ोन, पढ़ाई और जो आप यहां लिखते हैं।"], ["दूसरे आपका नाम और पोस्ट देखते हैं", "फ़ोन नंबर और पूरा ईमेल किसी को नहीं दिखता। टीम संदेश सिर्फ़ शिकायत, खराबी या कानून के लिए खोल सकती है।"], ["आप अपना खाता मिटा सकते हैं", "जब चाहें, You में जाकर। फ़ोटो और संदेश भी साथ हटते हैं।"]], month: "महीना", year: "साल", choose: "चुनें", next: "सहमत हूँ, आगे बढ़ें", check: "आगे", months: ["जनवरी", "फ़रवरी", "मार्च", "अप्रैल", "मई", "जून", "जुलाई", "अगस्त", "सितंबर", "अक्टूबर", "नवंबर", "दिसंबर"],
+      why: "खाता बनाने के लिए आपकी उम्र 18 साल या उससे ज़्यादा होनी चाहिए। यह सिर्फ़ उम्र जाँचने के लिए है। हम महीना या साल नहीं रखते, सिर्फ़ यह रखते हैं कि आपने अपनी उम्र 18 या उससे ज़्यादा बताई।",
+      wrong: { month: "महीना चुनें।", year: "साल चार अंकों में लिखें, जैसे 1990।" }, young: "अभी नहीं", when: "आप 18 साल के होने पर खाता बना सकते हैं। हमने आपके बारे में कुछ नहीं रखा।", call: "ख़तरा हो तो 112 पर कॉल करें। चाइल्ड हेल्पलाइन: 1098।",
+      open: "परीक्षा की जानकारी, नक्शा और हेल्पलाइन बिना खाते के भी देख सकते हैं।", go: "ये पेज खोलें", back: "वापस", other: "English" },
+  };
+  if (typeof document === "undefined") return;
+
+  const C = A.cloud;
+  A.guest = () => C.on && !C.session;
+  // Where "back" leads from a main screen.
+  A.front = () => (A.guest() ? "#guest" : "#home");
+
+  A.entryScreens = ({ S, app, $, page, esc, icon, ul, toast, removeBtn, go }) => {
+    const BACK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+    const row = (h, i, c, t, s) => `<li><a class="hit" href="${h}"><span class="found t-${c}">${icon(i)}</span><span><b>${t}</b><small>${s}</small></span><span class="go" aria-hidden="true">›</span></a></li>`;
+    S.guest = () => {
+      if (!A.guest()) { location.replace("#home"); return; }
+      page("Open to everyone", `<p>No account needed. What you choose here stays on this phone.</p>
+        ${ul(row("#exams", "exam", "y", "Exam dates", "Find yours by course code") + row("#learn", "study", "g", "Study", "Outlines, guides, flashcards, tests"))}
+        <h2>Help</h2>${ul(row("#help", "phone", "r", "Phone numbers", "Emergency, hospital, offices") + row("#safety", "flag", "r", "Safety", "Helplines, and what to do"))}
+        <h2>University</h2>${ul(row("#fees", "fee", "o", "Fees and receipts", "Pay on the university site") + row("#papers", "dues", "c", "Certificates and forms", "Transcript, bonafide, leave") + row("#study", "exam", "p", "Registration and notices", "AMS, calendar, holidays") + row("#library", "study", "g", "Library", "Journals and theses") + row("#hostels", "house", "o", "Hostels", "Wardens and who to call") + row("#colleges", "board", "g", "Colleges", "Deans and departments"))}
+        <h2>Campus</h2>${ul(row("#sky", "drop", "b", "Weather", "Pantnagar now") + row("../tuktuk/#student", "tuk", "b", "Tuk-tuk map", "See who is coming") + row("#campus", "cube", "k", "Campus in 3D", "Fly over Pantnagar") + row("#old", "tree", "g", "Old Kumaon", "The designs in this app"))}
+        <div class="card guestcard"><b>With an account</b><p>Messages, groups, discussions, the market, shops, and papers from classmates. From 18.</p><a class="btn main" href="#join">Create account</a><a class="btn wide" href="#join?login">Log in</a></div><p class="dim">Made by students, not an official university service. <a href="#about">What is real</a></p>`, "#home");
+    };
+
+    // What is kept, who sees it, how it goes, and the tick. In one language, or in both for people who are already in.
+    A.deal = (lang, ticked) => { const T = A.AGE_SAY[lang || "en"], H = lang ? null : A.AGE_SAY.hi; return `<ul class="deal">${T.deal.map(([t, s], i) => `<li><b>${t}</b><span>${s}</span>${H ? `<span lang="hi">${H.deal[i][1]}</span>` : ""}</li>`).join("")}</ul><label class="yes"><input type="checkbox" name="terms" value="yes"${ticked ? " checked" : ""}><span>${T.tick}${H ? `<small lang="hi">${H.tick}</small>` : ""}</span></label>`; };
+    // One frame for all screens about the age, in the look of the registration. `o`: hi (Hindi first), bars, back (a function or nothing).
+    const frame = (o, T, title, body) => {
+      app.innerHTML = `<div class="gate form" lang="${o.hi ? "hi" : "en"}"><div class="in"><div class="steps">${o.back ? `<button type="button" class="back" data-back aria-label="${T.back}">${BACK}</button>` : ""}${o.bars || '<span style="flex:1"></span>'}<button type="button" class="plain" data-lang lang="${o.hi ? "en" : "hi"}">${T.other}</button></div><h1 tabindex="-1">${title}</h1>${body}</div></div>`;
+      if (o.back) $("[data-back]").onclick = o.back;
+    };
+    const swap = (o) => { o.hi = !o.hi; if (o.lang) o.lang(o.hi); };
+    // The age and, for a new person, the yes to the terms on the same screen. `o` also has: only (the age alone), lang (told when the
+    // language changes), lead (a line above it), after (what stands below the form), bind (for the buttons in `after`),
+    // adult and young (what happens next). What was typed is read here and goes nowhere.
+    A.askAge = (o, typed = {}) => {
+      const T = A.AGE_SAY[o.hi ? "hi" : "en"], opt = (m, i) => `<option value="${i + 1}"${String(i + 1) === typed.born_month ? " selected" : ""}>${m}</option>`;
+      frame(o, T, o.only ? T.title : T.start, `${o.lead ? `<p>${o.lead}</p>` : ""}<form novalidate autocomplete="off">${o.only ? "" : `<h2>${T.title}</h2>`}<p class="dim">${T.why}</p><div class="two"><label>${T.month}<select name="born_month"><option value="">${T.choose}</option>${T.months.map(opt).join("")}</select></label><label>${T.year}<input name="born_year" inputmode="numeric" maxlength="4" autocomplete="off" value="${esc(typed.born_year)}"></label></div>${o.only ? "" : A.deal(o.hi ? "hi" : "en", typed.terms)}<p class="err" role="alert"></p><button class="btn main">${o.only ? T.check : T.next}</button></form>${o.after || ""}`);
+      const f = $("form"), now = () => Object.fromEntries(new FormData(f));
+      $("[data-lang]").onclick = () => { swap(o); A.askAge(o, now()); };
+      f.onsubmit = (e) => { e.preventDefault(); const x = now(), r = A.readAge(x); if (r.wrong) { $(".err").textContent = T.wrong[r.wrong]; f.elements["born_" + r.wrong].focus(); return; } if (!r.adult) { o.young(); return; } if (!o.only && !x.terms) { $(".err").textContent = T.untick; return; } o.adult($("form .main"), $(".err")); };
+      if (o.bind) o.bind();
+    };
+    A.tooYoung = (o) => {
+      const T = A.AGE_SAY[o.hi ? "hi" : "en"];
+      frame(o, T, T.young, `<p>${T.when}</p><p>${T.call}</p><div class="acts"><a class="btn" href="tel:112">112</a><a class="btn" href="tel:1098">1098</a></div><p>${T.open}</p><a class="btn main" href="#guest" data-guest>${T.go}</a>`);
+      $("[data-lang]").onclick = () => { swap(o); A.tooYoung(o); };
+      $("[data-guest]").onclick = () => { if (o.leave) o.leave(); if (location.hash === "#guest") go(); };
+    };
+
+    // An account that was made without the question, for example with "I already have an account" and a new Google account. It is
+    // empty: nobody has written a name yet, and the database lets it do nothing. Under 18 it is deleted at once.
+    S.agenew =() => {
+      const o = { hi: false, after: '<button type="button" class="plain" data-out>Sign out</button>', bind: () => { $("[data-out]").onclick = async () => { await C.signOut(); location.hash = "#home"; go(); }; }, adult: () => { C.sayYes(true); go(); },
+        young: async () => {
+          const wait = () => { app.innerHTML = '<div class="gate form"><div class="in"><h1 tabindex="-1">One moment…</h1><p class="err" role="alert"></p></div></div>'; }; wait();
+          const drop = async () => { try { if (await C.dropEmpty()) A.tooYoung(o); else go(); } catch (e) { $(".err").textContent = C.say(e); $(".in").insertAdjacentHTML("beforeend", '<button class="btn main" data-again>Try again</button>'); $("[data-again]").onclick = () => { wait(); drop(); }; } };
+          await drop();
+        } };
+      A.askAge(o);
+    };
+    // Signed in, but the account could not be loaded: without it nobody knows whether it is new.
+    S.noprofile =() => { page("No connection", '<p>We could not load your account. Your login is saved.</p><button class="btn main" data-again>Try again</button><a class="btn wide" href="#help">Phone numbers</a>', ""); $("[data-again]").onclick = () => location.reload(); };
+
+    // For people who already have an account, once. Off, see A.AGE_ONCE. "Later" lasts until the app is opened again.
+    let later = false;
+    A.mustAskOnce = () => A.ageOnce() && !!C.askAge && !later;
+    S.ageonce =() => {
+      const last = new Date(A.AGE_ONCE.closes + "T12:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" }), wait = () => { later = true; go(); };
+      const drop = (b) => removeBtn(b, async () => { b.disabled = true; try { await C.deleteMe(); toast("Your account is deleted."); location.hash = "#home"; go(); } catch (e) { b.disabled = false; toast(C.say(e)); } });
+      const acts = (t) => `<div class="acts"><button type="button" class="btn" data-later>${t}</button><button type="button" class="btn stop" data-del>Delete</button></div>`, bind = () => { $("[data-later]").onclick = wait; drop($("[data-del]")); };
+      A.askAge({ hi: false, only: true, lead: "Accounts are only for people from 18 now. / अब खाता सिर्फ़ 18 साल या उससे बड़े लोगों के लिए है।", after: `${acts("Later / बाद में")}<p class="small">Delete removes your account for good.</p>`, bind, adult: () => { C.sayYes(true); go(); },
+        young: () => { page("Your account closes", `<p>Accounts are only for people from 18 now. Yours closes on <b>${last}</b>. Until then you can save what you need.</p><p lang="hi">अब खाता सिर्फ़ 18 साल या उससे बड़े लोगों के लिए है। आपका खाता <b>${last}</b> को बंद होगा। तब तक ज़रूरी चीज़ें सेव कर लें।</p>${acts("Go on / आगे")}`, ""); bind(); } });
+    };
+  };
+})();
+
+</script>
+  <script>
 /* Screens for sign-in, the account, the shared market and its messages. app.js hands over its small helpers.
    Without sign-in enabled in Supabase these screens step aside and the on-phone preview stays as it was. */
 (() => {
@@ -3266,14 +3435,17 @@ window.CAMPUS_SERVICES = (() => {
 
     // --- Sign in, and who you are -----------------------------------------------------------------------------
     // The screen to show first, or null when the person may go on.
-    // Phone numbers for emergencies never need an account.
+    // Phone numbers for emergencies never need an account, and guests may open more (entry.js).
+    A.entryScreens({ S, app, $, page, esc, icon, ul, toast, removeBtn, go });
     // The iPhone keeps an installed app apart from Safari, so the person logs in once more there. This mark (no name, no number)
     // travels with it, and the installed app then opens at "Log in", not at "Create account".
     A.gate = () => { if (C.session && !document.cookie.includes(HERE)) document.cookie = HERE + ";path=" + location.pathname + ";max-age=31536000;SameSite=Lax" + (location.protocol === "https:" ? ";Secure" : ""); return gate(); };
-    const gate = () => (!C.on || ["#help", "#about"].includes(location.hash) ? null : !C.session ? S.login : !(C.profile && C.profile.ready) ? S.me : null);
+    const gate = () => (!C.on ? null : !C.session ? (A.guestMay(location.hash, S) ? ((ways.at = "hello"), null) : S.login) : ["#help", "#about"].includes(location.hash) ? null : !C.profile && !C.saidYes() ? S.noprofile : !(C.profile && C.profile.ready) ? (C.saidYes() ? S.me : S.agenew) : C.mustAgree ? S.agree : A.mustAskOnce() ? S.ageonce : null);
     const DRIVER = "Driver", DUTY = "../tuktuk/#driver", keepDriver = (name, tag) => { try { const w = (k, x) => localStorage.setItem("tuktuk-" + k, JSON.stringify(x)); w("role", "driver"); if (name) w("name", name); if (tag) w("tag", tag); } catch { /* typed again on the driver page */ } };
-    // Welcome, then one question at a time. `ways.at`: hello, enter, or the step of registering (1 to 3).
-    const HERE = "pantnagar_joined=1", ways = { at: navigator.standalone === true && document.cookie.includes(HERE) ? "enter" : "hello", v: { by: "phone" } }, BACK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+    // Welcome, then one question at a time. `ways.at`: hello, enter, young, or a step of WAY[ways.way]. The age and the yes to the
+    // terms are one step ("age", drawn by A.askAge in entry.js) and come before everything else.
+    const WAY = { join: ["age", 1, 2, 3, 4], driver: ["age", "d1", "d2"], google: ["age"] };
+    const HERE = "pantnagar_joined=1", ways = { at: navigator.standalone === true && document.cookie.includes(HERE) ? "enter" : "hello", way: "join", hi: false, from: "hello", v: { by: "phone" } }, BACK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
     const pick = (name, title, list, on) => `<fieldset class="opts"><legend>${title}</legend>${list.map((x) => `<label><input type="radio" name="${name}" value="${esc(x)}"${x === on ? " checked" : ""}><span>${esc(x)}</span></label>`).join("")}</fieldset>`;
     const secret = (join, pin, hi) => `<label>${hi ? "पिन / PIN" : pin ? "PIN" : join ? "Password" : "PIN or password"}${join ? ` <small>(${hi ? "6 अंक, याद रखें" : pin ? "6 digits, remember it" : "8 or more characters"})</small>` : ""}<span class="pw"><input name="password" type="password" maxlength="72"${pin && join ? ' inputmode="numeric"' : ""} autocomplete="${join ? "new" : "current"}-password" required><button type="button" data-eye aria-pressed="false">Show</button></span></label>`;
     const tel = (hi) => `<label>${hi ? "मोबाइल नंबर / Mobile number" : "Mobile number"}<input name="email" type="tel" inputmode="tel" maxlength="16" autocomplete="tel-national" placeholder="98765 43210" required value="${esc(A.phone(ways.v.email) ? ways.v.email : "")}"></label>`;
@@ -3301,28 +3473,55 @@ window.CAMPUS_SERVICES = (() => {
     const FACE = { student: "study", alumni: "cap", teacher: "board", retired: "leaf", staff: "key" };
     const roles = (on) => `<div class="who">${Object.entries(A.ROLES).map(([k, [t, s]]) => `<button type="button" data-role="${k}" class="r-${k}" aria-pressed="${on === k}">${icon(FACE[k])}<span><b>${t}</b><small>${s}</small></span></button>`).join("")}</div>`;
     const SEEN = "This puts you in your groups. Your number and email always stay private.";
+    // Yes to the terms, for people who already have an account: once for each version. New people say it when they register.
+    S.agree = () => {
+      page("Before you go on", `<p class="dim">Please read this once. <span lang="hi">एक बार पढ़ लीजिए।</span></p><form novalidate>${A.deal()}<p class="err" role="alert"></p><button class="btn main">I agree</button></form><p class="dim">Do not agree? Sign out, or delete your account for good.</p><div class="acts"><button type="button" class="btn" data-out>Sign out</button><button type="button" class="btn stop" data-del>Delete</button></div>`, "");
+      onForm((x) => {
+        const bad = A.badAgree(x); if (bad) return bad;
+        const b = $("form .main"); b.disabled = true; $(".err").textContent = "";
+        C.agree().then(() => { if (C.profile && C.profile.year === DRIVER) { keepDriver(C.profile.name); location.href = DUTY; } else go(); }).catch((e) => { b.disabled = false; $(".err").textContent = C.say(e); });
+        return "";
+      });
+      bindLeave();
+    };
+    const bindLeave = () => {
+      const o = $("[data-out]"), d = $("[data-del]");
+      if (o) o.onclick = async () => { await C.signOut(); location.hash = "#home"; go(); };
+      if (d) removeBtn(d, async () => { d.disabled = true; try { await C.deleteMe(); toast("Your account is deleted."); location.hash = "#home"; go(); } catch (e) { d.disabled = false; toast(C.say(e)); } });
+    };
     S.login = () => {
       const link = /^#join\/(\w+)$/.exec(location.hash); if (link && A.ROLES[link[1]] && !ways.v.role) ways.v.role = link[1];
-      if (location.hash === "#driver" && ways.at === "hello") ways.at = "d1";
-      const W = C.ways, v = ways.v, at = ways.at, hi = at === "d1" || at === "d2", join = at !== "enter", first = String(v.name || "").trim().split(/\s+/)[0], to = (x) => { ways.at = x; S.login(); scrollTo(0, 0); const h = $("h1"); if (h) h.focus({ preventScroll: true }); };
-      const google = W.google ? (inapp ? `<a class="btn glass" href="${esc(chrome())}">${/iPhone|iPad/.test(navigator.userAgent) ? "Open in Safari" : "Open in Chrome"} to use Google</a>` : `<button type="button" class="btn google" data-in>${G}<span>Continue with Google</span></button>`) : "";
+      const begin = (way) => { ways.from = ways.at === "enter" ? "enter" : "hello"; ways.way = way; ways.hi = way === "driver"; return "age"; };
+      if (ways.at === "hello") { if (location.hash === "#driver") ways.at = begin("driver"); else if (location.hash === "#join") ways.at = begin("join"); else if (location.hash === "#join?login") ways.at = "enter"; }
+      const W = C.ways, v = ways.v, at = ways.at, hi = at === "d1" || at === "d2", join = at !== "enter", steps = WAY[ways.way], n = steps.indexOf(at) + 1, first = String(v.name || "").trim().split(/\s+/)[0], to = (x) => { ways.at = x; S.login(); scrollTo(0, 0); const h = $("h1"); if (h) h.focus({ preventScroll: true }); };
+      const bars = steps.length > 1 ? `<div class="bars" role="img" aria-label="Step ${n} of ${steps.length}">${steps.map((_, k) => `<i${k < n ? ' class="on"' : ""}></i>`).join("")}</div>` : "";
+      // One step back. The addresses that lead straight into registering must not lead there again.
+      const back = () => { const k = steps.indexOf(at); if (k > 0) { to(steps[k - 1]); return; } if (/^#(driver|join(\?login)?)$/.test(location.hash)) history.replaceState(null, "", "#home"); to(at === "age" ? ways.from : "hello"); };
+      const toGoogle = async (have, b, err) => { b.disabled = true; try { await C.signIn(have); } catch { b.disabled = false; err.textContent = "No internet. Try again."; } }, lang = (x) => { ways.hi = x; };
+      if (at === "age") {
+        const g = ways.way === "google", old = g && ways.from === "enter";
+        A.askAge({ hi: ways.hi, lang, bars, back, after: old ? '<button type="button" class="plain" data-have>I already have an account here</button>' : ways.way === "driver" ? '<button type="button" class="plain" data-enter>पहले से खाता है? Log in</button>' : "", bind: () => { const b = $("[data-have]"), l = $("[data-enter]"); if (b) b.onclick = () => toGoogle(true, b, $(".err")); if (l) l.onclick = () => to("enter"); },
+          adult: (b, err) => { C.sayYes(true); if (g) toGoogle(false, b, err); else to(steps[1]); }, young: () => { C.sayYes(false); to("young"); } });
+        return;
+      }
+      if (at === "young") { A.tooYoung({ hi: ways.hi, lang, back: () => to("age"), leave: () => { ways.at = "hello"; } }); return; }
+      const google = W.google ? (inapp ? `<a class="btn glass" href="${esc(chrome())}">${/iPhone|iPad/.test(navigator.userAgent) ? "Open in Safari" : "Open in Chrome"} to use Google</a>` : `<button type="button" class="btn google" data-to="google">${G}<span>Continue with Google</span></button>`) : "";
       if (at === "hello" || !W.password) {
         A.shutters();
-        app.innerHTML = `<div class="gate hills">${A.view("dawn", false, true).back}${A.view("dawn", false, true).front}<div class="mark"><img src="logo-poster-192.png" alt=""><button class="pill" data-install hidden>Install the app</button></div><div class="in"><h1 tabindex="-1">Pantnagar Campus</h1><p>${{ alumni: "Find your batch again", retired: "Your students are here", teacher: "Talk to your students in one place" }[v.role] || "One app for Pantnagar"}</p><p class="err" role="alert">${esc(C.error)}</p>${W.password ? '<button class="btn main" data-to="1">Create account</button><button class="btn glass" data-to="enter">Log in</button><button class="plain" data-to="d1">टुक-टुक चलाते हैं? I drive a tuk-tuk</button>' : ""}${google}<p class="small">By continuing you agree to the <a href="../terms.html">terms</a> and <a href="../privacy.html">privacy policy</a>. Made by students, not an official university service. <a href="#help">Emergency numbers</a></p></div></div>`;
+        app.innerHTML = `<div class="gate hills">${A.view("dawn", false, true).back}${A.view("dawn", false, true).front}<div class="mark"><img src="logo-poster-192.png" alt=""><button class="pill" data-install hidden>Install the app</button></div><div class="in"><h1 tabindex="-1">Pantnagar Campus</h1><p>${{ alumni: "Find your batch again", retired: "Your students are here", teacher: "Talk to your students in one place" }[v.role] || "One app for Pantnagar"}</p><p class="err" role="alert">${esc(C.error)}</p>${W.password ? '<button class="btn main" data-to="join">Create account</button><button class="btn glass" data-to="enter">Log in</button><button class="plain" data-to="driver">टुक-टुक चलाते हैं? I drive a tuk-tuk</button>' : ""}${google}<a class="btn glass" href="#guest">Look around without an account</a><p class="small"><a href="../terms.html">Terms</a> and <a href="../privacy.html">privacy policy</a>. Made by students, not an official university service. <a href="#help">Emergency numbers</a></p></div></div>`;
       } else {
-        const T = { enter: ["Welcome back", ""], 1: ["Who are you?", ""], 2: ["What is your name?", "Others see it when you post or write."], 3: [`Hi ${esc(first)}.`, SEEN], 4: ["Last one. How will you log in?", "Only you can see this."], d1: ["आपका नाम और ऑटो", "Your name and auto"], d2: ["फ़ोन नंबर और पिन", "SMS नहीं आएगा। अपना पिन खुद चुनें। No SMS will come: choose your own PIN."] }[at], n = hi ? +at[1] : at, all = hi ? 2 : 4;
+        const T = { enter: ["Welcome back", ""], 1: ["Who are you?", ""], 2: ["What is your name?", "Others see it when you post or write."], 3: [`Hi ${esc(first)}.`, SEEN], 4: ["Last one. How will you log in?", "Only you can see this."], d1: ["आपका नाम और ऑटो", "Your name and auto"], d2: ["फ़ोन नंबर और पिन", "SMS नहीं आएगा। अपना पिन खुद चुनें। No SMS will come: choose your own PIN."] }[at];
         const F = { enter: `<label>Mobile number or email<input name="email" maxlength="120" autocomplete="username" autocapitalize="off" spellcheck="false" required value="${esc(v.email)}"></label>${secret(false)}`, 1: roles(v.role), 2: `<label>Full name<input name="name" maxlength="60" autocomplete="name" required value="${esc(v.name)}"></label>`, 3: ask(v.role, v), 4: ident(), d1: `<label>नाम / Name<input name="name" maxlength="60" autocomplete="name" required value="${esc(v.name)}"></label><label>ऑटो नंबर / Auto number<input name="tag" maxlength="14" autocapitalize="characters" autocomplete="off" placeholder="UK06 TA 1234" required value="${esc(v.tag)}"></label>`, d2: tel(true) + secret(true, true, true) }[at];
         const B = { enter: "Log in", 1: "Next", 2: "Next", 3: "Next", 4: "Create my account", d1: "आगे / Next", d2: "खाता बनाएं / Create account" }[at];
-        app.innerHTML = `<div class="gate form"><div class="in"><div class="steps"><button type="button" class="back" data-back aria-label="Back">${BACK}</button>${join ? `<div class="bars" role="img" aria-label="Step ${n} of ${all}">${Array.from({ length: all }, (_, k) => `<i${k < n ? ' class="on"' : ""}></i>`).join("")}</div>` : ""}</div><h1 tabindex="-1">${T[0]}</h1>${T[1] ? `<p class="dim">${T[1]}</p>` : ""}<form novalidate>${F}<p class="err" role="alert">${esc(C.error)}</p>${at === 1 ? "" : `<button class="btn main">${B}</button>`}</form>${at === "enter" ? google : ""}<p class="small">${at === "enter" ? 'Forgot your PIN or password? <a href="mailto:teerthasrirathodbanoth@gmail.com?subject=Pantnagar%20Campus%3A%20password">Write to us</a>' : at === 4 ? "You can delete your account at any time." : at === "d1" ? '<button type="button" class="plain" data-to="enter">पहले से खाता है? Log in</button>' : ""}</p></div></div>`;
+        app.innerHTML = `<div class="gate form"><div class="in"><div class="steps"><button type="button" class="back" data-back aria-label="Back">${BACK}</button>${join ? bars : ""}</div><h1 tabindex="-1">${T[0]}</h1>${T[1] ? `<p class="dim">${T[1]}</p>` : ""}<form novalidate>${F}<p class="err" role="alert">${esc(C.error)}</p>${at === 1 ? "" : `<button class="btn main">${B}</button>`}</form>${at === "enter" ? google : ""}<p class="small">${at === "enter" ? 'Forgot your PIN or password? <a href="mailto:teerthasrirathodbanoth@gmail.com?subject=Pantnagar%20Campus%3A%20password">Write to us</a>' : at === 4 ? "You can delete your account at any time." : ""}</p></div></div>`;
       }
       C.error = ""; A.install.bind();
-      for (const b of app.querySelectorAll("[data-to]")) b.onclick = () => to(b.dataset.to === "1" ? 1 : b.dataset.to);
+      for (const b of app.querySelectorAll("[data-to]")) b.onclick = () => to(WAY[b.dataset.to] ? begin(b.dataset.to) : b.dataset.to);
       for (const b of app.querySelectorAll("[data-role]")) b.onclick = () => { v.role = b.dataset.role; to(2); };
-      const g = $("[data-in]"); if (g) g.onclick = async () => { g.disabled = true; try { await C.signIn(); } catch { g.disabled = false; $(".err").textContent = "No internet. Try again."; } };
       const f = $("form"); if (!f) return;
       if (at === 3) bindAsk(v.role);
       const hold = () => { const x = Object.fromEntries(new FormData(f)); delete x.password; Object.assign(v, x); };
-      $("[data-back]").onclick = () => { hold(); if (at === "d1" && location.hash === "#driver") location.hash = "#home"; to(at === "d2" ? "d1" : typeof at === "number" && at > 1 ? at - 1 : "hello"); };
+      $("[data-back]").onclick = () => { hold(); back(); };
       for (const b of app.querySelectorAll("[data-by]")) b.onclick = () => { hold(); v.by = b.dataset.by; S.login(); };
       const eye = $("[data-eye]"); if (eye) eye.onclick = () => { const i = $("[name=password]"), on = i.type === "password"; i.type = on ? "text" : "password"; eye.textContent = on ? "Hide" : "Show"; eye.setAttribute("aria-pressed", on); };
       onForm((x) => {
@@ -3331,9 +3530,9 @@ window.CAMPUS_SERVICES = (() => {
         if (bad) return bad;
         if (at === "d1" && !/\d/.test(x.tag)) return "ऑटो नंबर लिखें। Write the auto number.";
         if (at === "d2" && !A.phone(x.email)) return "10 अंक का मोबाइल नंबर लिखें। Write a 10-digit mobile number.";
-        if (join && !last) { hold(); to(at === "d1" ? "d2" : at + 1); return ""; }
+        if (join && !last) { hold(); to(steps[n]); return ""; }
         const b = $("form .main"), was = b.textContent, whole = { ...v, ...x, who: hi ? { role: "driver", college: "Tuk-tuk driver", year: DRIVER } : join ? A.readWho(v.role, v).profile : null }; b.disabled = true; b.textContent = "One moment…"; $(".err").textContent = "";
-        (join ? C.join(whole) : C.enter(x.email, x.password)).then(() => { ways.v = { by: "phone" }; ways.at = "hello"; if (C.profile && C.profile.year === DRIVER) { keepDriver(C.profile.name, whole.tag && String(whole.tag).trim().toUpperCase()); location.href = DUTY; return; } toast("Welcome, " + ((C.profile && C.profile.name) || "").split(" ")[0]); go(); }).catch((e) => { if (C.session) { go(); return; } b.disabled = false; b.textContent = was; hold(); if (/already registered/.test(C.say(e))) { C.error = C.say(e); to("enter"); } else $(".err").textContent = C.say(e); });
+        (join ? C.join(whole) : C.enter(x.email, x.password)).then(() => { ways.v = { by: "phone" }; ways.at = "hello"; if (C.mustAgree) { go(); return; } if (C.profile && C.profile.year === DRIVER) { keepDriver(C.profile.name, whole.tag && String(whole.tag).trim().toUpperCase()); location.href = DUTY; return; } toast("Welcome, " + ((C.profile && C.profile.name) || "").split(" ")[0]); go(); }).catch((e) => { if (C.session) { go(); return; } b.disabled = false; b.textContent = was; hold(); if (/already registered/.test(C.say(e))) { C.error = C.say(e); to("enter"); } else $(".err").textContent = C.say(e); });
         return "";
       });
     };
@@ -3364,9 +3563,7 @@ window.CAMPUS_SERVICES = (() => {
         return "";
       });
       sw($("[data-switch]"));
-      const o = $("[data-out]"), d = $("[data-del]");
-      if (o) o.onclick = async () => { await C.signOut(); location.hash = "#home"; go(); };
-      if (d) removeBtn(d, async () => { d.disabled = true; try { await C.deleteMe(); toast("Your account is deleted."); location.hash = "#home"; go(); } catch (e) { d.disabled = false; toast(C.say(e)); } });
+      bindLeave();
     };
     // --- Notifications ----------------------------------------------------------------------------------------
     const NOIOS = "On iPhone, install the app first, then turn this on inside it.";
@@ -4725,7 +4922,7 @@ window.CAMPUS_SERVICES = (() => {
 (() => {
   "use strict";
   const A = (window.CampusApp = window.CampusApp || {}), C = A.cloud;
-  A.WARN = { sell: "Show only the thing you sell. Do not share photos of people.", paper: "Documents only. Do not share photos of people.", card: "Only your own card. It is deleted after the check.", me: "Only your own photo. Never somebody else's.", open: "Do not share personal information. Be careful.", chat: "Never share an OTP, password, ID number or private photo. Never send money in advance." };
+  A.WARN = { sell: "Show only the thing you sell. Do not share photos of people.", paper: "Documents only. Do not share photos of people.", me: "Only your own photo. Never somebody else's.", open: "Do not share personal information. Be careful.", chat: "Never share an OTP, password, ID number or private photo. Never send money in advance." };
   // Something that should not go out by mistake. A phone number is normal between two people, not in front of a group.
   A.risky = (text, crowd) => { const s = String(text || "");
     if (/\b(otp|pin|cvv|password|passcode)\b\D{0,20}\d{3,8}\b/i.test(s) || /\b\d{4,8}\b.{0,14}\b(otp|pin|cvv)\b/i.test(s) || /\bpassword\s*(is|:|=)\s*\S{4,}/i.test(s)) return "secret";
@@ -5081,28 +5278,46 @@ window.CAMPUS_SERVICES = (() => {
 
 </script>
   <script>
-/* The student ID, once: number, joining year, woman or man, hostel, and a photo of the card. Who may see it and which hostel group opens is
-   decided in the database (supabase/migrations/20261226_student_ids.sql), not here. */
+/* The student ID, once: a photo of the card, read on the phone, then woman or man, and hostel. The phone only sorts out what is no student card;
+   a person accepts or rejects. Who that is, and which hostel group opens, is decided in the database (supabase/migrations), not here. */
 (() => {
   "use strict";
   const A = (window.CampusApp = window.CampusApp || {}), C = A.cloud;
+  // THE CARD. Everything that depends on how the university prints it is here and nowhere else. We have not seen its format from the university
+  // yet: when the samples come, change these lines and the tests that begin with "the card". Never put a picture of a card into this
+  // repository, only words and rules. The database has its own check of the number: student_ids_num_check.
+  A.CARD = {
+    digits: [4, 7],                      // the shortest and the longest number we accept
+    fromBarcode: (text) => (/^\d+$/.test(text) ? A.studentNo(text) : ""),   // the barcode holds the number and nothing else
+    tells: () => ({}),                   // what a number tells by itself, for example (num) => ({ joined: 2025, sex: "f", hostel: "sarojini" }). Nothing yet.
+    // The layout: words printed on every card, and words of the university's name. A card needs so many of each; a covered or dark corner may hide the rest.
+    labels: ["father", "programme", "blood", "admission", "permanent", "address", "telephone", "signature", "registrar"], needLabels: 3,
+    university: ["pantnagar", "ballabh", "university", "agriculture", "technology"], needUniversity: 2,
+    course: /\b(?:programme|program|course|degree)\b[\s:.\-]*(.+)/i,       // the line with the course
+    year: /\badmission\b\D{0,12}(20\d\d)\b/i,                              // the line with the year of admission
+    // How a course is printed, and what it is called in this app. The first one that fits counts.
+    courses: [[/\bb\W{0,2}tech/i, "B.Tech"], [/\bm\W{0,2}tech/i, "M.Tech"], [/\bb\W{0,2}v\W{0,2}sc/i, "B.V.Sc. & A.H."], [/\bm\W{0,2}v\W{0,2}sc/i, "M.V.Sc."], [/\bb\W{0,2}f\W{0,2}sc/i, "B.F.Sc."], [/\bm\W{0,2}f\W{0,2}sc/i, "M.F.Sc."], [/\bb\W{0,2}sc\b.*horti/i, "B.Sc. Horticulture"], [/\bb\W{0,2}sc\b.*(?:community|home)/i, "B.Sc. Community Science"], [/\bb\W{0,2}sc\b.*agri/i, "B.Sc. Agriculture"], [/\bm\W{0,2}sc\b/i, "M.Sc."], [/\bm\W{0,2}b\W{0,2}a\b/i, "MBA"], [/\bm\W{0,2}c\W{0,2}a\b/i, "MCA"], [/\bph\W{0,2}d\b/i, "Ph.D."], [/\bdiploma\b/i, "Diploma"]],
+    // texts: what the reader saw, one text for each try. me: { name, department, joined } from the account. Only what is sure is given back:
+    // a year counts when it was read twice, or once and it is the one we expect.
+    read(texts, me = {}) {
+      const all = texts.join("\n"), words = all.toLowerCase().split(/[^a-z]+/).filter((w) => w.length > 2), has = (a) => words.some((b) => near(a, b)), some = (l) => l.filter(has).length;
+      const name = String(me.name || "").toLowerCase().split(/[^a-z]+/).filter((w) => w.length > 2 && !/^(kumari?|singh|sri|devi)$/.test(w)).map(has);   // the first name, or two others: a father or a stranger may share the family name
+      const line = texts.flatMap((t) => t.split("\n").map((l) => (A.CARD.course.exec(l) || [])[1]).filter(Boolean)), found = line.map((l) => [l, (A.CARD.courses.find(([r]) => r.test(l)) || [])[1]]).find((x) => x[1]);
+      const own = String(me.department || "").toLowerCase().split(/[^a-z]+/).filter((w) => w.length > 3 && w !== "engineering"), printed = found ? found[0].toLowerCase().split(/[^a-z]+/) : [];
+      const years = texts.map((t) => +(A.CARD.year.exec(t) || [])[1]).filter((y) => y >= 2015 && y <= new Date().getFullYear()), joined = years.find((y) => y === me.joined || years.filter((z) => z === y).length > 1) || null;
+      const labels = some(A.CARD.labels); return { ok: labels >= A.CARD.needLabels && some(A.CARD.university) >= A.CARD.needUniversity, labels, words: new Set(words.filter((x) => x.length > 3 && /[aeiou]/.test(x))).size,
+        name: !!name[0] || name.filter(Boolean).length > 1, degree: found ? found[1] : "", branch: own.length > 0 && own.every((a) => printed.some((b) => near(a, b))) ? me.department : "", joined };
+    },
+  };
+  // The same word, with one letter read wrong when it is long enough.
+  const near = (a, b) => { if (a === b) return true; if (a.length < 5 || Math.abs(a.length - b.length) > 1) return false; let i = 0, j = 0, d = 0; while (i < a.length && j < b.length) { if (a[i] === b[j]) { i++; j++; continue; } if (++d > 1) return false; if (a.length >= b.length) i++; if (b.length >= a.length) j++; } return d + (a.length - i) + (b.length - j) <= 1; };
+  // Why a photo is not taken: one plain reason, and whether a better photo of the same thing could help.
+  A.CARD_NO = { blank: ["There is no card in this photo.", false], blur: ["The photo is not sharp enough.", true], nobar: ["No student card with a barcode was found.", true], number: ["This is not a student card.", false], other: ["This is not a student card of this university.", false], unclear: ["The print on the card could not be read.", true] };
   // The year a student joined, from the year of study. A new session starts in July. People with lateral entry start in the 2nd year.
   A.sessionOf = (now = new Date()) => now.getFullYear() - (now.getMonth() < 6 ? 1 : 0);
   A.joinedIn = (year, lateral = false, now = new Date()) => { const n = parseInt(year, 10); return n >= 1 && n <= 5 ? A.sessionOf(now) - n + 1 + (lateral && n > 1 ? 1 : 0) : null; };
   A.batches = (now = new Date()) => { const s = A.sessionOf(now); return [s, s - 1, s - 2, s - 3, s - 4]; };
-  A.studentNo = (s) => { const t = String(s || "").replace(/@.*$/, "").replace(/\D/g, ""); return /^\d{4,7}$/.test(t) ? t : ""; };
-
-  // What the phone read on the card against what the student typed. One wrong letter in a name is forgiven, a wrong digit is not. `bar` is what the barcode says.
-  A.cardFits = (text, num, name, bar = "") => {
-    const t = String(text || "").toLowerCase(), words = t.split(/[^a-z]+/).filter((w) => w.length > 2), near = (a, b) => { if (a === b) return true; if (a.length < 5 || Math.abs(a.length - b.length) > 1) return false; let i = 0, j = 0, d = 0; while (i < a.length && j < b.length) { if (a[i] === b[j]) { i++; j++; continue; } if (++d > 1) return false; if (a.length >= b.length) i++; if (b.length >= a.length) j++; } return d + (a.length - i) + (b.length - j) <= 1; };
-    const digits = t.replace(/(\d)[oO](?=\d|\b)/g, "$10").replace(/(\d)[lI|](?=\d|\b)/g, "$11").match(/\d+/g) || [], mine = String(name || "").toLowerCase().split(/[^a-z]+/).filter((w) => w.length > 2 && !/^(kumari?|singh|sri|devi)$/.test(w));
-    const r = { num: digits.includes(String(num)), name: mine.length ? mine.some((a) => words.some((b) => near(a, b))) : false, uni: ["pantnagar", "pant", "ballabh", "university", "agriculture", "technology"].filter((a) => words.some((b) => near(a, b))).length >= 2 };
-    // The barcode holds the number, so it proves both the number and that this is a card. Without it, the university's name or the
-    // printed labels of the card do: a dark or shiny corner must not keep anybody out.
-    const code = String(bar || "").replace(/\D/g, ""); r.bar = code; if (code) r.num = code === String(num); r.uni = r.uni || !!code || A.cardLabels(t) >= 3;
-    return { ...r, ok: r.num && r.name && r.uni };
-  };
-  A.cardLabels = (text) => { const l = String(text).toLowerCase(); return ["father", "programme", "blood", "admission", "permanent", "address", "telephone", "signature", "registrar", "agriculture", "technology", "pantnagar", "uttarakhand", "university"].filter((x) => l.includes(x)).length; };
+  A.studentNo = (s) => { const t = String(s || "").replace(/@.*$/, "").replace(/\D/g, ""); return t.length >= A.CARD.digits[0] && t.length <= A.CARD.digits[1] ? t : ""; };
 
   // Who usually lives where, as told by students on 26 December 2026. Only a suggestion: the student chooses.
   const UG = /^(B\.|Diploma)/, isUG = (p) => UG.test(p.degree || "") || p.degree === "Other";
@@ -5127,6 +5342,15 @@ window.CAMPUS_SERVICES = (() => {
     return [];
   };
 
+  // For the person who decides: what is unusual about a request. Older rows and older databases do not say what was read.
+  A.idOdd = (x) => {
+    const c = x.card_says && Object.keys(x.card_says).length ? x.card_says : null, l = []; if (x.twin) l.push("Somebody else gave the same number"); if (!c && !x.card && !x.card_read) l.push(x.card_says ? "No card was read" : "What was read is not known yet");
+    if (c && !c.name) l.push("Name not found on the card"); if (c && c.course && !String(x.line).startsWith(c.course.split(",")[0])) l.push("The card says another course"); return l;
+  };
+  A.idOrder = (list) => list.map((x) => [A.idOdd(x).length, x]).sort((a, b) => b[0] - a[0] || Date.parse(a[1].created_at) - Date.parse(b[1].created_at)).map((r) => r[1]);
+  // One tap rejects. The student reads the second text.
+  A.ID_NO = [["Wrong name", "The name on the card is not yours."], ["Wrong number", "This number belongs to somebody else."], ["Not this hostel", "You do not live in this hostel."]];
+
   A.idScreens = ({ S, app, $, page, esc, ul, icon, toast, onForm }) => {
     const live = () => C.on && C.session && C.profile && C.profile.ready, here = () => location.hash, student = () => live() && C.profile.role === "student" && C.profile.listed;
     const failed = (box, e, again) => { if (!box) return; box.innerHTML = `<p class="err" role="alert">${esc(C.say(e))}</p><button class="btn" data-again>Try again</button>`; box.querySelector("[data-again]").onclick = again; };
@@ -5136,47 +5360,59 @@ window.CAMPUS_SERVICES = (() => {
     S.id = async () => {
       if (!student()) { location.replace(live() ? "#me" : "#home"); return; }
       const at = here(), p = C.profile; page("Student ID", '<div data-box><p class="dim">Loading…</p></div>', "#groups");
-      let was, open, phone; try { [was, open, phone] = await Promise.all([C.idMine(), C.openGroups(), C.idByPhone()]); was = was[0] || null; } catch (e) { if (here() === at) failed($("[data-box]"), e, S.id); return; }
+      let was, open; try { [was, open] = await Promise.all([C.idMine(), C.openGroups()]); was = was[0] || null; } catch (e) { if (here() === at) failed($("[data-box]"), e, S.id); return; }
       if (here() !== at) return;
-      const halls = open.filter((g) => g.kind === "hostel").sort((a, b) => a.name.localeCompare(b.name)), st = { blob: null, file: null, tries: 0, hostel: was ? was.hostel : "" }, mail = /@gbpuat/.test((C.session && C.session.email) || "") ? A.studentNo(C.session.email) : "", years = A.batches(), first = was ? was.joined : A.joinedIn(p.year);
-      const note = was ? { waiting: `<div class="note"><b>Not checked yet.</b> ${was.inside ? "Your card will be checked." : `${esc(was.hostel_name)} opens when ${phone ? "the person who looks after it says yes" : was.sex === "f" ? "the woman who looks after it has checked your card" : "the team has checked your card"}.`}</div>`, ok: `<div class="note"><b>Checked ✓</b> ${esc(was.hostel_name)}. You can change your hostel here.</div>`, no: `<div class="note"><b>Please send it again.</b> ${esc(was.why || "The card did not match.")}</div>` }[was.state] : "";
-      page("Student ID", `${note || "<p>Once, for your hostel group. It keeps women's hostels to women, men's hostels to men, and strangers out of both.</p>"}<form class="idf"><label>Student ID number<input name="num" inputmode="numeric" maxlength="12" required autocomplete="off" placeholder="On your card" value="${esc(was ? was.num : mail)}"></label>${radio("joined", "Which batch? <small>The year you joined</small>", years.map((y) => [y, y]), first, "five")}<label class="latt"><input type="checkbox" name="lateral"${was && was.lateral_entry ? " checked" : ""}><span>I came by lateral entry</span></label>${radio("sex", "I am a", [["f", "Woman"], ["m", "Man"]], was ? was.sex : "", "two2")}<div data-halls></div><p class="lab">Photo of your ID card</p><label class="drop idcard"><span data-prev>${A.UI.camera}<b>${was && was.state === "ok" ? "Only needed if your details changed" : "Take a photo of your card"}</b><small>Your name, photo, course and number must be seen.<br>The barcode helps. You may cover your birthday, address and phone number.</small></span><input type="file" accept="image/*" data-photo aria-label="Photo of your ID card"></label><p class="warn1">${phone ? "Checked by itself on your phone. No person looks at it, and the photo is not sent to us." : A.WARN.card}</p>${phone ? "<div data-read></div>" : ""}<p class="err" role="alert"></p><button class="btn main">${was ? "Save" : "Send for checking"}</button></form>${phone ? `<p class="dim">${A.UI.lock.replace("<svg", '<svg class="lk"')}We keep only your number, batch and hostel, to keep strangers out. <b>You can delete them yourself, here, any time after your account is created.</b> Your number is never shown to other students. This is not an official university check. You can skip it and use everything else.</p>` : ""}<p class="dim"${phone ? " hidden" : ""}>${A.UI.lock.replace("<svg", '<svg class="lk"')}A woman's card is opened only by the woman who looks after that hostel's group, a man's card only by the team of this app. It is deleted as soon as it is checked, and you can delete it yourself here at any time. Your number is never shown to others. This is not an official university check. You can skip it and use everything else.</p>`, "#groups");
-      // The photo belongs to the student: gone with two taps, any time.
-      if (was && phone) {
+      const halls = open.filter((g) => g.kind === "hostel").sort((a, b) => a.name.localeCompare(b.name)), st = { read: null, num: was && was.state !== "no" ? was.num : "", hostel: was ? was.hostel : "", look: 0 }, years = A.batches(), first = was ? was.joined : A.joinedIn(p.year), saved = !!st.num;
+      const note = !was ? "<p>Once, for your hostel group. It keeps women's hostels to women, men's hostels to men, and strangers out of both.</p>" : `<div class="note">${{ waiting: `<b>Waiting for approval.</b> ${esc(was.hostel_name)} opens after a yes.`, ok: `<b>Approved ✓</b> ${esc(was.hostel_name)}. You can change your hostel here.`, no: `<b>Please send it again.</b> ${esc(was.why || "The card did not match.")}` }[was.state]}</div>`;
+      page("Student ID", `${note}<form class="idf"><p class="lab">${saved ? "Your ID card" : "First, a photo of your ID card"}</p>
+        <label class="drop idcard"><span data-prev>${A.UI.camera}<b>${saved ? "Only needed if your details changed" : "Take a photo of your card"}</b><small>The barcode, your name, course and year must be sharp.<br>You may cover your birthday, address and phone number.</small></span><input type="file" accept="image/*" data-photo aria-label="Photo of your ID card"></label>
+        <p class="warn1">Read by itself on your phone. The photo is not sent to us, and no person sees it.</p><div data-card aria-live="polite"></div>
+        <div data-rest hidden><div data-batch>${radio("joined", "Which batch? <small>The year you joined</small>", years.map((y) => [y, y]), first, "five")}</div><label class="latt"><input type="checkbox" name="lateral"${was && was.lateral_entry ? " checked" : ""}><span>I came by lateral entry</span></label>${radio("sex", "I am a", [["f", "Woman"], ["m", "Man"]], was ? was.sex : "", "two2")}<div data-halls></div><p class="err" role="alert"></p><button class="btn main">${saved ? "Save" : "Send for approval"}</button></div></form>
+        <p class="dim">${A.UI.lock.replace("<svg", '<svg class="lk"')}We keep your number and what you choose here, to keep strangers out. Until somebody has decided, also what the phone read: course, year, and whether your name was there. <b>You can delete it all yourself, here, at any time.</b> Your number is never shown to other students. This is not an official university check. You can skip it and use everything else.</p>`, "#groups");
+      // The details belong to the student: gone with two taps, any time.
+      if (was) {
         const el = document.createElement("div"); el.className = "cardgone"; el.innerHTML = was.num ? `<span><b>Your ID details</b><small>${was.state === "ok" ? "Your hostel group stays open without them." : "If you delete them, your request is taken back."}</small></span><button type="button" class="btn stop" data-gone>Delete</button>` : "<span><b>Your ID details are deleted ✓</b><small>Your hostel group stays open.</small></span>"; $("form.idf").before(el);
         const b = el.querySelector("[data-gone]"); if (b) b.onclick = async () => { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = "Tap again"; setTimeout(() => { if (b.isConnected && !b.disabled) { delete b.dataset.sure; b.textContent = "Delete"; } }, 3500); return; } b.disabled = true; try { await C.idForget(); toast("Your ID details are deleted"); if (here() === at) S.id(); } catch (e) { b.disabled = false; toast(C.say(e)); } };
-      } else if (was) C.cardThere().then((yes) => {
-        if (here() !== at) return; const el = document.createElement("div"); el.className = "cardgone"; el.innerHTML = yes ? `<span><b>Your card photo</b><small>${was.state === "waiting" ? "Not checked yet. If you delete it, your hostel group closes until you send it again." : "Not needed any more. Delete it now."}</small></span><button type="button" class="btn stop" data-gone>Delete</button>` : "<span><b>Your card photo is deleted ✓</b><small>We have no photo of your card.</small></span>"; $("form.idf").before(el);
-        const b = el.querySelector("[data-gone]"); if (b) b.onclick = async () => { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = "Tap again"; setTimeout(() => { if (b.isConnected && !b.disabled) { delete b.dataset.sure; b.textContent = "Delete"; } }, 3500); return; } b.disabled = true; try { await C.cardDelete(); toast("Your card photo is deleted"); if (here() === at) S.id(); } catch (e) { b.disabled = false; toast(C.say(e)); } };
-      }).catch(() => {});
-      const f = $("form");
+      }
+      const f = $("form"), about = () => ({ ...p, degree: (st.read && st.read.degree) || p.degree });
       const draw = () => {
         const sex = f.elements.sex.value, box = $("[data-halls]"); if (!sex) { box.innerHTML = ""; return; }
-        const l = halls.filter((h) => !h.sex || h.sex === sex), hint = A.hostelGuess(p, sex, f.elements.lateral.checked).map((k) => l.find((h) => h.key === "hostel:" + k)).filter(Boolean), rest = l.filter((h) => !hint.includes(h)), lone = hint.length === 1;
+        const l = halls.filter((h) => !h.sex || h.sex === sex), hint = A.hostelGuess(about(), sex, f.elements.lateral.checked).map((k) => l.find((h) => h.key === "hostel:" + k)).filter(Boolean), rest = l.filter((h) => !hint.includes(h)), lone = hint.length === 1;
         if (!l.some((h) => h.id === st.hostel)) st.hostel = lone ? hint[0].id : "";
-        const other = rest.some((h) => h.id === st.hostel);
         box.innerHTML = `<fieldset class="picks halls"><legend>Which hostel do you live in now?</legend>${hint.map((h) => `<label><input type="radio" name="hall" value="${h.id}"${h.id === st.hostel ? " checked" : ""}><span>${esc(h.name)}</span></label>`).join("")}</fieldset>${lone ? '<p class="dim">Most of your year lives here. Change it if you do not.</p>' : ""}<label class="oth"><select aria-label="${hint.length ? "Another hostel" : "Your hostel"}" data-other><option value="">${hint.length ? "Another hostel" : "Choose your hostel"}</option>${rest.map((h) => `<option value="${h.id}"${h.id === st.hostel ? " selected" : ""}>${esc(h.name)}</option>`).join("")}</select></label>`;
         const sel = $("[data-other]"); for (const r of box.querySelectorAll("[name=hall]")) r.onchange = () => { st.hostel = r.value; sel.value = ""; };
-        sel.onchange = () => { st.hostel = sel.value; for (const r of box.querySelectorAll("[name=hall]")) r.checked = false; }; void other;
+        sel.onchange = () => { st.hostel = sel.value; for (const r of box.querySelectorAll("[name=hall]")) r.checked = false; };
       };
       for (const r of f.querySelectorAll("[name=sex], [name=lateral]")) r.onchange = draw; draw();
-      $("[data-photo]").onchange = async (e) => { const x = e.target.files[0]; if (!x) return; try { st.file = x; st.tries = 0; st.blob = (await A.photoFile(x)).blob; const u = URL.createObjectURL(st.blob); $("[data-prev]").innerHTML = `<img src="${u}" alt="Your card"><em>Take it again</em>`; $(".drop").classList.add("has"); $(".err").textContent = ""; } catch { toast("That picture could not be read."); } };
+
+      // The card: what was read, or one reason why the photo is not taken. A number is never typed.
+      const box = $("[data-card]"), rest = () => { $("[data-rest]").hidden = !st.num; $("[data-batch]").hidden = !!(st.read && st.read.joined); }, says = (rows) => `<dl class="says">${rows.filter((r) => r[1]).map(([t, v]) => `<dt>${t}</dt><dd>${v}</dd>`).join("")}</dl>`;
+      const refuse = (title, tips, button, go) => {
+        st.read = null; st.num = ""; rest(); box.innerHTML = `<div class="note" role="alert"><b>${title}</b>${tips ? '<ul class="fits tips"><li>Come close, so that the card fills the picture.</li><li>Lay it flat in good light, without a shine on the barcode.</li><li>Hold still until the picture is sharp.</li></ul>' : ""}</div><button type="button" class="btn main wide" data-again>${button}</button><p class="warn1">No barcode on your card, or it does not work? <a href="#teamchat">Write to the team</a>. Everything else in the app works without it.</p>`;
+        box.querySelector("[data-again]").onclick = go;
+      };
+      const took = (r) => {
+        st.read = r; st.num = r.num; const t = A.CARD.tells(r.num), set = (n, v) => { const i = v && f.querySelector(`[name=${n}][value="${v}"]`); if (i) i.checked = true; }, h = t.hostel && halls.find((x) => x.key === "hostel:" + t.hostel);
+        if (!r.joined) set("joined", t.joined); set("sex", t.sex); if (h) st.hostel = h.id; $("[data-rest] .btn.main").textContent = "Send for approval";
+        box.innerHTML = `<div class="idno"><p class="tag g">Read from your card</p><b>${esc(r.num)}</b>${says([["Name", r.name ? esc(p.name) : '<span class="tag s">not found</span>'], ["Course", esc([r.degree, r.branch].filter(Boolean).join(", "))], ["Year of admission", r.joined]])}</div>${r.name ? "" : '<p class="warn1">Is your name in the app the same as on the card? <a href="#me/edit">Change it</a>, or take the photo again. You can also send it like this.</p>'}`;
+        draw(); rest();
+      };
+      const readIt = async (file) => {
+        const me = ++st.look, mine = () => here() === at && me === st.look; st.read = null; st.num = ""; rest(); box.innerHTML = '<p class="warn1" role="status">Reading your card…</p><div class="readbar"><i></i></div>';
+        let r; try { r = await A.readStudentCard(file, { name: p.name, department: p.department, joined: A.joinedIn(p.year) }, (n) => { const i = mine() && box.querySelector(".readbar i"); if (i) i.style.width = Math.round(6 + n * 94) + "%"; }); } catch { if (mine()) refuse("The reader could not start. Check your internet.", false, "Try again", () => readIt(file)); return; }
+        if (!mine()) return; if (r.no) refuse(...A.CARD_NO[r.no], "Take another photo", () => $("[data-photo]").click()); else took(r);
+      };
+      if (saved) box.innerHTML = `<div class="idno"><small>Your number</small><b>${esc(st.num)}</b></div>`; rest();
+      $("[data-photo]").onchange = (e) => {
+        const x = e.target.files[0]; e.target.value = ""; if (!x) return; const i = new Image(); i.alt = "Your card"; i.src = URL.createObjectURL(x); i.onerror = () => toast("That picture could not be read.");
+        i.onload = () => { if (here() !== at) return; $("[data-prev]").replaceChildren(i, Object.assign(document.createElement("em"), { textContent: "Take it again" })); $(".drop").classList.add("has"); $(".err").textContent = ""; readIt(x); };
+      };
       onForm((v) => {
-        const num = A.studentNo(v.num), same = was && was.state !== "no" && was.num === num && String(was.joined) === v.joined && was.sex === v.sex;
-        if (!num) return "Write the number on your card."; if (!v.joined) return "Choose your batch."; if (!v.sex) return "Choose woman or man."; if (!st.hostel) return "Choose your hostel."; if (!st.blob && !same) return "Add a photo of your ID card.";
-        const b = $("form .main"); b.disabled = true; b.textContent = "Sending…";
-        if (phone) {
-          const h = halls.find((x) => x.id === st.hostel), send = (seen) => C.idClaim({ num, joined: +v.joined, sex: v.sex, lateral_entry: !!v.lateral, hostel: st.hostel, seen }).then((r) => { toast(r === "ok" ? "Your hostel group is open" : "Sent. Your group opens after a yes."); location.hash = r === "ok" ? "#groups/" + st.hostel : "#groups"; }).catch((e) => { b.disabled = false; b.textContent = "Try again"; $(".err").textContent = C.say(e); }); void h;
-          if (!st.file) { send(false); return ""; }
-          b.textContent = "Reading your card…"; const box = $("[data-read]"); box.innerHTML = '<div class="readbar"><i></i></div>';
-          A.readCard(st.file, num, p.name, (n) => { const i = box.querySelector("i"); if (i) i.style.width = Math.round(6 + n * 94) + "%"; }).then((r) => {
-            if (here() !== at) return; box.innerHTML = ""; if (r.ok) { send(true); return; } st.tries++; b.disabled = false; b.textContent = "Read it again";
-            box.innerHTML = `<div class="note"><b>The card could not be matched.</b><ul class="fits">${[[r.num, `Number ${num}`], [r.name, "Your name, as in your account"], [r.uni, "A student card of this university"]].map(([y, t]) => `<li>${y ? "✓" : "✗"} ${esc(t)}</li>`).join("")}</ul>${r.bar && !r.num ? `The barcode on this card says <b>${esc(r.bar)}</b>. Is the number above right? ` : "Take it again in good light, flat and close. "}${r.name ? "" : 'Is your name in the app the same as on the card? <a href="#me/edit">Change it</a>. '}</div>${st.tries > 1 ? '<button type="button" class="btn wide" data-anyway>Ask without the card</button><p class="warn1">Somebody who looks after your hostel decides, by your name and number.</p>' : ""}`;
-            const w = box.querySelector("[data-anyway]"); if (w) w.onclick = () => { w.disabled = true; send(false); };
-          }).catch(() => { box.innerHTML = ""; b.disabled = false; b.textContent = "Try again"; $(".err").textContent = "The reader could not start. Check your internet and try again."; });
-          return "";
-        }
-        C.idSave({ num, joined: +v.joined, sex: v.sex, lateral_entry: !!v.lateral, hostel: st.hostel }, st.blob).then(() => { const h = halls.find((x) => x.id === st.hostel); toast(h && (!h.gate || (same && was.state === "ok")) ? "Your hostel group is open" : "Sent. Your group opens after a check."); location.hash = h && (!h.gate || (same && was.state === "ok")) ? "#groups/" + h.id : "#groups"; }).catch((e) => { b.disabled = false; b.textContent = "Send again"; $(".err").textContent = C.say(e); });
+        if (!st.num) return ""; const c = st.read, joined = (c && c.joined) || +v.joined; if (!joined) return "Choose your batch."; if (!v.sex) return "Choose woman or man."; if (!st.hostel) return "Choose your hostel.";
+        if (!c && (was.joined !== joined || was.sex !== v.sex)) return "Take a photo of your card, because your details changed.";
+        // seen is always false: the phone never says yes. A database that does not know `card_says` yet gets the request without it.
+        const b = $("[data-rest] .btn.main"), ask = { num: st.num, joined, sex: v.sex, lateral_entry: !!v.lateral, hostel: st.hostel, seen: false }, card = c ? { name: c.name, course: [c.degree, c.branch].filter(Boolean).join(", "), year: c.joined } : {}; b.disabled = true; b.textContent = "Sending…";
+        C.idClaim({ ...ask, card_says: card }).catch((e) => { if (e.status === 404) return C.idClaim(ask); throw e; }).then((r) => { toast(r === "ok" ? "Your hostel group is open" : c ? "Your card was read. Waiting for approval." : "Sent. Waiting for approval."); location.hash = r === "ok" ? "#groups/" + st.hostel : "#groups"; }).catch((e) => { b.disabled = false; b.textContent = "Try again"; $(".err").textContent = C.say(e); });
         return "";
       });
     };
@@ -5195,16 +5431,19 @@ window.CAMPUS_SERVICES = (() => {
     // --- For the people who run the app ---------------------------------------------------------------------------
     S.ids = async () => {
       if (!live()) { location.replace("#home"); return; }
-      const at = here(), back = C.profile.admin ? "#dashboard" : "#groups"; page("Student IDs", '<p>Press Right only when you know that this person lives there. Cards are read by the phone; an old photo is deleted with either button.</p><div data-box><p class="dim">Loading…</p></div><div data-sum></div>', back);
+      const at = here(), back = C.profile.admin ? "#dashboard" : "#groups"; page("Student IDs", '<p>Accept only who lives there. The phone read these cards; it cannot know whose hand held them.</p><div data-box><p class="dim">Loading…</p></div><div data-sum></div>', back);
       let l, c; try { [l, c] = await Promise.all([C.idList(), C.idCounts(), A.teamMe()]).then((r) => { if (!r[2]) location.replace("#home"); return r; }); } catch (e) { if (here() === at) failed($("[data-box]"), e, S.ids); return; } if (here() !== at) return;
       const by = new Map(); for (const r of c) { const k = r.joined; if (!by.has(k)) by.set(k, { f: [], m: [] }); by.get(k)[r.sex].push(r); }
       const sum = (x) => x.reduce((n, r) => n + Number(r.n), 0), names = (x) => x.map((r) => `${esc(r.hostel_name || "No hostel")} ${r.n}`).join(", ") || "Nobody yet";
       $("[data-sum]").innerHTML = by.size ? `<h2>By batch</h2>${[...by].map(([y, g]) => `<div class="pane"><h3>${y}</h3><p><b>Women, ${sum(g.f)}:</b> ${names(g.f)}</p><p><b>Men, ${sum(g.m)}:</b> ${names(g.m)}</p></div>`).join("")}` : "";
-      $("[data-box]").innerHTML = l.length ? l.map((x, i) => `<article class="pane idc" data-i="${i}">${x.card ? '<button type="button" class="btn wide" data-see>Show the card</button>' : `<p class="tag ${x.card_read ? "g" : ""}">${x.card_read ? "The phone read the card: it matches" : "The card could not be read"}</p>`}<h3>${esc(x.name)}</h3><p>${esc(x.line)}</p><p><b>${esc(x.num)}</b>, batch ${x.joined}${x.lateral_entry ? ", lateral entry" : ""}, ${x.sex === "f" ? "woman" : "man"}<br>${esc(x.hostel_name)}</p>${x.twin ? '<p class="err">Somebody else gave the same number.</p>' : ""}<div class="two yn"><button class="btn main" data-yes>Right</button><button class="btn stop" data-no>Not right</button></div><div class="acts" data-why hidden>${["You do not live in this hostel", "The name does not match", "The number does not match"].map((w) => `<button class="btn sm" data-w>${w}</button>`).join("")}</div></article>`).join("") : "<p>Nothing is waiting.</p>";
+      l = A.idOrder(l); const count = () => { const n = app.querySelectorAll(".idc").length; $("[data-n]").textContent = `${n} waiting`; if (!n) S.ids(); }, says = (x, k) => (x.card_says && x.card_says[k]) || "";
+      $("[data-box]").innerHTML = l.length ? `<h2 data-n>${l.length} waiting</h2>${l.map((x, i) => `<article class="pane idc" data-i="${i}">${A.idOdd(x).map((t) => `<p class="tag s">${t}</p>`).join("") || `<p class="tag g">${x.card ? "With a photo" : "Read from the card, nothing unusual"}</p>`}${x.card ? '<button type="button" class="btn wide" data-see>Show the card</button>' : ""}<h3>${esc(x.name)}</h3><p>${esc(x.line)}</p>
+        <dl class="says">${[["Number", `<b>${esc(x.num)}</b>`], ["On the card", esc(says(x, "course"))], [says(x, "year") ? "Admission" : "Batch", `${x.joined}${x.lateral_entry ? ", lateral entry" : ""}${says(x, "year") || !x.card_says ? "" : ", chosen"}`], ["Hostel", `${esc(x.hostel_name)}, ${x.sex === "f" ? "woman" : "man"}`]].filter((r) => r[1]).map(([t, v]) => `<dt>${t}</dt><dd>${v}</dd>`).join("")}</dl>
+        <button class="btn main wide" data-yes>Accept</button><p class="lab">Reject</p><div class="acts">${A.ID_NO.map(([t], n) => `<button class="btn sm stop" data-w="${n}">${t}</button>`).join("")}</div></article>`).join("")}` : "<p>Nothing is waiting.</p>";
       for (const a of app.querySelectorAll(".idc")) {
-        const x = l[+a.dataset.i], end = async (yes, why = "") => { for (const b of a.querySelectorAll("button")) b.disabled = true; try { await C.idDecide(x.person, yes, why, x.card); a.remove(); if (!app.querySelector(".idc")) S.ids(); } catch (e) { for (const b of a.querySelectorAll("button")) b.disabled = false; toast(C.say(e)); } };
+        const x = l[+a.dataset.i], end = async (yes, why = "") => { for (const b of a.querySelectorAll("button")) b.disabled = true; try { await C.idDecide(x.person, yes, why, x.card); toast(`${x.name.split(" ")[0]}: ${yes ? "accepted" : "rejected"}`); a.remove(); if (here() === at) count(); A.teamMe(true).catch(() => {}); } catch (e) { for (const b of a.querySelectorAll("button")) b.disabled = false; toast(C.say(e)); } };
         if (x.card) a.querySelector("[data-see]").onclick = async (e) => { const b = e.currentTarget; b.disabled = true; try { const u = URL.createObjectURL(await C.cardFile(x.card)); b.outerHTML = `<img src="${u}" alt="Card of ${esc(x.name)}">`; } catch (y) { b.disabled = false; toast(C.say(y)); } };
-        a.querySelector("[data-yes]").onclick = () => end(true); a.querySelector("[data-no]").onclick = () => { a.querySelector("[data-why]").hidden = false; }; for (const w of a.querySelectorAll("[data-w]")) w.onclick = () => end(false, w.textContent);
+        a.querySelector("[data-yes]").onclick = () => end(true); for (const w of a.querySelectorAll("[data-w]")) w.onclick = () => end(false, A.ID_NO[+w.dataset.w][1]);
       }
     };
   };
@@ -5236,7 +5475,7 @@ window.CAMPUS_SERVICES = (() => {
     A.teamHome = async (el) => {
       let m; try { m = await A.teamMe(true); } catch { return; } if (!m || !el || !el.isConnected) return;
       const n = m.ids + m.people + m.posts, row = (k, i, c, t, s, h) => (k ? `<li><a class="hit" href="${h}"><span class="found t-${c}">${icon(i)}</span><span><b>${t}</b><small>${s}</small></span><span class="count">${k > 99 ? "99+" : k}</span></a></li>` : "");
-      el.insertAdjacentHTML("afterbegin", `${m.team || n ? `<div class="h-row"><h2>${m.team ? "Team" : "For you to check"}</h2>${m.team ? '<a href="#dashboard">Dashboard</a>' : ""}</div>` : ""}${n ? ul(row(m.ids, "house", "o", "Student IDs", "Hostel groups open after that", "#ids") + row(m.posts, "ask", "b", "Posts and offers", "Held or reported", "#talk/waiting") + row(m.people, "user", "g", "Teachers and staff", "Waiting to be confirmed", "#waiting")) : m.team ? '<p class="dim">Nothing is waiting.</p>' : ""}`);
+      el.insertAdjacentHTML("afterbegin", `${m.team || n ? `<div class="h-row"><h2>${m.team ? "Team" : "For you to check"}</h2>${m.team ? '<a href="#dashboard">Dashboard</a>' : ""}</div>` : ""}${n ? ul(row(m.ids, "house", "o", "Student IDs", "Waiting for a yes or a no", "#ids") + row(m.posts, "ask", "b", "Posts and offers", "Held or reported", "#talk/waiting") + row(m.people, "user", "g", "Teachers and staff", "Waiting to be confirmed", "#waiting")) : m.team ? '<p class="dim">Nothing is waiting.</p>' : ""}`);
       if (m.powers.includes("posts")) C.reportsList().then((l) => { if (l.length && el.isConnected) el.insertAdjacentHTML("afterbegin", ul(row(l.length, "ask", "m", "Reports about people", "Answer these first", "#reports"))); }).catch(() => {});
       if (m.team && here() === "#dashboard") crashRow(el);
       if (m.team && !m.told) A.welcomeTeam(m);
@@ -5631,10 +5870,10 @@ window.CAMPUS_SERVICES = (() => {
   const toast = (s) => { const t = document.getElementById("toast"); t.textContent = s; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 4500); };
   const save = (list, r) => { const ok = db.put(list, r); toast(ok ? "Saved on this phone" : "Could not save. This browser is blocking storage or it is full."); return ok; };
   // The colour and icon of each section. `page` opens every screen with them.
-  const SEC = { exams: ["y", "exam"], learn: ["g", "study"], market: ["m", "market"], wanted: ["m", "ask"], shops: ["m", "market"], shop: ["m", "market"], dish: ["m", "market"], shopedit: ["m", "market"], shoporder: ["m", "market"], shopnums: ["m", "exam"], chats: ["m", "ask"], tuk: ["b", "tuk"], fees: ["o", "fee"], dues: ["c", "dues"], asks: ["p", "ask"], groups: ["t", "group"], signin: ["t", "group"], help: ["r", "phone"], papers: ["c", "dues"], study: ["p", "exam"], library: ["g", "study"], gym: ["k", "gym"], id: ["o", "house"], ids: ["o", "house"], team: ["g", "group"], teamchat: ["g", "group"], teaminbox: ["g", "group"], keepers: ["o", "house"], keeper: ["o", "house"], campus: ["k", "cube"], hostels: ["o", "house"], old: ["r", "cube"], next: ["g", "tree"], colleges: ["g", "board"], person: ["k", "user"], feedback: ["p", "ask"], dashboard: ["k", "exam"], circles: ["t", "group"], survey: ["y", "exam"], surveys: ["y", "exam"],people: ["t", "group"], talk: ["b", "ask"], photos: ["r", "leaf"], videos: ["r", "leaf"], club: ["r", "leaf"], waiting: ["t", "group"], join: ["y", "user"], report: ["r", "flag"], trees: ["g", "tree"], tag: ["g", "tree"], food: ["o", "bowl"], water: ["t", "drop"], bikes: ["b", "bike"], news: ["y", "bell"], me: ["k", "user"] };
+  const SEC = { guest: ["y", "house"], exams: ["y", "exam"], learn: ["g", "study"], market: ["m", "market"], wanted: ["m", "ask"], shops: ["m", "market"], shop: ["m", "market"], dish: ["m", "market"], shopedit: ["m", "market"], shoporder: ["m", "market"], shopnums: ["m", "exam"], chats: ["m", "ask"], tuk: ["b", "tuk"], fees: ["o", "fee"], dues: ["c", "dues"], asks: ["p", "ask"], groups: ["t", "group"], signin: ["t", "group"], help: ["r", "phone"], papers: ["c", "dues"], study: ["p", "exam"], library: ["g", "study"], gym: ["k", "gym"], id: ["o", "house"], ids: ["o", "house"], team: ["g", "group"], teamchat: ["g", "group"], teaminbox: ["g", "group"], keepers: ["o", "house"], keeper: ["o", "house"], campus: ["k", "cube"], hostels: ["o", "house"], old: ["r", "cube"], next: ["g", "tree"], colleges: ["g", "board"], person: ["k", "user"], feedback: ["p", "ask"], dashboard: ["k", "exam"], circles: ["t", "group"], survey: ["y", "exam"], surveys: ["y", "exam"],people: ["t", "group"], talk: ["b", "ask"], photos: ["r", "leaf"], videos: ["r", "leaf"], club: ["r", "leaf"], waiting: ["t", "group"], join: ["y", "user"], report: ["r", "flag"], trees: ["g", "tree"], tag: ["g", "tree"], food: ["o", "bowl"], water: ["t", "drop"], bikes: ["b", "bike"], news: ["y", "bell"], me: ["k", "user"] };
   const sec = (k) => SEC[k] || ["k", "more"];
   let where = ["home", ""]; const ROOTS = ["learn", "market", "wanted", "chats", "groups", "people", "videos", "photos", "talk"];   // the tabs of the dock and their parts: no way back needed
-  const page = (title, html, back = "#home") => { const [c, ic] = sec(where[0]), main = !where[1] && back === "#home"; const tree = where[0] === "cases" && A.barkOf(where[1]); app.innerHTML = `<header class="head t-${c}${main ? "" : " slim"}${tree ? " bark b-" + tree : ""}">${back && !(main && ROOTS.includes(where[0])) ? `<a class="back noprint" href="${back}" aria-label="Back">${BACK}</a>` : ""}<h1 tabindex="-1">${esc(title)}</h1>${tree ? "" : icon(ic) + `<i class="band b-${A.bandOf(where[0])}"></i>`}</header>${html}`; };
+  const page = (title, html, back = "#home") => { const [c, ic] = sec(where[0]), main = !where[1] && back === "#home"; const tree = where[0] === "cases" && A.barkOf(where[1]); app.innerHTML = `<header class="head t-${c}${main ? "" : " slim"}${tree ? " bark b-" + tree : ""}">${back && !(main && ROOTS.includes(where[0])) ? `<a class="back noprint" href="${back === "#home" && where[0] !== "guest" ? A.front() : back}" aria-label="Back">${BACK}</a>` : ""}<h1 tabindex="-1">${esc(title)}</h1>${tree ? "" : icon(ic) + `<i class="band b-${A.bandOf(where[0])}"></i>`}</header>${html}`; };
   const rows = (items, empty) => (items.length ? `<ul class="rows">${items.join("")}</ul>` : `<p class="dim">${empty}</p>`);
   const link = (href, title, sub, tag = "", cls = "") => `<li><a href="${esc(href)}"><span><b>${esc(title)}</b><small>${esc(sub)}</small></span>${tag ? `<span class="tag ${cls}">${esc(tag)}</span>` : '<span class="go" aria-hidden="true">›</span>'}</a></li>`;
   const opts = (list, on) => list.map((v) => `<option value="${esc(v[0])}"${v[0] === on ? " selected" : ""}>${esc(v[1])}</option>`).join("");
@@ -5717,7 +5956,7 @@ window.CAMPUS_SERVICES = (() => {
   S.old = () => page("Old Kumaon", `<p>The borders in this app are not ours. People in these hills have drawn, carved and woven them for generations, and some are being forgotten.</p>${A.OLD.map((o) => `<section class="olds" id="old-${o.id}"><i class="swatch b-${o.band}"></i><h2>${o.name}</h2><p><b>${o.tag}.</b> ${o.text}</p><p class="dim">Where to see it: ${o.see}.<br>Read more: ${o.src.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join(", ")}</p></section>`).join("")}
     <h2>Museums that saved what was left</h2>${ul(A.MUSEUMS.map(([t, x, u]) => site([t, x, u])).join(""))}
     <div class="note">We drew these new, from descriptions and photos. No Kumaoni artisan has checked them yet. If something is wrong, or your family has an old piece, <a href="mailto:teerthasrirathodbanoth@gmail.com?subject=Old%20Kumaon%20in%20the%20Pantnagar%20app">please tell us</a>. Designs that belong to worship are left out on purpose.</div>`);
-  S.sun = () => page("Pantnagar", `<div class="sunpic" role="img" aria-label="The campus roads as a rising sun, with the statue of Pant ji in the middle"><img src="sun.webp" alt="">${A.pantji()}</div><h2 style="margin-top:8px">Our campus is a rising sun</h2><p>The sun on the home screen is a real map. Two half-circle roads share almost the same centre, near Convocation Ground, and five straight roads run between them like rays. South of the flat side, the farm begins.</p><p>In the middle sits Govind Ballabh Pant, as in the statue in front of the College of Basic Sciences and Humanities. The university carries his name.</p><p class="dim">Drawn from the map of <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>, turned a little so that its base is flat. The colours and the fields are not from the map. On the <a href="#sky">weather screen</a> you look south over the same roads. Buildings come from the 3D campus and are drawn half as tall again; the shadows point where the real sun or moon puts them. Trees, windows and clouds are only drawn, and the sky is squeezed so that the sun stays in the picture. This poster was made by Teertha Sri Rathod, drawn with AI. Wikipedia calls this the "rising sun" plan; we have not yet checked who designed it. If you know, please tell us.</p><a class="btn main" href="#campus">See the campus in 3D</a><a class="btn" href="#next">Make your own poster</a>`);
+  S.sun = () => page("Pantnagar", `<div class="sunpic" role="img" aria-label="The campus roads as a rising sun, with the statue of Pant ji in the middle"><img src="sun.webp" alt="">${A.pantji()}</div><h2 style="margin-top:8px">Our campus is a rising sun</h2><p>The sun on the home screen is a real map. Two half-circle roads share almost the same centre, near Convocation Ground, and five straight roads run between them like rays. South of the flat side, the farm begins.</p><p>In the middle sits Govind Ballabh Pant, as in the statue in front of the College of Basic Sciences and Humanities. The university carries his name.</p><p class="dim">Drawn from the map of <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>, turned a little so that its base is flat. The colours and the fields are not from the map. On the <a href="#sky">weather screen</a> you look south over the same roads. Buildings come from the 3D campus and are drawn half as tall again; the shadows point where the real sun or moon puts them. Trees, windows and clouds are only drawn, and the sky is squeezed so that the sun stays in the picture. This poster was made by Teertha Sri Rathod, drawn with AI. Wikipedia calls this the "rising sun" plan; we have not yet checked who designed it. If you know, please tell us.</p><a class="btn main" href="#campus">See the campus in 3D</a>${A.guest() ? "" : '<a class="btn" href="#next">Make your own poster</a>'}`);
   const POSTER = `mailto:teerthasrirathodbanoth@gmail.com?subject=${encodeURIComponent("My poster for the Pantnagar Campus app")}&body=${encodeURIComponent("My name, as it should appear under the poster:\nMy batch and college:\nWhat the poster shows:\n\nI made this poster myself and the app may show it with my name.\n\n(Attach your poster to this email.)")}`;
   A.skyScreen({ S });
   S.next = () => page("Coming next", `<h2 style="margin-top:8px">Your ideas will be brought to life</h2><p>Make your own poster of Pantnagar. If it is chosen, everybody sees it when they open the app, with your name under it.</p><div class="sunpic" role="img" aria-label="The campus roads as a rising sun, with the statue of Pant ji in the middle"><img src="sun.webp" alt="">${A.pantji()}</div><p class="dim" style="text-align:center">This poster was made by Teertha Sri Rathod.<br>The next one could say your name.</p><ul class="dots"><li>Draw it, paint it, photograph it or make it on a computer.</li><li>Upright, like a phone screen. Leave the top calm for the greeting.</li><li>Your own work only: no copied pictures, no logos.</li></ul><a class="btn main" href="${POSTER}">Submit your poster</a><button class="btn" data-invite>Ask your friends</button><p class="dim">This opens your email. Attach the poster and send it. We read every one.</p>`) || ($("[data-invite]").onclick = invite);
@@ -6238,9 +6477,9 @@ window.CAMPUS_SERVICES = (() => {
     const t = A.readTag(q);
     if (!t) { page("Tree tag", "<p>This tag could not be read.</p>"); return; }
     const have = db.get("trees", t.id);
-    page("Tree " + t.id, `${treeCard(t)}<p class="dim">Read from the tag. Recorded by a student, not checked by the university.</p><div class="acts">${t.place ? '<button class="btn" data-map>Map</button>' : ""}${have ? "" : '<button class="btn" data-keep>Keep on this phone</button>'}</div>`);
+    page("Tree " + t.id, `${treeCard(t)}<p class="dim">Read from the tag. Recorded by a student, not checked by the university.</p><div class="acts">${t.place ? '<button class="btn" data-map>Map</button>' : ""}${have || A.guest() ? "" : '<button class="btn" data-keep>Keep on this phone</button>'}</div>`);
     if (t.place) $("[data-map]").onclick = () => openMap({ choose: false, pins: [{ place: t.place }] });
-    if (!have) $("[data-keep]").onclick = () => { if (save("trees", t)) location.hash = "#trees/" + t.id; };
+    if (!have && !A.guest()) $("[data-keep]").onclick = () => { if (save("trees", t)) location.hash = "#trees/" + t.id; };
   };
 
   const FCOLS = [["Date", (r) => r.day], ["Mess", (r) => r.mess], ["Meal", (r) => r.meal], ["People", (r) => r.people], ["Cooked kg", (r) => r.cooked], ["Left in pots kg", (r) => r.left], ["Plate waste kg", (r) => r.plate], ["Waste per person g", (r) => Math.round(((r.left + r.plate) * 1000) / r.people)]];
@@ -6504,11 +6743,14 @@ window.CAMPUS_SERVICES = (() => {
 
   // --- The bar at the bottom ------------------------------------------------------------------------------------
   const dock = document.getElementById("dock"), DOCK = [["home", "home", "Home"], ["learn", "study", "Study"], ["videos", "compass", "Explore"], ["market", "market", "Market"], ["groups", "people", "People"]];
-  dock.innerHTML = DOCK.map(([k, i, t]) => `<a href="#${k}" data-d="${k}"${k === "videos" ? ' class="mid"' : ""}>${k === "groups" ? A.UI.people : glyph(i)}${t}${k === "groups" ? '<span class="count" data-unread hidden></span>' : ""}</a>`).join("");
+  // Guests get the tabs that open for them, and the way to an account.
+  const GUEST = [["guest", "house", "Home"], ["exams", "exam", "Exams"], ["learn", "study", "Study"], ["help", "phone", "Help"], ["join", "user", "Join"]];
+  const fillDock = (guest) => { if (dock.dataset.for === String(guest)) return; dock.dataset.for = guest; dock.innerHTML = guest ? GUEST.map(([k, i, t]) => `<a href="#${k}" data-d="${k}">${icon(i)}${t}</a>`).join("") : DOCK.map(([k, i, t]) => `<a href="#${k}" data-d="${k}"${k === "videos" ? ' class="mid"' : ""}>${k === "groups" ? A.UI.people : glyph(i)}${t}${k === "groups" ? '<span class="count" data-unread hidden></span>' : ""}</a>`).join(""); };
   const TAB = { shops: "market", shop: "market", dish: "market", shoporder: "market", teaminbox: "groups", home: "home", learn: "learn", exams: "learn", market: "market", wanted: "market", chats: "groups", groups: "groups", people: "groups", person: "groups", circles: "groups", id: "groups", me: "home", more: "home", about: "home", backup: "home", find: "home", videos: "videos", reels: "videos", photos: "videos", talk: "videos", club: "videos" };
   const showDock = (on) => {
+    const guest = A.guest(), tab = !guest ? TAB[where[0]] : where[0] === "safety" ? "help" : GUEST.some(([k]) => k === where[0]) ? where[0] : "guest"; fillDock(guest);
     dock.hidden = !on; document.body.classList.toggle("docked", on);
-    for (const a of dock.children) if (a.dataset.d === TAB[where[0]]) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    for (const a of dock.children) if (a.dataset.d === tab) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     if (on) A.badge(dock.querySelector("[data-unread]"));
   };
   const field = (e) => e.target.matches && e.target.matches("input:not([type=file],[type=radio],[type=checkbox]), textarea");
@@ -6544,7 +6786,7 @@ window.CAMPUS_SERVICES = (() => {
   addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installer = e; bindInstall(); const b = $("[data-put]"); if (b && !b.innerHTML) putCard(b); });
   addEventListener("appinstalled", () => { installer = null; bindInstall(); toast("Installed. Open Pantnagar from your home screen."); });
   addEventListener("hashchange", move);
-  const known = () => [A.cloud.on, !!A.cloud.session, !!(A.cloud.profile && A.cloud.profile.ready), ...["role", "admin", "confirmed", "listed"].map((k) => A.cloud.profile && A.cloud.profile[k])].join(), before = known(), returning = /[?&](code|error)=/.test(location.search);
+  const known = () => [A.cloud.on, !!A.cloud.session, !!A.cloud.mustAgree, !!A.cloud.askAge, !!(A.cloud.profile && A.cloud.profile.ready), ...["role", "admin", "confirmed", "listed"].map((k) => A.cloud.profile && A.cloud.profile[k])].join(), before = known(), returning = /[?&](code|error)=/.test(location.search);
   if (returning) app.innerHTML = '<p style="padding:40vh 0;text-align:center">Signing in…</p>'; else go();
   arrive();
   // The ways to log in may have changed since the last visit: draw them again, unless someone is already typing.
