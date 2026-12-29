@@ -16,7 +16,7 @@
   "use strict";
   const A = (window.CampusApp = window.CampusApp || {});
   // Filled in by tools/app_site.mjs, which puts all files into one page: the version, and the line on which each file begins.
-  const VERSION = "ad427a172b5f", FILES = "crash.js:11,phone-size.js:110,qrcode.min.js:704,radarGeo.js:711,lightMap.js:949,logic.js:1075,groups.js:1239,ask.js:1310,who.js:1338,art.js:1452,icons.js:1548,heritage.js:1582,sky.js:1642,weather.js:1683,fx.js:1880,find.js:1903,market.js:1977,outlines.js:2011,study.js:2031,guides.js:2146,studio.js:2151,learn.js:2267,quiz.js:2420,syllabus.js:2618,mindmap.js:2715,barcode.js:2760,reader.js:2826,exams.js:2945,services.js:2949,cloud.js:3009,entry.js:3302,cloudui.js:3420,people.js:3723,surveys.js:3890,wanted.js:3983,talk.js:4076,cases.js:4295,gym.js:4365,player.js:4530,hub.js:4543,chat.js:4662,film.js:4884,safety.js:4919,shops.js:4974,usage.js:5240,ids.js:5280,team.js:5453,watch.js:5580,surprise-art.js:5672,surprise.js:5821,app.js:5849", KEY = "pantnagar-app:v1:crash", A_DAY = 10, CUT = "[...]";
+  const VERSION = "9692901b6950", FILES = "crash.js:11,phone-size.js:110,qrcode.min.js:704,radarGeo.js:711,lightMap.js:949,logic.js:1075,groups.js:1239,ask.js:1310,who.js:1338,art.js:1452,icons.js:1548,heritage.js:1582,sky.js:1642,weather.js:1683,fx.js:1880,find.js:1903,market.js:1977,outlines.js:2011,study.js:2031,guides.js:2146,studio.js:2151,learn.js:2267,quiz.js:2420,syllabus.js:2618,mindmap.js:2715,barcode.js:2760,reader.js:2826,exams.js:2945,services.js:2949,cloud.js:3009,entry.js:3310,cloudui.js:3428,people.js:3731,surveys.js:3898,wanted.js:3991,talk.js:4084,cases.js:4303,gym.js:4373,player.js:4538,hub.js:4551,chat.js:4670,film.js:4892,safety.js:4927,shops.js:4982,usage.js:5248,ids.js:5288,team.js:5461,watch.js:5588,surprise-art.js:5680,surprise.js:5829,app.js:5857", KEY = "pantnagar-app:v1:crash", A_DAY = 10, CUT = "[...]";
   A.version = /^[0-9a-f]{12}$/.test(VERSION) ? VERSION : "dev";
   const str = (f) => { try { const v = f(); return typeof v === "string" ? v : ""; } catch { return ""; } };
 
@@ -688,8 +688,8 @@ main .btn.wide + .btn.wide { margin-top: 10px; }
 .gate[lang="hi"] h1 { line-height: 1.12; } .guestcard .btn.wide { margin-top: 10px; }
 
 /* The install page: all that a phone sees before the app is on it */
-.gate.getapp { background: radial-gradient(120% 60% at 50% 28%, #8a2a14, #2a100b 78%); align-items: center; text-align: center; --dim: #f3d9c6; } .gate.getapp .in { margin: auto; padding-top: calc(20px + env(safe-area-inset-top,0px)); } .getapp .in > img { border-radius: 30px; box-shadow: 0 20px 44px -18px #000; } .gate.getapp h1 { margin: 22px 0 28px; font-size: 34px; line-height: 1.05; }
-.gate.getapp .btn.main { width: 100%; min-height: 68px; margin: 0; font-size: 24px; } .gate.getapp .btn.main:disabled { opacity: 1; background: #ffffff26; color: #fff; } .gate.getapp .tell { min-height: 56px; margin: 18px 0 0; font-size: 17px; line-height: 1.4; color: #ffe3b0; } .gate.getapp > .small { flex: none; margin: 0; padding: 14px 20px calc(18px + env(safe-area-inset-bottom,0px)); color: #f3d9c6; font-size: 14px; }
+.gate.getapp .btn.main { width: 100%; min-height: 68px; margin: 0; font-size: 24px; } .gate.getapp .btn.main:disabled { opacity: 1; background: #ffffff26; color: #fff; } .gate.getapp .tell { margin: 14px 0 0; font-size: 16px; line-height: 1.4; color: #ffe3b0; text-align: center; } .gate.getapp .tell:empty { display: none; } .gate.getapp .small { margin: 22px 0 0; }
+.gate.getapp.ios { background: radial-gradient(120% 60% at 50% 28%, #8a2a14, #2a100b 78%); align-items: center; text-align: center; --dim: #f3d9c6; } .gate.getapp.ios .in { margin: auto; padding-top: calc(20px + env(safe-area-inset-top,0px)); } .gate.getapp.ios > .small { flex: none; margin: 0; padding: 14px 20px calc(18px + env(safe-area-inset-bottom,0px)); font-size: 14px; }
 .gate.getapp.ios h1 { margin: 0 0 18px; font-size: 28px; } .gate.getapp.ios .fsay { font-size: 19px; color: #fff; margin: 16px 0 2px !important; } .gate.getapp.ios.out .in { padding-top: 14px; padding-bottom: 4px; } .gate.getapp.ios.out > .small { padding: 6px 0 12px; } .gate.getapp.ios .tell { min-height: 0; margin: 10px 0 0; font-size: 15px; } .gate.getapp.ios .btn.main { margin-top: 12px; } .unseen { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); }
 .gate.getapp.ios:not(.out) > .small { padding-bottom: calc(66px + env(safe-area-inset-bottom,0px)); } .getapp .point { position: fixed; z-index: 3; bottom: 6px; left: 50%; width: 34px; height: 54px; margin-left: -17px; background: #ffc83d; clip-path: polygon(35% 0, 65% 0, 65% 55%, 100% 55%, 50% 100%, 0 55%, 35% 55%); animation: point 1s ease-in-out infinite alternate; } .getapp .point.right { left: auto; right: 22px; margin: 0; } .getapp .point.up { bottom: auto; top: 6px; left: auto; right: 22px; margin: 0; rotate: 180deg; } @keyframes point { to { translate: 0 6px; } } @media (prefers-reduced-motion: reduce) { .getapp .point { animation: none; } }
 </style>
@@ -3020,6 +3020,11 @@ window.CAMPUS_SERVICES = (() => {
   let cfg = null, renewing = null;
   C.isId = (s) => UUID.test(String(s));
   C.here = () => location.href.split(/[?#]/)[0];
+  // The address that Supabase falls back to is the first one. A login that began at the organisation's address then lands at the first one,
+  // where the one-time secret is missing. So it is handed on, with the code; without the secret, which only the right app has, the code is worth nothing.
+  // Not needed any more once Supabase lists the organisation's address (Authentication, URL Configuration), and harmless then.
+  A.handOn = (href, fresh) => { const u = new URL(href), q = u.searchParams; return u.hostname === "teerthasrirathod.github.io" && !fresh && (q.has("code") || q.has("error")) ? "https://pantnagar-io.github.io/Campus-App/app/" + u.search : ""; };
+  const secretOf = () => { const v = read(VER); return v && v.s && Date.now() - v.at < 9e5 ? v.s : ""; };
   C.uid = () => (C.session ? C.session.uid : "");
 
   const config = async () => { if (!cfg) { const v = await (await fetch("../tuktuk/config.json", { cache: "no-cache" })).json(); if (!/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(v.supabaseUrl) && !/^http:\/\/localhost/.test(v.supabaseUrl)) throw new Error("setup"); cfg = v; } return cfg; };
@@ -3057,18 +3062,21 @@ window.CAMPUS_SERVICES = (() => {
   C.signIn = async (have) => {
     if (have) C.sayYes(false); else if (!C.saidYes()) throw new Error("age first");
     const c = await config(), secret = b64(crypto.getRandomValues(new Uint8Array(48))), hash = b64(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(secret))));
-    write(VER, secret); write(BACK, location.hash);
+    write(VER, { s: secret, at: Date.now() }); write(BACK, location.hash);
     location.href = `${c.supabaseUrl}/auth/v1/authorize?` + new URLSearchParams({ provider: "google", redirect_to: C.here(), code_challenge: hash, code_challenge_method: "s256", prompt: "select_account" });
   };
+  // Logged in from another window of the same browser, for example the one that Chrome opened for Google.
+  C.elsewhere = () => !C.session && !!read(KEY);
   // Called once when the page opens. Resolves when it is known whether sign-in is available and who is here.
   C.start = async ({ installed }) => {
+    const on = A.handOn(location.href, secretOf()); if (on) { location.replace(on); return new Promise(() => {}); }
     const q = new URLSearchParams(location.search), code = q.get("code"), bad = q.get("error_description") || q.get("error");
     if (!code && !C.session) C.sayYes(false);   // said by somebody who then left without an account
     if (code || bad) {
       const back = read(BACK) || ""; history.replaceState(null, "", C.here() + (/^#[\w/-]*/.test(back) ? back : ""));
       if (bad) C.error = /denied/i.test(bad) ? "Sign-in was cancelled." : "Google sign-in did not work. Try again.";
       else {
-        const secret = read(VER); write(VER, null);
+        const secret = secretOf(); write(VER, null);
         try { keep(await plain("/auth/v1/token?grant_type=pkce", { method: "POST", body: { auth_code: code, code_verifier: secret || "" } })); C.on = true; write(ON, true); } catch (e) { C.error = e.offline ? "No internet. Try again." : "Sign-in did not finish. Try again."; }
       }
     }
@@ -6662,7 +6670,7 @@ window.CAMPUS_SERVICES = (() => {
   // when it is opened from its icon (or, on Android, from a link after installing: Android then opens the app by itself).
   // Open without installing: emergency numbers and safety. A computer uses the app in the browser as before.
   A.isApp = installed; A.haveApp = false;
-  const needsApp = (screen) => web && !returning && (ANDROID || IOS) && !installed() && !["help", "safety"].includes(screen);
+  const needsApp = (screen) => web && !(returning && IOS) && (ANDROID || IOS) && !installed() && !["help", "safety"].includes(screen);
   const canInstall = () => web && !installed() && !!installer;   // on a computer
   const install = async () => { if (!installer) return false; const i = installer; installer = null; await i.prompt(); return (await i.userChoice).outcome === "accepted"; };
   // Leads from the browser into the installed Android app.
@@ -6673,11 +6681,11 @@ window.CAMPUS_SERVICES = (() => {
   const since = Date.now(), WAIT = 40000; let at = arrived.nochrome && viaChrome ? "nochrome" : "", ticking = 0;
   const MENU = "Tap <b>\u22ee</b> at the top right, then <b>Add to Home screen</b>, then <b>Install</b>.";
   const androidPage = () => {
-    const have = A.haveApp || at === "done", [label, words] = have ? ["Open the app", "It is on your phone."] : { "": ["Install now", ""], wait: ["Getting ready\u2026", `Chrome needs up to 30 seconds the first time. Keep this page open.<br><br>Do not want to wait? ${MENU}`], menu: ["", MENU], putting: ["Installing\u2026", "This takes a few seconds."], nochrome: ["Get Chrome", "The app installs with Google Chrome. Get it, then open this link in Chrome."] }[at];
-    app.innerHTML = `<div class="gate getapp"><div class="in"><img src="logo-poster-192.png" alt="" width="112" height="112"><h1 tabindex="-1">Pantnagar Campus</h1>${label ? `<button class="btn main" data-get${["wait", "putting"].includes(at) && !have ? " disabled" : ""}>${label}</button>` : ""}<p class="tell" role="status">${words}</p>${at === "nochrome" ? '<button class="plain" data-copy>Copy the link</button>' : ""}</div><a class="small" href="#help">Emergency numbers</a></div>`;
+    const back = returning && !!A.cloud.session, have = back || A.haveApp || at === "done", [label, words] = have ? ["Open the app", `${back ? "You are logged in. " : ""}Tap the <b>Pantnagar</b> icon on your home screen.`] : { "": ["Install now", returning ? esc(A.cloud.error) : ""], wait: ["Getting ready\u2026", `Chrome needs up to 30 seconds the first time. Keep this page open.<br>Or tap <b>\u22ee</b> at the top right, then <b>Add to Home screen</b>, then <b>Install</b>.`], menu: ["", MENU], putting: ["Installing\u2026", "This takes a few seconds."], nochrome: ["Get Chrome", "The app installs with Google Chrome. Get it, then open this link in Chrome."] }[at];
+    app.innerHTML = `<div class="gate hills getapp">${A.view("dawn", false, true).back}${A.view("dawn", false, true).front}<div class="mark"><img src="logo-poster-192.png" alt=""></div><div class="in"><h1 tabindex="-1">Pantnagar Campus</h1><p>One app for Pantnagar</p>${label ? `<button class="btn main" data-get${["wait", "putting"].includes(at) && !have ? " disabled" : ""}>${label}</button>` : ""}<p class="tell" role="status">${words}</p>${at === "nochrome" && !have ? '<button class="plain" data-copy>Copy the link</button>' : ""}<p class="small"><a href="#help">Emergency numbers</a></p></div></div>`;
     const c = $("[data-copy]"), b = $("[data-get]"); if (c) c.onclick = () => copyLink(c);
     if (b) b.onclick = async () => {
-      if (have) { intoApp(); return; }
+      if (have) { if (back) window.close(); intoApp(); return; }
       if (at === "nochrome") { location.href = "https://play.google.com/store/apps/details?id=com.android.chrome"; return; }
       // If Chrome opens, this page goes to the back and the next line is never seen.
       if (viaChrome) { location.href = inChrome(true); setTimeout(() => { if (!document.hidden) step("nochrome"); }, 1800); return; }
@@ -6699,6 +6707,10 @@ window.CAMPUS_SERVICES = (() => {
   };
   S.getapp = () => (IOS ? iosPage() : androidPage());
   if (ANDROID && web && !installed() && navigator.getInstalledRelatedApps) navigator.getInstalledRelatedApps().then((l) => { if (l.length) { A.haveApp = true; if (needsApp(where[0])) S.getapp(); } }).catch(() => {});
+  // The login window of Chrome is closed and the app is in front again: go on with the login that was made there.
+  const again = () => { if (!document.hidden && A.cloud.elsewhere()) location.reload(); };
+  document.addEventListener("visibilitychange", again); addEventListener("focus", again); addEventListener("storage", again);
+  { const m = matchMedia("(display-mode: standalone)"); if (web && m.addEventListener) m.addEventListener("change", () => go()); }
   const invite = () => share("Pantnagar Campus", `Exam dates, tuk-tuks, fees, a campus market and more, in one app for Pantnagar. Free, made by students.\n${location.href.split(/[?#]/)[0]}`);
   // Why to install, shown where it helps. "Later" keeps it away for two days.
   const LATER = "pantnagar-app:v1:install-later";
