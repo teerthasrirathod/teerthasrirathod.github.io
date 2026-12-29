@@ -57,8 +57,8 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
       }
       function draw() {
         const autos = [...new Set(input.value.split("\n").map((s) => s.trim().toUpperCase().slice(0, 14)).filter(Boolean))].slice(0, 200);
-        box.replaceChildren(card(base + "#student", "Need a tuk-tuk?", ["Scan to see who is coming", "टुक-टुक चाहिए? स्कैन करें"]),
-          ...(autos.length ? autos : [""]).map((a) => card(base + "#driver" + (a ? "?auto=" + encodeURIComponent(a) : ""), a || "ड्राइवर / Driver", ["ड्राइवर: स्कैन करें, ड्यूटी चालू करें", "Driver: scan and go ON DUTY"])));
+        box.replaceChildren(card(base + "#student", "Need a tuk-tuk?", ["Scan and say where to", "टुक-टुक चाहिए? स्कैन करें"]),
+          ...(autos.length ? autos : [""]).map((a) => card(base + "#driver" + (a ? "?auto=" + encodeURIComponent(a) : ""), a || "ड्राइवर / Driver", ["ड्राइवर: स्कैन करें, ड्यूटी चालू करें", "Driver: scan and go on duty"])));
       }
       input.addEventListener("input", draw);
       document.getElementById("print").addEventListener("click", () => print());

@@ -16,7 +16,7 @@
   "use strict";
   const A = (window.CampusApp = window.CampusApp || {});
   // Filled in by tools/app_site.mjs, which puts all files into one page: the version, and the line on which each file begins.
-  const VERSION = "0cd1500132bd", FILES = "crash.js:11,phone-size.js:110,qrcode.min.js:706,radarGeo.js:713,lightMap.js:951,logic.js:1077,groups.js:1241,ask.js:1312,who.js:1340,art.js:1454,icons.js:1550,heritage.js:1584,sky.js:1644,weather.js:1685,fx.js:1882,find.js:1905,market.js:1980,outlines.js:2014,study.js:2034,guides.js:2149,studio.js:2154,learn.js:2270,quiz.js:2423,syllabus.js:2621,mindmap.js:2718,barcode.js:2763,reader.js:2829,exams.js:2948,services.js:2952,cloud.js:3012,entry.js:3313,cloudui.js:3431,people.js:3735,surveys.js:3902,wanted.js:3997,talk.js:4090,cases.js:4309,gym.js:4379,player.js:4544,hub.js:4557,chat.js:4676,film.js:4898,safety.js:4933,shops.js:4988,usage.js:5254,ids.js:5294,team.js:5467,watch.js:5596,surprise-art.js:5688,surprise.js:5837,spread.js:5865,app.js:5973", KEY = "pantnagar-app:v1:crash", A_DAY = 10, CUT = "[...]";
+  const VERSION = "c9fbf76f86c4", FILES = "crash.js:11,phone-size.js:110,qrcode.min.js:706,radarGeo.js:713,lightMap.js:858,rides.js:1003,logic.js:1216,groups.js:1380,ask.js:1451,who.js:1479,art.js:1593,icons.js:1689,heritage.js:1723,sky.js:1783,weather.js:1824,fx.js:2021,find.js:2044,market.js:2119,outlines.js:2153,study.js:2173,guides.js:2288,studio.js:2293,learn.js:2409,quiz.js:2562,syllabus.js:2760,mindmap.js:2857,barcode.js:2902,reader.js:2968,exams.js:3087,services.js:3091,cloud.js:3151,entry.js:3452,cloudui.js:3570,people.js:3874,surveys.js:4042,wanted.js:4137,talk.js:4230,cases.js:4449,gym.js:4519,player.js:4684,hub.js:4697,chat.js:4816,film.js:5038,safety.js:5073,shops.js:5128,usage.js:5394,ids.js:5434,rideowner.js:5607,team.js:5651,watch.js:5780,surprise-art.js:5872,surprise.js:6021,spread.js:6049,app.js:6157", KEY = "pantnagar-app:v1:crash", A_DAY = 10, CUT = "[...]";
   A.version = /^[0-9a-f]{12}$/.test(VERSION) ? VERSION : "dev";
   const str = (f) => { try { const v = f(); return typeof v === "string" ? v : ""; } catch { return ""; } };
 
@@ -710,7 +710,7 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
 
 </script>
   <script>
-/* Tuk-tuk radar: geography. Works on window.CAMPUS (or the light copy of it) and has no DOM code, so
+/* Tuk-tuk rides: geography. Works on window.CAMPUS (or the light copy of it) and has no DOM code, so
    tools/tuktuk.test.mjs can run it in Node. Coordinates: metres from the twin's origin, x east, z south. */
 (() => {
   "use strict";
@@ -796,6 +796,24 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
       };
     }
 
+    // The way a tuk-tuk takes between two points, as [x, z, x, z, ...] with its length; a straight line, marked as a guess, where no road joins them.
+    function route(x0, z0, x1, z1) {
+      const A = nearestRoad(x0, z0, 400, true), B = nearestRoad(x1, z1, 400, true), straight = { p: [x0, z0, x1, z1], m: Math.hypot(x1 - x0, z1 - z0), guess: true };
+      if (!A || !B) return straight;
+      if (A.k === B.k) return { p: [A.x, A.z, B.x, B.z], m: Math.abs(A.t - B.t) * len[A.k] };
+      const dist = new Map(), from = new Map(), done = new Set(), heap = [], left = (v) => Math.hypot(GN[v * 2] - B.x, GN[v * 2 + 1] - B.z);
+      const push = (e) => { let i = heap.push(e) - 1; while (i) { const q = (i - 1) >> 1; if (heap[q][0] <= heap[i][0]) break; [heap[q], heap[i]] = [heap[i], heap[q]]; i = q; } };
+      const pop = () => { const top = heap[0], end = heap.pop(); if (heap.length) { heap[0] = end; for (let i = 0; ;) { let c = 2 * i + 1; if (c >= heap.length) break; if (c + 1 < heap.length && heap[c + 1][0] < heap[c][0]) c++; if (heap[i][0] <= heap[c][0]) break; [heap[i], heap[c]] = [heap[c], heap[i]]; i = c; } } return top; };
+      const seed = (v, d, u) => { if (!(d >= dist.get(v))) { dist.set(v, d); from.set(v, u); push([d + left(v), v]); } };
+      seed(GE[A.k][0], A.t * len[A.k], -1); seed(GE[A.k][1], (1 - A.t) * len[A.k], -1);
+      const [e0, e1] = GE[B.k], end = [[e0, B.t * len[B.k]], [e1, (1 - B.t) * len[B.k]]];
+      while (heap.length && !(done.has(e0) && done.has(e1))) { const v = pop()[1]; if (done.has(v)) continue; done.add(v); for (const k of adj[v]) if (drivable[k]) seed(GE[k][0] === v ? GE[k][1] : GE[k][0], dist.get(v) + len[k], v); }
+      const last = end.filter(([v]) => dist.has(v)).sort((a, b) => dist.get(a[0]) + a[1] - dist.get(b[0]) - b[1])[0];
+      if (!last) return straight;
+      const back = []; for (let v = last[0]; v !== -1; v = from.get(v)) back.push(v);
+      return { p: [A.x, A.z, ...back.reverse().flatMap((v) => [GN[v * 2], GN[v * 2 + 1]]), B.x, B.z], m: dist.get(last[0]) + last[1] };
+    }
+
     // --- Landmarks ---
     const places = [];
     {
@@ -827,129 +845,18 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
       const r = nearestRoad(x, z, 120), name = r && roads[GE[r.k][2]].n;
       return name || "Campus road";
     }
-    // Groups pins standing within `r` metres of each other: what a driver sees as one stop.
-    function cluster(list, r = 60) {
-      const out = [];
-      for (const w of list) {
-        const c = out.find((g) => Math.hypot(g.x - w.x, g.z - w.z) <= r);
-        if (c) { c.items.push(w); c.n += w.n; } else out.push({ id: w.id, x: w.x, z: w.z, n: w.n, place: w.place, items: [w] });
-      }
-      return out;
-    }
     const headingOf = (x0, z0, x1, z1) => ((Math.atan2(x1 - x0, -(z1 - z0)) * 180) / Math.PI + 360) % 360;
-    return { D, GN, GE, len, adj, roads, drivable, toXZ, toLL, inside, nearestRoad, distancesFrom, places, popular, placeName, cluster, headingOf };
+    return { D, GN, GE, len, adj, roads, drivable, toXZ, toLL, inside, nearestRoad, distancesFrom, places, popular, placeName, route, headingOf };
   };
 
-  // "Is it coming to me?" from the last 25 s of road distances, or from the heading when it has only just appeared.
-  // Returns "toward", "away" or "stopped".
-  TT.direction = (hist, tuk, distTo) => {
-    const now = hist[hist.length - 1], old = hist[0];
-    const delta = now && old ? now.d - old.d : 0;
-    if (delta <= -15) return "toward";
-    if (delta >= 15) return "away";
-    if (tuk.speed < 0.8 || tuk.heading == null) return "stopped";
-    const a = (tuk.heading * Math.PI) / 180, ahead = distTo(tuk.x + Math.sin(a) * 25, tuk.z - Math.cos(a) * 25);
-    return ahead <= now.d ? "toward" : "away";
-  };
-  /* Which tuk-tuk to ask: the one that can be here soonest. list: { id, seats, min, dir, to, age s }; tried: id -> when it was asked.
-     One going the other way has to turn round, and one already fetching somebody comes after a free one. */
-  TT.soonest = (t) => t.min + (t.dir === "away" ? 1 : 0) + (t.to && t.to.length ? 5 : 0);
-  TT.pickTuk = (list, tried = {}, now = 0) => {
-    const free = list.filter((t) => t.min != null && t.seats !== "full" && t.age <= 30).sort((a, b) => TT.soonest(a) - TT.soonest(b) || a.d - b.d);
-    return free.find((t) => !(now - tried[t.id] < 90e3)) || free.sort((a, b) => (tried[a.id] || 0) - (tried[b.id] || 0))[0] || null;
-  };
   // Minutes to arrive, from road distance. Tuk-tuks here do 10 to 28 km/h; a parked one is assumed to do 15.
   TT.etaMin = (d, speed) => Math.max(1, Math.round(d / (speed < 0.8 ? 4.2 : Math.max(2.8, Math.min(7.8, speed))) / 60));
-
-  // --- Demo: five tuk-tuks on the real road graph and three waiting students. Never sent over the internet. ---
-  TT.createSim = (geo, emit) => {
-    const names = [["DEMO 1", "Ramesh"], ["DEMO 2", "Suresh"], ["DEMO 3", "Imran"], ["DEMO 4", "Gurpreet"], ["DEMO 5", "Mohan"]];
-    const seats = ["empty", "few", "full", "empty", "few"];
-    const HOME = [-250, -250], R = 1300;
-    const near = (v) => Math.hypot(geo.GN[v * 2] - HOME[0], geo.GN[v * 2 + 1] - HOME[1]);
-    let seed = 7;
-    const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-    const core = [];
-    geo.GE.forEach((e, k) => { if (geo.drivable[k] && near(e[0]) < R && near(e[1]) < R && geo.adj[e[0]].length > 1 && geo.adj[e[1]].length > 1) core.push(k); });
-    // Keep to the largest connected part of the core so nobody shuttles on an isolated lane.
-    const comp = new Map(), coreSet = new Set(core);
-    let big = [];
-    for (const k0 of core) {
-      if (comp.has(k0)) continue;
-      const part = [], stack = [k0];
-      comp.set(k0, 1);
-      while (stack.length) { const k = stack.pop(); part.push(k); for (const v of [geo.GE[k][0], geo.GE[k][1]]) for (const j of geo.adj[v]) if (coreSet.has(j) && !comp.has(j)) { comp.set(j, 1); stack.push(j); } }
-      if (part.length > big.length) big = part;
-    }
-    const ok = new Set(big);
-    const spawn = (i) => ({ id: "sim-" + i, tag: names[i][0], name: names[i][1], seats: seats[i], v: 4 + i * 0.5, k: big[Math.floor(((i + 0.5) / 5) * big.length)], dir: 1, s: 0 });
-    const cars = names.map((_, i) => spawn(i));
-    function move(c, dt) {
-      if (c.there) return;
-      c.s += c.v * dt;
-      while (c.s > geo.len[c.k]) {
-        c.s -= geo.len[c.k];
-        const v = geo.GE[c.k][c.dir > 0 ? 1 : 0];
-        if (c.goal) { // called by a student: always the road that gets closer, and stop on arrival
-          const far = (k) => { const o = geo.GE[k][geo.GE[k][0] === v ? 1 : 0]; return c.goal(geo.GN[o * 2], geo.GN[o * 2 + 1]); };
-          const best = geo.adj[v].filter((k) => geo.drivable[k]).sort((a, b) => far(a) - far(b))[0];
-          if (best == null || far(best) >= c.goal(geo.GN[v * 2], geo.GN[v * 2 + 1])) { c.s = 0; c.dir = geo.GE[c.k][0] === v ? 1 : -1; c.there = true; return; }
-          c.dir = geo.GE[best][0] === v ? 1 : -1; c.k = best;
-          continue;
-        }
-        const next = geo.adj[v].filter((k) => k !== c.k && ok.has(k));
-        const k = next.length ? next[Math.floor(rnd() * next.length)] : c.k;
-        c.dir = geo.GE[k][0] === v ? 1 : -1;
-        c.k = k;
-        if (rnd() < 0.03) c.seats = ["empty", "few", "full"][Math.floor(rnd() * 3)];
-      }
-    }
-    function fix(c) {
-      const [a, b] = geo.GE[c.k], p = c.dir > 0 ? a : b, q = c.dir > 0 ? b : a, t = geo.len[c.k] ? c.s / geo.len[c.k] : 0;
-      const x0 = geo.GN[p * 2], z0 = geo.GN[p * 2 + 1], x1 = geo.GN[q * 2], z1 = geo.GN[q * 2 + 1];
-      const [lat, lng] = geo.toLL(x0 + (x1 - x0) * t, z0 + (z1 - z0) * t);
-      return { lat, lng, heading: geo.headingOf(x0, z0, x1, z1), speed: c.there ? 0 : c.v };
-    }
-    let timer = 0, last = 0;
-    const this_ = { ask: "" };
-    const waits = [["Tagore Bhawan", 2, "Library"], ["CBSH", 1, "Chotti Market"], ["Hospital", 3, "Nagla"]].map(([at, n, dest], i) => {
-      const p = geo.popular.find((q) => q.label === at) || geo.places[i], r = geo.nearestRoad(p.x, p.z, 300) || p, [lat, lng] = geo.toLL(r.x, r.z);
-      return { id: "simw-" + i, lat, lng, place: p.name, dest, n };
-    });
-    function tick() {
-      const now = Date.now(), dt = Math.min(3, (now - last) / 1000);
-      last = now;
-      for (const c of cars) { move(c, dt); emit("ping", { id: c.id, tag: c.tag, name: c.name, seats: c.seats, to: c.to || [], ...fix(c), ts: now, sim: true }); }
-      for (const w of waits) emit("wait", { ...w, ask: w === waits[0] ? this_.ask : "", ts: now, left: 600, sim: true });
-    }
-    return {
-      // Which driver the first made-up student is asking, and a made-up driver saying yes (or, with no id, stopping).
-      set ask(id) { this_.ask = id; },
-      come(id, waitId, x, z) {
-        for (const c of cars) {
-          const on = c.id === id;
-          c.there = false; c.to = on ? [waitId] : []; c.goal = on ? geo.distancesFrom(x, z) : null;
-          if (!on) continue;
-          c.seats = c.seats === "full" ? "few" : c.seats;
-          const [a, b] = geo.GE[c.k], ahead = c.dir > 0 ? b : a, behind = c.dir > 0 ? a : b;
-          if (c.goal(geo.GN[behind * 2], geo.GN[behind * 2 + 1]) < c.goal(geo.GN[ahead * 2], geo.GN[ahead * 2 + 1])) { c.dir = -c.dir; c.s = geo.len[c.k] - c.s; }
-        }
-      },
-      start() { if (timer) return; last = Date.now(); timer = setInterval(tick, 1000); tick(); },
-      stop() { clearInterval(timer); timer = 0; for (const c of cars) emit("off", { id: c.id }); for (const w of waits) emit("cancel", { id: w.id }); },
-      step(dt) { for (const c of cars) move(c, dt); },
-      get on() { return !!timer; },
-      // A made-up drive for trying the driver screen away from campus.
-      driver() { const c = { ...spawn(2), k: big[Math.floor(big.length * 0.33)], v: 5 }; let t = Date.now(); return () => { const now = Date.now(); move(c, Math.min(5, (now - t) / 1000)); t = now; return fix(c); }; },
-      roadOf: (c) => c.k, cars, ok,
-    };
-  };
 })();
 
 </script>
   <script>
-/* Tuk-tuk radar: a plain 2D campus map on a canvas, for phones where the 3D twin is slow. Same data as the twin
-   (campus-core.js is cut from campus-data.js by tools/tuktuk_site.mjs) and the same methods as twinLayer.js. */
+/* The 2D campus map on a canvas, light enough for cheap phones. Used by the tuk-tuk page and by the app. Same data as the
+   3D campus (campus-core.js is cut from campus-data.js by tools/tuktuk_site.mjs). */
 (() => {
   "use strict";
   const TT = (window.TukTuk = window.TukTuk || {});
@@ -959,7 +866,7 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
     const LIGHT = { land: "#e9edf6", green: "#d3e8d8", water: "#b4d2f2", bld: "#cfd4e4", hostel: "#dccbf0", academic: "#ffdca0", case: "#bcc3d8", road: "#ffffff", big: "#ffd873", track: "#d6dbe9", ink: "#1c1f40", halo: "rgba(255,255,255,.9)" };
     const DARK = { land: "#0d1029", green: "#12283a", water: "#173a68", bld: "#232850", hostel: "#43306e", academic: "#574226", case: "#070919", road: "#454b7c", big: "#a27a2c", track: "#282d55", ink: "#e6e8ff", halo: "rgba(10,12,31,.92)" };
     const cam = { x: -350, z: -250, s: 0.32 }, goal = { ...cam }; // s: pixels per metre
-    let pad = [0, 0], tapFn = null, dirty = true, userMoved = false, w = 0, h = 0, dpr = 1;
+    let pad = [0, 0], way = null, dots = null, restFn = null, restT = 0, tapFn = null, dirty = true, userMoved = false, w = 0, h = 0, dpr = 1;
     const MIN = 0.03, MAX = 4;
 
     // Shapes are grouped in 400 m tiles as Path2D, so only what is on screen is drawn.
@@ -1002,6 +909,8 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
       line("road", C.road, 1.6, 5.4); line("big", C.big, 3, 9);
       if (s > 0.1) fill("bld", C.bld);
       fill("hostel", C.hostel); fill("academic", C.academic);
+      if (way) for (const [c, px] of [[dark.matches ? "#0d1029" : "#ffffff", 11], [dark.matches ? "#8fa9ff" : "#2148c7", 6.5]]) { ctx.strokeStyle = c; ctx.lineWidth = px / s; ctx.stroke(way); }
+      if (dots) { ctx.strokeStyle = dark.matches ? "#8fa9ff" : "#2148c7"; ctx.lineWidth = 5 / s; ctx.setLineDash([0.1, 10 / s]); ctx.stroke(dots); ctx.setLineDash([]); }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.font = "600 12px system-ui, -apple-system, Roboto, 'Noto Sans', sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
       ctx.lineWidth = 3.5; ctx.strokeStyle = C.halo; ctx.fillStyle = C.ink;
@@ -1051,12 +960,14 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
       if (moved > 6) userMoved = true;
       limit(); jump();
     });
+    const rest = (ms) => { clearTimeout(restT); restT = setTimeout(() => { if (!pts.size && restFn) restFn(); }, ms); };
     const up = (e) => {
       if (!pts.delete(e.pointerId)) return;
+      if (!pts.size && moved >= 6) rest(200);
       if (e.type === "pointerup" && moved < 6 && tapFn) tapFn(cam.x + (e.clientX - w / 2) / cam.s, cam.z + (e.clientY - h / 2) / cam.s);
     };
     canvas.addEventListener("pointerup", up); canvas.addEventListener("pointercancel", up);
-    canvas.addEventListener("wheel", (e) => { e.preventDefault(); userMoved = true; zoomAt(e.clientX, e.clientY, Math.exp(-Math.sign(e.deltaY) * 0.22)); }, { passive: false });
+    canvas.addEventListener("wheel", (e) => { e.preventDefault(); userMoved = true; zoomAt(e.clientX, e.clientY, Math.exp(-Math.sign(e.deltaY) * 0.22)); rest(400); }, { passive: false });
 
     return {
       geo, kind: "light", cam,
@@ -1064,12 +975,240 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
       // `dist` is a camera distance in the 3D twin; here it becomes the matching scale.
       focus({ x, z, dist }) { if (dist) goal.s = Math.max(MIN, Math.min(MAX, h / (0.93 * dist))); goal.x = x; goal.z = z + (pad[1] - pad[0]) / 2 / goal.s; userMoved = false; },
       setPadding(top, bottom) { pad = [top, bottom]; },
+      // Shows all these [x, z] points in the part of the map that no bar or sheet covers.
+      fit(pts) {
+        const xs = pts.map((p) => p[0]), zs = pts.map((p) => p[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), z0 = Math.min(...zs), z1 = Math.max(...zs);
+        goal.s = Math.max(MIN, Math.min(1.1, (w - 110) / Math.max(1, x1 - x0), Math.max(60, h - pad[0] - pad[1] - 180) / Math.max(1, z1 - z0)));
+        goal.x = (x0 + x1) / 2; goal.z = (z0 + z1) / 2 + (pad[1] - pad[0]) / 2 / goal.s; userMoved = false;
+      },
+      // The point in the middle of that part: where on the ground, and how far down the screen.
+      middle() { const y = (h + pad[0] - pad[1]) / 2; return { x: goal.x, z: goal.z + (y - h / 2) / goal.s, y }; },
+      // A way from geo.route: a line on known roads, dots where it is only a guess, and dots from the road's end to the place itself.
+      setRoute(r, goal) {
+        const line = (p) => { const l = new Path2D(); for (let i = 0; i < p.length; i += 2) i ? l.lineTo(p[i], p[i + 1]) : l.moveTo(p[i], p[i + 1]); return l; }, n = r ? r.p.length : 0;
+        way = r && !r.guess ? line(r.p) : null; dots = !r ? null : r.guess ? line(r.p) : goal && Math.hypot(goal[0] - r.p[n - 2], goal[1] - r.p[n - 1]) > 20 ? line([r.p[n - 2], r.p[n - 1], ...goal]) : null; dirty = true;
+      },
+      // Called when the person has moved the map and let go of it.
+      onRest(fn) { restFn = fn; },
       onTap(fn) { tapFn = fn; },
       userMoved: () => userMoved,
       setActive() {},
       isShown: () => true,
     };
   };
+})();
+
+</script>
+  <script>
+/* Booking a tuk-tuk: talks to the database (supabase/migrations/20261230_tuktuk_rides.sql). No screens here: rideStudent.js and rideDriver.js have them.
+   The database decides everything; this file asks, asks again, and tells the screens what is true. It asks every few seconds instead of listening on
+   a live channel: the server needs the driver's position anyway, late offers move on only when somebody asks, and every answer is checked anew.
+   The login is the one of the app (campus/app/cloud.js), kept on this phone under the same name. */
+(() => {
+  "use strict";
+  const TT = (window.TukTuk = window.TukTuk || {});
+  const KEY = "pantnagar-app:v1:session";
+  // Seconds between two questions, by what is going on.
+  const PACE = { idle: 30, ended: 30, searching: 3, accepted: 4, arrived: 4, riding: 8, hidden: 20, duty: 8, offer: 4, driving: 5 };
+  TT.RIDE_PACE = PACE;
+  const SAY = {
+    login: ["Log in to the Campus App first.", "पहले कैंपस ऐप में लॉग इन करें।"],
+    offline: ["No internet. Nothing was sent. Try again.", "इंटरनेट नहीं है। कुछ नहीं भेजा गया। फिर कोशिश करें।"],
+    blocked: ["This account cannot use rides. Write to the team.", "यह खाता सवारी के लिए बंद है। टीम को लिखें।"],
+    wrong_code: ["That code is not right. Ask the student again.", "कोड सही नहीं है। छात्र से फिर पूछें।"],
+    locked: ["Too many wrong codes. Wait a minute.", "बहुत बार गलत कोड। एक मिनट रुकें।"],
+    busy: ["You already have an open ride.", "आपकी एक सवारी पहले से चल रही है।"],
+    gone: ["This is over. Look at the screen again.", "यह खत्म हो चुका है। स्क्रीन फिर देखें।"],
+    not_driver: ["You cannot drive yet. The team has to say yes first.", "आप अभी नहीं चला सकते। पहले टीम की हाँ चाहिए।"],
+    adult: ["Rides are for people aged 18 or older. Please say that you are.", "सवारी 18 साल या उससे बड़े लोगों के लिए है। कृपया बताएँ कि आप हैं।"],
+    terms: ["Open the Campus App once and say yes to the terms.", "एक बार कैंपस ऐप खोलें और शर्तों को हाँ कहें।"],
+    profile: ["Something is missing. Fill in your name and details.", "कुछ बाकी है। अपना नाम और जानकारी भरें।"],
+    place: ["Choose two different places on the campus, for 1 to 4 people.", "कैंपस पर दो अलग जगहें चुनें, 1 से 4 लोगों के लिए।"],
+    closed: ["Booking is not open yet.", "बुकिंग अभी शुरू नहीं हुई है।"],
+    slow: ["Too many requests. Try again in an hour.", "बहुत बार पूछा गया। एक घंटे बाद कोशिश करें।"],
+    riding: ["The ride has already begun.", "सवारी शुरू हो चुकी है।"],
+    on_duty: ["You are on duty as a driver. End that first.", "आप ड्यूटी पर हैं। पहले उसे खत्म करें।"],
+    not_allowed: ["This is not yours to change.", "इसे आप नहीं बदल सकते।"],
+    failed: ["That did not work. Try again.", "यह नहीं हुआ। फिर कोशिश करें।"],
+  };
+  const fail = (code, more) => { const c = SAY[code] ? code : "failed"; return Object.assign(new Error(SAY[c][0]), { code: c, say: SAY[c][0], hi: SAY[c][1] }, more); };
+  const latin = (s) => String(s == null ? "" : s).replace(/[०-९]/g, (d) => d.charCodeAt(0) - 0x966).replace(/\D/g, "").slice(0, 8);
+
+  // `env` is only for tests: fetch, store, now, setTimeout, clearTimeout, page, on, settings.
+  TT.createRides = (env = {}) => {
+    const web = (...a) => (env.fetch || fetch)(...a), now = () => (env.now ? env.now() : Date.now());
+    const wait = (fn, ms) => (env.setTimeout || setTimeout)(fn, ms), unwait = (t) => (env.clearTimeout || clearTimeout)(t);
+    const store = () => env.store || localStorage, page = env.page || (typeof document === "undefined" ? { visibilityState: "visible" } : document);
+    const hidden = () => page.visibilityState === "hidden", sleep = (ms) => new Promise((ok) => wait(ok, ms));
+    let memory = null;   // where storage is blocked
+    const read = () => { try { const v = JSON.parse(store().getItem(KEY)); return v && v.access && v.uid ? v : null; } catch { return memory; } };
+    const write = (v) => { memory = v; try { store().setItem(KEY, JSON.stringify(v)); } catch { /* storage is blocked */ } };
+
+    // --- The server ---
+    // Such a key can read and change everything, so it is never used from a page, whoever wrote it into the settings.
+    const secret = (key) => { if (/^sb_secret_/.test(key)) return true; try { return JSON.parse(atob(key.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))).role === "service_role"; } catch { return false; } };
+    let cfg = null;
+    const settings = async () => {
+      if (cfg) return cfg;
+      if (env.settings) return (cfg = env.settings);
+      let c = window.TUKTUK_CONFIG;
+      if (!c || !(c.supabaseUrl || c.VITE_SUPABASE_URL)) { let r; try { r = await web("../tuktuk/config.json", { cache: "no-cache" }); } catch { throw fail("offline"); } if (!r.ok) throw fail("offline"); c = await r.json(); }
+      const url = String(c.supabaseUrl || c.VITE_SUPABASE_URL || "").trim().replace(/\/+$/, ""), key = String(c.supabaseAnonKey || c.VITE_SUPABASE_ANON_KEY || "").trim();
+      if (!/^https:\/\/[^/]+$|^http:\/\/localhost(:\d+)?$/.test(url) || !key || secret(key)) throw fail("failed");
+      return (cfg = { url, key });
+    };
+    // { status, body }. Throws `offline` when no answer came, also after 10 seconds.
+    const post = async (path, body, token) => {
+      const c = await settings(), stop = new AbortController(), t = wait(() => stop.abort(), 10000);
+      try {
+        const r = await web(c.url + path, { method: "POST", signal: stop.signal, headers: { apikey: c.key, Authorization: "Bearer " + (token || c.key), "Content-Type": "application/json" }, body: JSON.stringify(body) }), text = await r.text();
+        let v = null; try { v = text ? JSON.parse(text) : null; } catch { /* not JSON: a page of a hotspot, or the service is down */ if (r.ok) throw fail("offline"); }
+        return { status: r.status, body: v };
+      } catch (e) { throw e.code === "offline" ? e : fail("offline"); } finally { unwait(t); }
+    };
+    // The session is read fresh each time: the app may have renewed it in another window, or somebody else may have logged in.
+    // One that the app must renew is never deleted here: only the app logs people out.
+    let renewing = null;
+    const renew = (old) => renewing || (renewing = (async () => {
+      const r = await post("/auth/v1/token?grant_type=refresh_token", { refresh_token: old.refresh }), cur = read();
+      if (!cur || cur.uid !== old.uid) throw fail("login");                       // logged out meanwhile
+      if (cur.access !== old.access) return cur;                                  // another window was quicker
+      if (r.status === 429 || r.status >= 500) throw fail("offline");
+      if (r.status !== 200 || !r.body || !r.body.access_token) throw fail("login");
+      const v = { ...cur, access: r.body.access_token, refresh: r.body.refresh_token, until: now() + (r.body.expires_in || 3600) * 1000 };
+      write(v); return v;
+    })().finally(() => { renewing = null; }));
+    const session = async () => { const s = read(); if (!s) throw fail("login"); return s.until - now() > 60000 ? s : renew(s); };
+    const rpc = async (name, args = {}) => {
+      let s = await session(), r = await post("/rest/v1/rpc/ride_" + name, args, s.access);
+      // The phone's clock may be wrong, so the server's word about the token counts.
+      if (r.status === 401) { const cur = read(); s = cur && cur.access !== s.access ? cur : await renew(s); r = await post("/rest/v1/rpc/ride_" + name, args, s.access); }
+      if (r.status === 401) throw fail("login");
+      if (r.status === 429 || r.status >= 500 && !(r.body && /^ride:/.test(r.body.message))) throw fail("offline");
+      if (r.status >= 300) throw fail((/^ride:(\w+)$/.exec((r.body && r.body.message) || "") || [])[1] || "failed");
+      if (r.body && r.body.error) throw fail(r.body.error, { left: r.body.left, wait: r.body.wait });
+      return { v: r.body, uid: s.uid };
+    };
+    // Every step may be sent twice: the database gives the same answer again. So a lost answer is asked for once more. Only a wrong code would count twice.
+    const send = async (name, args) => { try { return await rpc(name, args); } catch (e) { if (e.code !== "offline" || name === "start") throw e; await sleep(800); return rpc(name, args); } };
+    // A second tap while the first is on its way gets the same answer.
+    const going = new Map();
+    const once = (name, args = {}) => { const k = name + JSON.stringify(args); if (!going.has(k)) going.set(k, send(name, args).finally(() => going.delete(k))); return going.get(k); };
+
+    // --- Time: the server's times are moved to this phone's clock ---
+    let shift = null;
+    const clock = (server) => { const d = now() - Date.parse(server); if (Number.isFinite(d) && (shift === null || Math.abs(d - shift) > 1500)) shift = d; };
+    const local = (v) => {
+      if (Array.isArray(v)) return v.map(local);
+      if (!v || typeof v !== "object") return v;
+      return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, /(^|_)at$/.test(k) && typeof x === "string" ? new Date(Date.parse(x) + (shift || 0)).toISOString() : local(x)]));
+    };
+
+    // --- One loop for each side. All screens of a side hear the same state. ---
+    const side = (name, pick, pace) => {
+      const heard = new Set(); let state, uid = "", seen = 0, live = false, timer = 0, busy = null, bad = 0, told = "";
+      const same = (v) => JSON.stringify(v, (k, x) => (k === "left" ? undefined : x));
+      const tell = () => { const k = same(state) + live; if (k === told) return; told = k; for (const fn of [...heard]) say(fn); };
+      const say = (fn) => { try { fn(state === undefined ? pick({}) : state, { live, known: state !== undefined }); } catch (e) { console.error(e); } };
+      const clear = () => { state = undefined; seen = 0; told = ""; };
+      const take = ({ v, uid: who }) => {
+        const cur = read(); if (!cur || cur.uid !== who) throw fail("login");     // an answer for somebody who is no longer logged in
+        if (who !== uid) { clear(); uid = who; }
+        clock(v.now); const t = Date.parse(v.now); if (t < seen) return pick(local(v));   // an older answer that came late
+        seen = t; state = pick(local(v)); live = true; bad = 0; tell(); return state;
+      };
+      const plan = () => { unwait(timer); if (!heard.size) return; const s = bad ? Math.min(20, 2 ** bad) : pace(state); if (s) timer = wait(quiet, s * 1000); };
+      const ask = () => {
+        if (busy) return busy;
+        unwait(timer);
+        busy = (async () => { try { return take(await rpc(...name())); } catch (e) {
+          bad = Math.min(bad + 1, 6); live = false; const cur = read();
+          if (e.code === "login" || !cur || (uid && cur.uid !== uid)) { clear(); uid = ""; state = pick({}); bad = 6; }   // nobody is logged in: nothing of the last person stays on the screen
+          tell(); throw e;
+        } finally { busy = null; plan(); } })();
+        return busy;
+      };
+      const quiet = () => { ask().catch(() => {}); };
+      return {
+        take: (r) => { const s = take(r); plan(); return s; }, ask, quiet, get state() { return state; }, get on() { return heard.size > 0; }, get busy() { return busy; },
+        lost: () => { if (heard.size && state !== undefined) { live = false; tell(); } },
+        wake: () => { if (heard.size) { bad = 0; quiet(); } }, plan,
+        watch: (fn) => {
+          const h = (...a) => fn(...a); heard.add(h);
+          if (state !== undefined && (read() || {}).uid === uid) say(h);
+          quiet();
+          return () => { heard.delete(h); if (!heard.size) unwait(timer); };
+        },
+      };
+    };
+    const student = side(() => ["mine"], (v) => v.ride || null, (r) => { const s = !r ? PACE.idle : r.ended_at ? PACE.ended : PACE[r.state]; return hidden() ? Math.max(s, PACE.hidden) : s; });
+
+    // The driver: one call takes the position and gives back the state. A position is sent only while the page is on the screen. A phone that stands
+    // still gives no new one, so the last one counts for ten minutes; after that the server hears nothing and forgets it.
+    let spot = null, sent = 0;
+    const position = () => { sent = now(); return spot && !hidden() && Math.abs(now() - spot.t) < 600000 && driver.state && driver.state.duty ? spot.v : {}; };
+    const beat = (s) => (hidden() ? 0 : !s ? PACE.idle : s.ride && !s.ride.ended_at ? PACE.driving : s.offer ? PACE.offer : s.duty ? PACE.duty : PACE.idle);
+    const driver = side(() => ["here", position()], (v) => ({ duty: !!v.duty, phone: v.phone || null, offer: v.offer || null, ride: v.ride || null }), beat);
+    const n = (x, lo, hi) => (typeof x === "number" && Number.isFinite(x) && x >= lo && x <= hi ? x : null);
+
+    let left = 0;
+    const wake = () => {
+      if (hidden()) { left = left || now(); driver.plan(); return; }
+      if (left && Math.abs(now() - left) > 60000) spot = null;   // where the driver was a while ago is not where they are
+      left = 0; student.wake(); driver.wake();
+    };
+    const lost = () => { student.lost(); driver.lost(); };
+    const on = env.on || ((what, fn) => { if (what === "visibilitychange") { if (page.addEventListener) page.addEventListener(what, fn); } else if (typeof addEventListener === "function") addEventListener(what, fn); });
+    on("visibilitychange", wake); on("online", wake); on("offline", lost); on("pageshow", (e) => { if (e && e.persisted) wake(); }); on("storage", (e) => { if (e && e.key === KEY) wake(); });
+
+    const place = (p) => ({ lat: p && p.lat, lng: p && p.lng, name: String((p && p.name) || "").slice(0, 60) });
+    const S = async (name, args) => student.take(await once(name, args)), D = async (name, args) => { return driver.take(await once(name, args)); }, V = async (name, args) => (await once(name, args)).v;
+    const text = (s, most) => String(s == null ? "" : s).trim().slice(0, most);
+    // cancel and end belong to both sides: the answer says which one (only a driver's has `duty`).
+    const both = async (name, args) => { const r = await once(name, args); return "duty" in r.v ? driver.take(r).ride : student.take(r); };
+
+    return {
+      signedIn: () => !!read(),
+      adult: () => V("adult"),
+      quote: ({ from, to }) => V("quote", { a: place(from), b: place(to) }),
+      nearby: () => V("nearby"),
+      ask: ({ from, to, people }) => S("ask", { a: place(from), b: place(to), heads: Math.round(Number(people)) || 0 }),
+      mine: () => S("mine"),
+      watch: student.watch,
+      history: async () => { const v = await V("history"); clock(v.now); return local(v.list); },
+      cancel: (id, why) => both("cancel", { ride: id, reason: text(why, 60) }),
+      rate: (id, stars, note) => V("rate", { ride: id, stars: Math.round(Number(stars)) || 0, words: text(note, 300) }).then(() => { student.wake(); driver.wake(); }),
+      report: (id, why, note) => V("report", { ride: id, reason: text(why, 60), words: text(note, 300) }).then(() => {}),
+
+      me: () => V("driver_me"),
+      apply: ({ name, tag }) => V("apply", { called: text(name, 40), number: text(tag, 14) }),
+      duty: async (yes, phone) => { const s = await D("duty", { yes: !!yes, device: text(phone, 40) }); if (!yes) spot = null; else if (spot) { try { return await driver.ask(); } catch { /* the loop goes on */ } } return s; },
+      // Never fails. The position goes out at once when it is time, otherwise with the next question.
+      here: async (p) => {
+        const lat = n(p && p.lat, -90, 90), lng = n(p && p.lng, -180, 180); if (lat === null || lng === null) return;
+        const first = !spot; spot = { t: now(), v: { lat, lng, heading: n(p.heading, -360, 720), speed: n(p.speed, 0, 60) } };
+        const s = driver.state; if (hidden() || !read() || (s && !s.duty) || (!first && Math.abs(now() - sent) < (s ? beat(s) : PACE.duty) * 1000)) return;
+        try { if (!s) await driver.ask(); if (driver.state.duty) await driver.ask(); } catch { /* the loop tries again */ }
+      },
+      watchDriver: driver.watch,
+      answer: (offer, yes) => D("answer", { offer, yes: !!yes }),
+      arrived: async (id) => (await D("arrived", { ride: id })).ride,
+      start: async (id, code) => (await D("start", { ride: id, code: latin(code) })).ride,
+      end: (id) => both("end", { ride: id }),
+      today: async () => { const v = await V("today"); clock(v.now); return { rides: local(v.rides) }; },
+
+      open: () => V("open"),          // the switch itself
+      allowed: () => V("allowed"),    // may I book or drive now: it is on, or I am the owner or a tester
+      setOpen: (yes) => V("set_open", { yes: !!yes }),
+      testers: async () => local(await V("testers")),
+      setTester: (id, yes) => V("set_tester", { who: id, yes: !!yes }).then(() => {}),
+      drivers: async () => local(await V("drivers")),
+      decide: (id, what, note) => V("decide", { who: id, what, words: text(note, 300) }).then(() => {}),
+      reports: async () => local(await V("reports")),
+      closeReport: (id, note) => V("report_close", { report: id, words: text(note, 300) }).then(() => {}),
+    };
+  };
+  TT.rides = TT.createRides();
 })();
 
 </script>
@@ -1407,7 +1546,7 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
     return { profile: p };
   };
   // Saying yes to the terms and the privacy policy. The version is the later "Last changed" of the two pages. A new one asks everybody once more.
-  A.TERMS = "2026-12-29";
+  A.TERMS = "2026-12-30";
   A.badAgree = (x) => (!x.terms ? "Tick the box if you agree. सहमत हैं तो बॉक्स पर टिक करें।" : "");
   // Older accounts said only a year; it tells who most of them are.
   A.guessRole = (p) => (p.role || (p.year === "Teacher" ? "teacher" : p.year === "Staff" ? "staff" : p.year ? "student" : ""));
@@ -1913,7 +2052,7 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
     ["Give a course outline", "Photo, PDF or text. It helps your whole class", "#learn/give?k=outline", "learn", "syllabus outline upload share pdf photo padhai course contents"],
     ["Give an old question paper", "Mid term, end term or pre-final papers", "#learn/give?k=paper", "learn", "previous year paper pyq question paper old pre-final prefinal mid term end term quiz upload"],
     ["Food Technology: complete guides", "Reading, daily plan, cards and tests", "#learn/class?k=food", "learn", "food tech technology afst guide notes exam study"],
-    ["Tuk-tuk", "See who is coming", "../tuktuk/#student", "tuk", "auto rickshaw toto e-rickshaw ride टुक driver"],
+    ["Tuk-tuk", "Rides on the campus", "../tuktuk/#student", "tuk", "auto rickshaw toto e-rickshaw ride टुक driver"],
     ["Drive a tuk-tuk", "ड्यूटी चालू करें, for drivers", "#driver", "tuk", "driver duty ड्राइवर auto"],
     ["Campus market", "Buy things, skills and services", "#market", "market", "buy purchase shop olx kharidna khareedna खरीदना kharid konali konu కొనాలి కొనడం bazaar बाज़ार second hand marketplace product"],
     ["Weather and sky", "Pantnagar now, and any time of day", "#sky", "old", "weather mausam मौसम vatavaranam వాతావరణం rain barish बारिश fog kohra कोहरा temperature sun moon sunrise sunset wind humidity"],
@@ -3369,7 +3508,7 @@ window.CAMPUS_SERVICES = (() => {
         ${ul(row("#exams", "exam", "y", "Exam dates", "Find yours by course code") + row("#learn", "study", "g", "Study", "Outlines, guides, flashcards, tests"))}
         <h2>Help</h2>${ul(row("#help", "phone", "r", "Phone numbers", "Emergency, hospital, offices") + row("#safety", "flag", "r", "Safety", "Helplines, and what to do"))}
         <h2>University</h2>${ul(row("#fees", "fee", "o", "Fees and receipts", "Pay on the university site") + row("#papers", "dues", "c", "Certificates and forms", "Transcript, bonafide, leave") + row("#study", "exam", "p", "Registration and notices", "AMS, calendar, holidays") + row("#library", "study", "g", "Library", "Journals and theses") + row("#hostels", "house", "o", "Hostels", "Wardens and who to call") + row("#colleges", "board", "g", "Colleges", "Deans and departments"))}
-        <h2>Campus</h2>${ul(row("#sky", "drop", "b", "Weather", "Pantnagar now") + row("../tuktuk/#student", "tuk", "b", "Tuk-tuk map", "See who is coming") + row("#campus", "cube", "k", "Campus in 3D", "Fly over Pantnagar") + row("#old", "tree", "g", "Old Kumaon", "The designs in this app"))}
+        <h2>Campus</h2>${ul(row("#sky", "drop", "b", "Weather", "Pantnagar now") + row("../tuktuk/#student", "tuk", "b", "Tuk-tuk", "Rides on the campus") + row("#campus", "cube", "k", "Campus in 3D", "Fly over Pantnagar") + row("#old", "tree", "g", "Old Kumaon", "The designs in this app"))}
         <div class="card guestcard"><b>With an account</b><p>Messages, groups, discussions, the market, shops, and papers from classmates. From 18.</p><a class="btn main" href="#join">Create account</a><a class="btn wide" href="#join?login">Log in</a></div><a class="btn wide" href="#share">Share the app</a><p class="dim">Made by students, not an official university service. <a href="#about">What is real</a></p>`, "#home");
     };
 
@@ -3879,7 +4018,7 @@ window.CAMPUS_SERVICES = (() => {
         if (here() !== at) return;
         const top = Math.max(1, ...d.days.map((x) => x.n)), names = { student: "Students", alumni: "Alumni", teacher: "Teachers", retired: "Retired teachers", staff: "Staff", driver: "Tuk-tuk drivers", "not said": "Not said yet" }, avg = d.feedback.length ? (d.feedback.reduce((n, f) => n + f.mood, 0) / d.feedback.length).toFixed(1) : "";
         $("[data-box]").innerHTML = `<div class="nums">${[[d.people, "people"], [d.today, "joined today"], [d.active, "came this week"], [d.installed, "installed it"], [d.answered, "answered the questions"], [d.notified, "get notifications"], [d.offers, "offers"], [d.posts, "group messages"]].map(([n, t]) => `<div><b>${n}</b><small>${t}</small></div>`).join("")}</div>
-          <div data-todo></div><h2>Run the app</h2>${ul([["#teaminbox", "ask", "p", "Team inbox", "Write to anyone as the team, and answer"], ["#numbers", "board", "b", "People and use", "Each day, week and month, who comes back, who stops"], ["#team", "group", "g", "Team", "Who may do what, and what was decided"], ["#keepers", "house", "o", "Group admins", "One person for each hostel and group"], ["#ids", "user", "y", "Student IDs", "By batch, women and men, hostel"], ["#shopnums", "market", "m", "Shops", "Orders and calls for each shop"], ["#news", "bell", "r", "Notices", news ? "Write to everybody" : "What was sent"], ...(news ? [["#surveys", "exam", "y", "Surveys", "Ask, and see the answers"]] : []), ["#talk/words", "flag", "k", "Held words", "Posts with these wait for you"]].map(([h, i, c, t, x]) => `<li><a class="hit" href="${h}"><span class="found t-${c}">${icon(i)}</span><span><b>${t}</b><small>${x}</small></span><span class="go" aria-hidden="true">›</span></a></li>`).join(""))}
+          <div data-todo></div><h2>Run the app</h2>${ul([["#teaminbox", "ask", "p", "Team inbox", "Write to anyone as the team, and answer"], ["#numbers", "board", "b", "People and use", "Each day, week and month, who comes back, who stops"], ["#team", "group", "g", "Team", "Who may do what, and what was decided"], ["#keepers", "house", "o", "Group admins", "One person for each hostel and group"], ["#ids", "user", "y", "Student IDs", "By batch, women and men, hostel"], ["#rides", "tuk", "b", "Tuk-tuk rides", "Let drivers in, stop them, read reports"], ["#shopnums", "market", "m", "Shops", "Orders and calls for each shop"], ["#news", "bell", "r", "Notices", news ? "Write to everybody" : "What was sent"], ...(news ? [["#surveys", "exam", "y", "Surveys", "Ask, and see the answers"]] : []), ["#talk/words", "flag", "k", "Held words", "Posts with these wait for you"]].map(([h, i, c, t, x]) => `<li><a class="hit" href="${h}"><span class="found t-${c}">${icon(i)}</span><span><b>${t}</b><small>${x}</small></span><span class="go" aria-hidden="true">›</span></a></li>`).join(""))}
           <h2>New people, last 14 days</h2><div class="days" role="img" aria-label="${esc(d.days.map((x) => day(x.d) + ": " + x.n).join(", "))}">${d.days.map((x) => `<span><em>${x.n || ""}</em><i style="height:${Math.round((x.n / top) * 90)}px"></i></span>`).join("")}</div><div class="ends"><span>${day(d.days[0].d)}</span><span>Today</span></div>
           <h2>Who they are</h2>${ul(Object.entries(d.roles).sort((a, b) => b[1] - a[1]).map(([k, n]) => `<li><div class="row"><span>${names[k] || esc(k)}</span><b>${n}</b></div></li>`).join(""))}
           <h2>Feedback${avg ? `, ${avg} of 5` : ""}</h2>${d.feedback.length ? d.feedback.map((f) => `<div class="msg"><b>${esc((MOODS.find((m) => m[0] === f.mood) || [0, ""])[1])}</b>${f.body ? "\n" + esc(f.body) : ""}<small>${esc(f.name)}, ${day(f.created_at)}</small></div>`).join("") : "<p>None yet.</p>"}
@@ -3889,6 +4028,7 @@ window.CAMPUS_SERVICES = (() => {
       };
       await draw();
     };
+    if (A.rideScreens) A.rideScreens({ S, app, $, page, esc, ul, toast });
   };
   A.FACES = ["user", "cap", "leaf", "skill", "tree", "cube", "bike", "tuk", "bowl", "product", "flag", "bell"];
   // One line about yourself, as the database writes it for others.
@@ -5458,6 +5598,50 @@ window.CAMPUS_SERVICES = (() => {
         if (x.card) a.querySelector("[data-see]").onclick = async (e) => { const b = e.currentTarget; b.disabled = true; try { const u = URL.createObjectURL(await C.cardFile(x.card)); b.outerHTML = `<img src="${u}" alt="Card of ${esc(x.name)}">`; } catch (y) { b.disabled = false; toast(C.say(y)); } };
         a.querySelector("[data-yes]").onclick = () => end(true); for (const w of a.querySelectorAll("[data-w]")) w.onclick = () => end(false, A.ID_NO[+w.dataset.w][1]);
       }
+    };
+  };
+})();
+
+</script>
+  <script>
+/* The owner's page for tuk-tuk rides: open or close booking, let drivers in, stop them, read reports. For admins only; checked again by the server behind
+   TT.rides (../tuktuk/rides.js). The rides themselves are on ../tuktuk/. */
+(() => {
+  "use strict";
+  const A = (window.CampusApp = window.CampusApp || {}), C = A.cloud;
+  A.rideScreens = ({ S, $, app, page, esc, ul, toast }) => {
+    const here = () => location.hash, day = (t) => (t ? new Date(t).toLocaleDateString("en-IN", { day: "numeric", month: "short" }) : "");
+    // Phone alerts can only open a screen of the app.
+    S.ride = () => location.replace("../tuktuk/#student"); S.drive = () => location.replace("../tuktuk/#driver");
+    S.rides = async () => {
+      if (!(C.on && C.session && C.profile && C.profile.ready && C.profile.admin)) { location.replace("#home"); return; }
+      const at = here(), R = (window.TukTuk || {}).rides; page("Tuk-tuk rides", '<div data-box><p class="dim">Loading…</p></div>', "#dashboard");
+      if (!R) { $("[data-box]").innerHTML = "<p>Ride booking is not switched on yet.</p>"; return; }
+      const draw = async () => {
+        let l, r, on, tests; try { [l, r, on, tests] = await Promise.all([R.drivers(), R.reports(), R.open ? R.open() : true, R.testers ? R.testers() : []]); } catch (e) { if (here() !== at) return; $("[data-box]").innerHTML = `<p class="err" role="alert">${esc((e && e.say) || "That did not work. Try again.")}</p><button class="btn main" style="min-height:58px" data-again>Try again</button>`; $("[data-again]").onclick = draw; return; }
+        if (here() !== at) return;
+        const of = (s) => l.filter((d) => d.state === s), note = '<label>Note to the driver <small>(they can read it)</small><input data-note style="min-height:58px" maxlength="200" autocomplete="off"></label>';
+        const card = (d, acts, more = "") => `<article class="pane" data-d="${esc(d.id)}"><h3>${esc(d.name)}</h3><p><b>${esc(d.tag)}</b></p>${more}${note}<div class="acts">${acts}</div></article>`;
+        $("[data-box]").innerHTML = `${R.setOpen ? `<article class="pane"><h3>Booking is ${on ? "open" : "closed"}</h3><p>${on ? "Every student can ask for a ride. Closing it lets rides that have begun go on, and takes drivers off duty." : "Only you and the testers below can ask or drive. Everybody else reads that it opens soon."}</p><div class="acts"><button class="btn ${on ? "stop" : "main"}" style="min-height:58px" data-open>${on ? "Close booking" : "Open booking for everyone"}</button></div></article>` : ""}<p>A driver gets rides only after your yes. Check the name and the number on the tuk-tuk first.</p>
+          <h2>Waiting for your yes</h2>${of("waiting").map((d) => card(d, '<button class="btn main" style="min-height:58px" data-to="ok">Let them drive</button><button class="btn stop" style="min-height:58px" data-to="no">No</button>', d.asked_at ? `<p class="dim">Asked on ${day(d.asked_at)}</p>` : "")).join("") || "<p>Nobody is waiting.</p>"}
+          <h2>Reports</h2>${r.map((x) => `<article class="pane" data-r="${esc(x.id)}"><h3>${esc(x.why)}</h3>${x.note ? `<p>${esc(x.note)}</p>` : ""}<p class="dim">From the ${x.by === "driver" ? "driver" : "student"}, ${day(x.at)}. ${esc(x.from)} to ${esc(x.to)}.<br>Driver: ${esc((x.driver && x.driver.name) || "none yet")}${x.driver && x.driver.tag ? `, ${esc(x.driver.tag)}` : ""}. Student: ${esc((x.rider && x.rider.name) || "")}.</p><label>What you did <small>(only for the team)</small><input data-note style="min-height:58px" maxlength="200" autocomplete="off"></label><div class="acts"><button class="btn main" style="min-height:58px" data-close>Answered</button></div></article>`).join("") || "<p>No open reports.</p>"}
+          <h2>Drivers</h2>${of("ok").map((d) => card(d, '<button class="btn stop" style="min-height:58px" data-to="stopped">Stop this driver</button>', `<p class="dim">${d.on ? "On duty now" : "Off duty"}, ${Number(d.rides) || 0} rides${d.rating ? `, ★ ${Number(d.rating).toFixed(1)}` : ""}</p>`)).join("") || "<p>No drivers yet.</p>"}
+          ${of("stopped").length ? `<h2>Stopped</h2>${of("stopped").map((d) => card(d, '<button class="btn main" style="min-height:58px" data-to="ok">Let them drive again</button>', d.note ? `<p class="dim">${esc(d.note)}</p>` : "")).join("")}` : ""}${R.setTester ? `<h2>Testers</h2><p>They can try rides while booking is closed. They meet only each other and you.</p>${tests.length ? ul(tests.map((t) => `<li><div class="row"><b>${esc(t.name)}</b><button class="btn stop" style="min-height:58px" data-untest="${esc(t.id)}">Remove</button></div></li>`).join("")) : ""}<label>Add a driver or a public person<input type="search" data-find style="min-height:58px" autocomplete="off" placeholder="Name"></label><div data-found></div>` : ""}<p class="dim">The app knows no fare: student and driver agree on it, in cash.</p>`;
+        const op = $("[data-open]"); if (op) op.onclick = async () => { if (!op.dataset.sure) { op.dataset.sure = 1; op.textContent = "Tap again"; return; } op.disabled = true; try { await R.setOpen(!on); toast("Saved"); if (here() === at) await draw(); } catch (e) { op.disabled = false; toast((e && e.say) || "That did not work. Try again."); } };
+        const test = async (b, id, yes) => { b.disabled = true; try { await R.setTester(id, yes); toast("Saved"); if (here() === at) await draw(); } catch (e) { b.disabled = false; toast((e && e.say) || "That did not work. Try again."); } };
+        for (const b of app.querySelectorAll("[data-untest]")) b.onclick = () => test(b, b.dataset.untest, false);
+        const find = $("[data-find]"); let run = 0; if (find) find.oninput = async () => {
+          const q = find.value.trim().toLowerCase(), n = ++run, box = $("[data-found]"); if (q.length < 2) { box.innerHTML = ""; return; }
+          const mine = l.filter((d) => d.state === "ok" && d.name.toLowerCase().includes(q)).map((d) => ({ id: d.id, name: d.name, line: "Driver, " + d.tag })); let more = []; try { more = await C.findPeople(q); } catch { /* the drivers are still shown */ } if (n !== run || !box.isConnected) return;
+          const all = [...mine, ...more.filter((p) => !mine.some((d) => d.id === p.id))].filter((p) => !tests.some((t) => t.id === p.id)).slice(0, 6);
+          box.innerHTML = all.length ? ul(all.map((p) => `<li><div class="row"><span><b>${esc(p.name)}</b><small>${esc(p.line)}</small></span><button class="btn" style="min-height:58px" data-test="${esc(p.id)}">Add</button></div></li>`).join("")) : "<p>Nobody by that name. Only drivers and people who chose public are found.</p>"; for (const b of box.querySelectorAll("[data-test]")) b.onclick = () => test(b, b.dataset.test, true);
+        };
+        // A no and a stop take effect at once, so they are asked twice.
+        const go = (b, sure, fn) => { b.onclick = async () => { if (sure && !b.dataset.sure) { b.dataset.sure = 1; b.textContent = "Tap again"; return; } b.disabled = true; try { await fn(b.closest("article").querySelector("[data-note]").value.trim()); toast("Saved"); if (here() === at) await draw(); } catch (e) { b.disabled = false; toast((e && e.say) || "That did not work. Try again."); } }; };
+        for (const b of app.querySelectorAll("[data-to]")) go(b, b.dataset.to !== "ok", (n) => R.decide(b.closest("[data-d]").dataset.d, b.dataset.to, n));
+        for (const b of app.querySelectorAll("[data-close]")) go(b, false, (n) => { const id = b.closest("[data-r]").dataset.r, x = r.find((o) => String(o.id) === id); return R.closeReport(x.id, n); });
+      };
+      await draw();
     };
   };
 })();

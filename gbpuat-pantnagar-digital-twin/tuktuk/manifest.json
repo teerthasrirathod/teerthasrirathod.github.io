@@ -1,7 +1,7 @@
 {
   "name": "Pantnagar Tuk-tuk",
   "short_name": "Tuk-tuk",
-  "description": "Electric tuk-tuks around the Pantnagar campus, live.",
+  "description": "Ask for a tuk-tuk on the Pantnagar campus.",
   "id": "./",
   "start_url": "./",
   "scope": "./",
