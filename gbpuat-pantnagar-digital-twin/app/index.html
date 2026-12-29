@@ -16,7 +16,7 @@
   "use strict";
   const A = (window.CampusApp = window.CampusApp || {});
   // Filled in by tools/app_site.mjs, which puts all files into one page: the version, and the line on which each file begins.
-  const VERSION = "8d0f3fdd77a2", FILES = "crash.js:11,phone-size.js:110,qrcode.min.js:708,radarGeo.js:715,lightMap.js:862,rides.js:1007,logic.js:1245,groups.js:1409,ask.js:1480,who.js:1508,art.js:1622,icons.js:1718,heritage.js:1752,sky.js:1812,weather.js:1853,fx.js:2050,find.js:2073,market.js:2148,outlines.js:2182,study.js:2202,guides.js:2317,studio.js:2322,learn.js:2438,quiz.js:2591,syllabus.js:2789,mindmap.js:2886,barcode.js:2931,reader.js:2997,exams.js:3116,services.js:3120,cloud.js:3180,entry.js:3502,cloudui.js:3620,people.js:3930,surveys.js:4098,wanted.js:4193,talk.js:4286,cases.js:4505,gym.js:4575,player.js:4740,hub.js:4753,chat.js:4872,film.js:5094,safety.js:5129,shops.js:5184,usage.js:5450,ids.js:5490,rideowner.js:5663,team.js:5720,watch.js:5849,surprise-art.js:5941,surprise.js:6090,spread.js:6118,app.js:6226", KEY = "pantnagar-app:v1:crash", A_DAY = 10, CUT = "[...]";
+  const VERSION = "5434633c7c93", FILES = "crash.js:11,phone-size.js:110,qrcode.min.js:708,radarGeo.js:715,lightMap.js:862,rides.js:1007,logic.js:1245,groups.js:1409,ask.js:1480,who.js:1508,art.js:1622,icons.js:1718,heritage.js:1752,sky.js:1812,weather.js:1853,fx.js:2050,find.js:2073,market.js:2148,outlines.js:2182,study.js:2202,guides.js:2317,studio.js:2322,learn.js:2438,quiz.js:2591,syllabus.js:2789,mindmap.js:2886,barcode.js:2931,reader.js:2997,exams.js:3116,services.js:3120,cloud.js:3180,entry.js:3502,cloudui.js:3620,people.js:3930,surveys.js:4098,wanted.js:4193,talk.js:4286,cases.js:4505,gym.js:4575,player.js:4740,hub.js:4753,chat.js:4872,film.js:5094,safety.js:5129,shops.js:5184,usage.js:5450,ids.js:5490,rideowner.js:5663,team.js:5720,watch.js:5849,surprise-art.js:5941,surprise.js:6090,spread.js:6118,app.js:6226", KEY = "pantnagar-app:v1:crash", A_DAY = 10, CUT = "[...]";
   A.version = /^[0-9a-f]{12}$/.test(VERSION) ? VERSION : "dev";
   const str = (f) => { try { const v = f(); return typeof v === "string" ? v : ""; } catch { return ""; } };
 
@@ -67,8 +67,8 @@
       : is(/Firefox|FxiOS/) ? "Firefox" + v(/(?:Firefox|FxiOS)\/(\d+)/) : is(/CriOS|Chrome/) ? "Chrome" + v(/(?:CriOS|Chrome)\/(\d+)/) : is(/Safari/) ? "Safari" + v(/Version\/(\d+)/) : "Other";
     return b + ", " + os;
   };
-  // Not a broken screen: no internet, a video that was stopped, a refused permission, and code that is not ours and tells us nothing.
-  A.crashIgnore = (e, message) => !!(e && e.offline) || /^(?:AbortError|NotAllowedError|NetworkError)$/.test(str(() => e.name)) || /^(?:Uncaught )?(?:Script error\.?$|ResizeObserver loop|(?:TypeError: )?(?:Failed to fetch|Load failed|NetworkError when|Failed to update a ServiceWorker))/i.test(str(() => e.message) || String(message || ""));
+  // Not a broken screen: no internet (iPhones have their own sentences for it), a video that was stopped, a refused permission, and code that is not ours and tells us nothing.
+  A.crashIgnore = (e, message) => !!(e && e.offline) || /^(?:AbortError|NotAllowedError|NetworkError)$/.test(str(() => e.name)) || /^(?:Uncaught )?(?:Script error\.?$|ResizeObserver loop|(?:TypeError: )?(?:Failed to fetch|Load failed|NetworkError when|Failed to update a ServiceWorker|The network connection was lost|The Internet connection appears to be offline|The request timed out|Could not connect to the server|A server with the specified hostname could not be found|cancelled\.?$))/i.test(str(() => e.message) || String(message || ""));
 
   // --- Noticing and sending -----------------------------------------------------------------------------------------
   if (typeof document === "undefined") return;
@@ -3594,7 +3594,7 @@ window.CAMPUS_SERVICES = (() => {
       const o = { hi: false, after: '<button type="button" class="plain" data-out>Sign out</button>', bind: () => { $("[data-out]").onclick = async () => { await C.signOut(); location.hash = "#home"; go(); }; }, adult: () => { C.sayYes(true); go(); },
         young: async () => {
           const wait = () => { app.innerHTML = '<div class="gate form"><div class="in"><h1 tabindex="-1">One moment…</h1><p class="err" role="alert"></p></div></div>'; }; wait();
-          const drop = async () => { try { if (await C.dropEmpty()) A.tooYoung(o); else go(); } catch (e) { $(".err").textContent = C.say(e); $(".in").insertAdjacentHTML("beforeend", '<button class="btn main" data-again>Try again</button>'); $("[data-again]").onclick = () => { wait(); drop(); }; } };
+          const drop = async () => { try { if (await C.dropEmpty()) A.tooYoung(o); else go(); } catch (e) { if (!$(".gate .err")) return; $(".err").textContent = C.say(e); $(".in").insertAdjacentHTML("beforeend", '<button class="btn main" data-again>Try again</button>'); $("[data-again]").onclick = () => { wait(); drop(); }; } };
           await drop();
         } };
       A.askAge(o);
@@ -3679,10 +3679,10 @@ window.CAMPUS_SERVICES = (() => {
     // Yes to the terms, for people who already have an account: once for each version. New people say it when they register.
     S.agree = () => {
       page("Before you go on", `<p class="dim">Please read this once. <span lang="hi">एक बार पढ़ लीजिए।</span></p><form novalidate>${A.deal()}<p class="err" role="alert"></p><button class="btn main">I agree</button></form><p class="dim">Do not agree? Sign out, or delete your account for good.</p><div class="acts"><button type="button" class="btn" data-out>Sign out</button><button type="button" class="btn stop" data-del>Delete</button></div>`, "");
-      onForm((x) => {
+      onForm((x, wrong) => {
         const bad = A.badAgree(x); if (bad) return bad;
         const b = $("form .main"); b.disabled = true; $(".err").textContent = "";
-        C.agree().then(() => { if (C.profile && C.profile.year === DRIVER) { keepDriver(C.profile.name); location.href = DUTY; } else go(); }).catch((e) => { b.disabled = false; $(".err").textContent = C.say(e); });
+        C.agree().then(() => { if (C.profile && C.profile.year === DRIVER) { keepDriver(C.profile.name); location.href = DUTY; } else go(); }).catch((e) => { b.disabled = false; wrong(C.say(e)); });
         return "";
       });
       bindLeave();
@@ -3727,7 +3727,7 @@ window.CAMPUS_SERVICES = (() => {
       $("[data-back]").onclick = () => { hold(); back(); };
       for (const b of app.querySelectorAll("[data-by]")) b.onclick = () => { hold(); v.by = b.dataset.by; S.login(); };
       const eye = $("[data-eye]"); if (eye) eye.onclick = () => { const i = $("[name=password]"), on = i.type === "password"; i.type = on ? "text" : "password"; eye.textContent = on ? "Hide" : "Show"; eye.setAttribute("aria-pressed", on); };
-      onForm((x) => {
+      onForm((x, wrong) => {
         // Each step is checked with the rules of the whole registration, the later answers filled in for it.
         const last = at === 4 || at === "d2", bad = !join ? (!x.email.trim() || !x.password ? "Write your number or email, and your PIN." : "") : at === 3 ? badWho(v.role, x) : C.badJoin({ name: v.name, email: "a@b.co", password: "fill-in-12", ...x });
         if (bad) return bad;
@@ -3735,7 +3735,7 @@ window.CAMPUS_SERVICES = (() => {
         if (at === "d2" && !A.phone(x.email)) return "10 अंक का मोबाइल नंबर लिखें। Write a 10-digit mobile number.";
         if (join && !last) { hold(); to(steps[n]); return ""; }
         const b = $("form .main"), was = b.textContent, whole = { ...v, ...x, who: hi ? { role: "driver", college: "Tuk-tuk driver", year: DRIVER } : join ? A.readWho(v.role, v).profile : null }; b.disabled = true; b.textContent = "One moment…"; $(".err").textContent = "";
-        (join ? C.join(whole) : C.enter(x.email, x.password)).then(() => { ways.v = { by: "phone" }; ways.at = "hello"; if (C.mustAgree) { go(); return; } if (C.profile && C.profile.year === DRIVER) { keepDriver(C.profile.name, whole.tag && String(whole.tag).trim().toUpperCase()); location.href = DUTY; return; } toast("Welcome, " + ((C.profile && C.profile.name) || "").split(" ")[0]); go(); }).catch((e) => { if (C.session) { if (hi) keepDriver(whole.name, String(whole.tag || "").trim().toUpperCase()); ways.v = { by: "phone" }; ways.at = "hello"; go(); const er = $(".err"); if (C.left && er) er.textContent = C.say(e); return; } b.disabled = false; b.textContent = was; hold(); if (/already registered/.test(C.say(e))) { C.error = C.say(e); to("enter"); } else $(".err").textContent = C.say(e); });
+        (join ? C.join(whole) : C.enter(x.email, x.password)).then(() => { ways.v = { by: "phone" }; ways.at = "hello"; if (C.mustAgree) { go(); return; } if (C.profile && C.profile.year === DRIVER) { keepDriver(C.profile.name, whole.tag && String(whole.tag).trim().toUpperCase()); location.href = DUTY; return; } toast("Welcome, " + ((C.profile && C.profile.name) || "").split(" ")[0]); go(); }).catch((e) => { if (C.session) { if (hi) keepDriver(whole.name, String(whole.tag || "").trim().toUpperCase()); ways.v = { by: "phone" }; ways.at = "hello"; go(); const er = $(".err"); if (C.left && er) er.textContent = C.say(e); return; } b.disabled = false; b.textContent = was; hold(); if (/already registered/.test(C.say(e))) { C.error = C.say(e); to("enter"); } else wrong(C.say(e)); });
         return "";
       });
     };
@@ -3761,12 +3761,12 @@ window.CAMPUS_SERVICES = (() => {
       if (swap) swap.onclick = () => { keepName(); swap.parentElement.outerHTML = roles(role); $("form").hidden = true; bindRoles(); };
       const bindRoles = () => { for (const b of app.querySelectorAll("[data-role]")) b.onclick = () => { draft.role = b.dataset.role; S.me(mode); }; };
       bindRoles(); if (role) bindAsk(role);
-      if ($("form")) onForm((v) => {
+      if ($("form")) onForm((v, wrong) => {
         if ((v.name.match(/\p{L}/gu) || []).length < 3) return "Write your full name.";
         const w = driver ? { profile: { ...(p.role ? { role: p.role } : {}), college: p.college, year: p.year } } : A.readWho(role, v), bad = w.error || (driver ? "" : badWho(role, v)); if (bad) return bad;
         const asked = !first && !p.seen_as;
         const b = $("form .main"); b.disabled = true;
-        C.saveProfile({ name: A.text(v.name, 60), ...w.profile }).then(() => { draft.role = draft.name = ""; toast(first ? "Welcome, " + C.profile.name.split(" ")[0] : "Saved"); if (first) go(); else location.hash = asked && !driver ? "#feedback?saved" : edit ? "#me" : C.rooms() ? "#groups" : "#home"; }).catch((e) => { b.disabled = false; $(".err").textContent = C.say(e); });
+        C.saveProfile({ name: A.text(v.name, 60), ...w.profile }).then(() => { draft.role = draft.name = ""; toast(first ? "Welcome, " + C.profile.name.split(" ")[0] : "Saved"); if (first) go(); else location.hash = asked && !driver ? "#feedback?saved" : edit ? "#me" : C.rooms() ? "#groups" : "#home"; }).catch((e) => { b.disabled = false; wrong(C.say(e)); });
         return "";
       });
       sw($("[data-switch]"));
@@ -3798,7 +3798,7 @@ window.CAMPUS_SERVICES = (() => {
       if (!live()) { location.hash = "#home"; return; }
       const at = here(), boss = !!C.profile.admin && await A.may("news"); if (here() !== at) return; page("Notices", `${boss ? '<form><label>Title<input name="title" maxlength="60" required autocomplete="off"></label><label>Message <small>(optional)</small><textarea name="body" maxlength="240"></textarea></label><p class="err" role="alert"></p><button class="btn main" data-send>Send to everybody</button></form><h2>Sent</h2>' : ""}<div data-box><p class="dim">Loading…</p></div>`);
       const draw = async () => { const box = $("[data-box]"); try { const l = await C.news(); if (here() !== at) return; box.innerHTML = l.length ? l.map((n) => `<div class="msg"><b>${esc(n.title)}</b>${n.body ? "\n" + esc(n.body) : ""}<small>${when(n.created_at)}</small>${boss ? `<button class="btn stop" data-x="${esc(n.id)}" style="margin-top:8px">Delete</button>` : ""}</div>`).join("") : "<p>No notices yet.</p>"; for (const b of box.querySelectorAll("[data-x]")) removeBtn(b, async () => { try { await C.dropNews(b.dataset.x); draw(); } catch (e) { toast(C.say(e)); } }); } catch (e) { if (here() === at) failed(box, e, draw); } };
-      if (boss) { const b = $("[data-send]"), f = $("form"), calm = () => { delete b.dataset.sure; b.textContent = "Send to everybody"; }; f.oninput = calm; onForm((v) => { if (A.text(v.title).length < 3) return "Write a title."; if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = "Tap again: every phone gets it"; return ""; } b.disabled = true; C.putNews(v.title, v.body).then(() => { f.reset(); $(".err").textContent = ""; toast("Sent"); draw(); }).catch((e) => { $(".err").textContent = C.say(e); }).finally(() => { b.disabled = false; calm(); }); return ""; }); }
+      if (boss) { const b = $("[data-send]"), f = $("form"), calm = () => { delete b.dataset.sure; b.textContent = "Send to everybody"; }; f.oninput = calm; onForm((v, wrong) => { if (A.text(v.title).length < 3) return "Write a title."; if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = "Tap again: every phone gets it"; return ""; } b.disabled = true; C.putNews(v.title, v.body).then(() => { f.reset(); wrong(""); toast("Sent"); draw(); }).catch((e) => { wrong(C.say(e)); }).finally(() => { b.disabled = false; calm(); }); return ""; }); }
       await draw();
     };
     C.onOut = () => { C.error = "You were signed out. Sign in again."; go(); };
@@ -3811,9 +3811,9 @@ window.CAMPUS_SERVICES = (() => {
       if (!live()) { old.market(); return; }
       const st = S.market.st2 || (S.market.st2 = { kind: "", q: "" }), mine = local().filter((o) => o.open);
       page("Market", `<a class="headbtn" href="#chats" aria-label="Messages">${A.UI.chat}<span class="count" data-n hidden></span></a>${A.marketTabs("market")}<label class="seekbar">${A.glyph("seek")}<input type="search" data-q placeholder="Bicycle, drafter, guitar lessons" aria-label="Search the market" value="${esc(st.q)}" autocomplete="off"></label><div class="pills" role="group" aria-label="Show">${FILTER.map(([k, t]) => `<button type="button" data-kind="${k}" aria-pressed="${st.kind === k}">${t}</button>`).join("")}</div><div data-list aria-live="polite"><div class="deals">${'<span class="deal ghost"><span class="dpic"></span><strong></strong><b></b></span>'.repeat(4)}</div></div>${mine.length ? `<h2>Only on this phone</h2><p class="dim">From before sign-in. Nobody else sees these yet.</p>${ul(mine.map((o) => `<li><a href="#market/new?l=${o.id}"><span><b>${esc(o.title)}</b><small>${A.priceText(o)}</small></span><span class="tag g">Post it</span></a></li>`).join(""))}` : ""}<div data-demo></div><a class="sellbtn" href="#market/new">${A.UI.plus}Sell</a>`);
-      A.bindMarketTabs(); let run = 0, all = [];
+      A.bindMarketTabs(); const list = $("[data-list]"); let run = 0, all = [];
       const draw = async (more) => {
-        const n = ++run, box = $("[data-list]");
+        const n = ++run, box = list; if (!box.isConnected) return;   // typed, and on another screen before the search began
         try {
           const r = await C.offers({ ...st, from: more ? all.length : 0 }); if (n !== run || !box.isConnected) return;
           all = more ? [...all, ...r.list.filter((x) => !all.some((y) => y.id === x.id))] : r.list;
@@ -3846,11 +3846,11 @@ window.CAMPUS_SERVICES = (() => {
       if (from && from.photo) st.blob = await toBlob(from.photo);
       for (const b of app.querySelectorAll("[data-kind]")) b.onchange = () => { st.kind = b.dataset.kind; };
       $("[data-photo]").onchange = async (e) => { const f = e.target.files[0]; if (!f) return; try { const url = await shrink(f); st.blob = await toBlob(url); $("[data-prev]").innerHTML = pic(url); $(".drop").classList.add("has"); } catch { toast("That picture could not be read."); } };
-      onForm((v) => {
+      onForm((v, wrong) => {
         if (A.text(v.title).length < 2) return "Write what it is.";
         if (A.hasPhone([v.title, v.note, v.place].join(" | "))) return "Take the phone number out. People can message you here.";
         const b = $("form > .main"); b.disabled = true; b.textContent = "Saving…";
-        C.putOffer({ ...v, kind: st.kind }, o, st.blob).then((r) => { if (from) A.dropLocal(from.id); toast(r.held ? "Saved. We look at it before others see it." : o ? "Saved" : "It is in the market"); location.hash = "#market/" + r.id; }).catch((e) => { b.disabled = false; b.textContent = o ? "Save" : "Put it in the market"; $(".err").textContent = C.say(e); });
+        C.putOffer({ ...v, kind: st.kind }, o, st.blob).then((r) => { if (from) A.dropLocal(from.id); toast(r.held ? "Saved. We look at it before others see it." : o ? "Saved" : "It is in the market"); location.hash = "#market/" + r.id; }).catch((e) => { b.disabled = false; b.textContent = o ? "Save" : "Put it in the market"; wrong(C.say(e)); });
         return "";
       });
     };
@@ -3874,7 +3874,7 @@ window.CAMPUS_SERVICES = (() => {
         removeBtn($("[data-del]"), async () => { try { await C.dropOffer(o); location.hash = "#market"; } catch (e) { toast(C.say(e)); } });
       } else {
         $("[data-bad]").onclick = () => { $("[data-why]").hidden = false; $("[data-why] input").focus(); };
-        onForm((v) => { C.report(o, v.why).then(() => { $("[data-why]").hidden = true; toast("Thank you. We will look at it."); }).catch((e) => { $(".err").textContent = C.say(e); }); return ""; });
+        onForm((v, wrong) => { const why = $("[data-why]"); C.report(o, v.why).then(() => { why.hidden = true; toast("Thank you. We will look at it."); }).catch((e) => { wrong(C.say(e)); }); return ""; });
       }
     };
 
@@ -3989,13 +3989,13 @@ window.CAMPUS_SERVICES = (() => {
       if (!live()) { location.replace("#home"); return; }
       const p = C.profile;
       page("My page", `<a class="mine" href="#me/icon">${face(p.name, "t", p.icon)}<span>${p.icon ? "Change my picture" : "Add my picture"}</span></a><form>${A.seenField(p.seen_as)}<label>My work and me <small>(can stay empty)</small><textarea name="about" maxlength="300" placeholder="What have you made or done? What are you working on?">${esc(p.about || "")}</textarea></label><label>Good at <small>(with commas between)</small><input name="skills" maxlength="200" autocomplete="off" placeholder="3D printing, guitar, Python" value="${esc(p.skills || "")}"></label><label>Link to my work <small>(GitHub, website)</small><input name="link" inputmode="url" maxlength="200" autocomplete="off" autocapitalize="off" placeholder="https://" value="${esc(p.link || "")}"></label><p class="err" role="alert"></p><button class="btn main">Save</button></form>`, "#me");
-      onForm((v) => {
+      onForm((v, wrong) => {
         if (!v.seen_as) return "Choose public or private.";
         let link = String(v.link).trim(); if (link && !/^https?:\/\//i.test(link)) link = "https://" + link; link = link.replace(/^http:/i, "https:");
         if (link && !/^https:\/\/[^\s<>"/]+\.[^\s<>"]+$/i.test(link)) return "That link does not look right.";
         if (A.hasPhone([v.about, v.skills].join(" | "))) return "Take the phone number out. Everyone who logs in can read this page.";
         const b = $("form .main"); b.disabled = true;
-        C.savePage({ seen_as: v.seen_as, about: A.text(v.about, 300), skills: A.text(v.skills, 200), link }).then(() => { toast("Saved"); location.hash = "#person/" + C.uid(); }).catch((e) => { b.disabled = false; $(".err").textContent = C.say(e); });
+        C.savePage({ seen_as: v.seen_as, about: A.text(v.about, 300), skills: A.text(v.skills, 200), link }).then(() => { toast("Saved"); location.hash = "#person/" + C.uid(); }).catch((e) => { b.disabled = false; wrong(C.say(e)); });
         return "";
       });
     };
@@ -4006,7 +4006,7 @@ window.CAMPUS_SERVICES = (() => {
       if (!live()) { location.replace("#home"); return; }
       const p = C.profile, again = () => { if (location.hash === "#me/icon") S["me/icon"](); };
       page("My picture", `<div class="person">${face(p.name, "t", p.icon)}<h2>${esc(p.name)}</h2></div><label class="btn main filebtn">Choose a photo<input type="file" accept="image/*" data-photo></label><p class="warn1">${A.WARN.me}</p><p class="dim">People who can see you in the app see it. The photo has a web address, and anyone with that address can open it.</p><h2>Or pick an icon</h2><div class="faces">${A.FACES.map((k) => `<button type="button" data-ic="${k}" aria-label="${k}" aria-pressed="${p.icon === k}">${icon(k)}</button>`).join("")}</div>${p.icon ? '<button class="btn" data-none>Use my first letter</button>' : ""}<p class="err" role="alert"></p>`, "#me");
-      const set = (v) => C.icon(v).then(() => { A.myFace(); toast("Saved"); again(); }).catch((e) => { $(".err").textContent = C.say(e); });
+      const err = $(".err"), set = (v) => C.icon(v).then(() => { A.myFace(); toast("Saved"); again(); }).catch((e) => { if (err.isConnected) err.textContent = C.say(e); else toast(C.say(e)); });
       for (const b of app.querySelectorAll("[data-ic]")) b.onclick = () => set(b.dataset.ic);
       if ($("[data-none]")) $("[data-none]").onclick = () => set("");
       $("[data-photo]").onchange = async (e) => { const f = e.target.files[0]; if (!f) return; $(".filebtn").firstChild.textContent = "Saving…"; let b; try { b = await square(f); } catch { again(); toast("That picture could not be read."); return; } try { await C.face(b); A.myFace(); toast("Saved"); again(); } catch (x) { again(); toast(C.say(x)); } };
@@ -4014,14 +4014,14 @@ window.CAMPUS_SERVICES = (() => {
     S["me/seen"] = () => {
       if (!live()) { location.replace("#home"); return; }
       const first = !C.profile.seen_as; page("Can others find you?", `<form>${A.seenField(C.profile.seen_as)}<p class="err" role="alert"></p><button class="btn main">Save</button></form><p class="dim">You can change this at any time. Your number and email always stay private.</p>`);
-      onForm((v) => { if (!v.seen_as) return "Choose public or private."; const b = $("form .main"); b.disabled = true; C.savePage({ seen_as: v.seen_as }).then(() => { toast("Saved"); location.hash = first ? "#feedback?saved" : "#me"; }).catch((e) => { b.disabled = false; $(".err").textContent = C.say(e); }); return ""; });
+      onForm((v, wrong) => { if (!v.seen_as) return "Choose public or private."; const b = $("form .main"); b.disabled = true; C.savePage({ seen_as: v.seen_as }).then(() => { toast("Saved"); location.hash = first ? "#feedback?saved" : "#me"; }).catch((e) => { b.disabled = false; wrong(C.say(e)); }); return ""; });
     };
     // Everybody who chose to be public.
     S.people = (_, qs) => {
       if (!live()) { location.replace("#home"); return; }
       const at = here(), p = C.profile; let run = 0, wait = 0;
       const to = qs && C.isId(qs.get("to")) ? qs.get("to") : ""; page(to ? "Add people" : "People", `${to ? "" : A.hub("people")}<input type="search" data-q aria-label="Search people" placeholder="Name, branch, skill or work" autocomplete="off">${p.seen_as === "public" ? "" : '<a class="next join" href="#me/seen"><span class="num">?</span><span><b>Others cannot find you here</b><small>Choose public if you want them to.</small></span></a>'}<div data-box><p class="dim">Loading…</p></div><p class="dim">Only people who chose public are here.</p>`, to ? "#groups/" + to : "#home");
-      const draw = async () => { const n = ++run, q = $("[data-q]").value.trim(); try { const l = await C.findPeople(q); if (n !== run || here() !== at) return; $("[data-box]").innerHTML = l.length ? ul(l.filter((x) => x.id !== C.uid()).map((x) => `<li><a class="hit" href="#person/${x.id}">${face(x.name, "t", x.icon)}<span class="mid"><b>${esc(x.name)}${x.ok ? ' <span class="tag g">✓</span>' : ""}</b><small class="one">${esc(x.line)}</small>${x.skills ? `<small class="one sub">${esc(x.skills)}</small>` : ""}</span></a>${to ? `<button class="btn sm" data-inv="${x.id}">Invite</button>` : `<a class="btn sm" href="#chats/p.${x.id}">Message</a>`}</li>`).join("")).replace('class="rows"', 'class="rows joins"') : `<p>${q ? "Nobody public matches that." : "Nobody is public yet."}</p>`; for (const b of app.querySelectorAll("[data-inv]")) b.onclick = async () => { b.disabled = true; try { await C.dmSend(b.dataset.inv, `Join my group on this app: ${C.here()}#groups/${to}`); b.textContent = "Invited"; } catch (e) { b.disabled = false; toast(C.say(e)); } }; } catch (e) { if (n === run && here() === at) failed($("[data-box]"), e, draw); } };
+      const draw = async () => { if (here() !== at) return; const n = ++run, q = $("[data-q]").value.trim(); try { const l = await C.findPeople(q); if (n !== run || here() !== at) return; $("[data-box]").innerHTML = l.length ? ul(l.filter((x) => x.id !== C.uid()).map((x) => `<li><a class="hit" href="#person/${x.id}">${face(x.name, "t", x.icon)}<span class="mid"><b>${esc(x.name)}${x.ok ? ' <span class="tag g">✓</span>' : ""}</b><small class="one">${esc(x.line)}</small>${x.skills ? `<small class="one sub">${esc(x.skills)}</small>` : ""}</span></a>${to ? `<button class="btn sm" data-inv="${x.id}">Invite</button>` : `<a class="btn sm" href="#chats/p.${x.id}">Message</a>`}</li>`).join("")).replace('class="rows"', 'class="rows joins"') : `<p>${q ? "Nobody public matches that." : "Nobody is public yet."}</p>`; for (const b of app.querySelectorAll("[data-inv]")) b.onclick = async () => { b.disabled = true; try { await C.dmSend(b.dataset.inv, `Join my group on this app: ${C.here()}#groups/${to}`); b.textContent = "Invited"; } catch (e) { b.disabled = false; toast(C.say(e)); } }; } catch (e) { if (n === run && here() === at) failed($("[data-box]"), e, draw); } };
       $("[data-q]").oninput = () => { clearTimeout(wait); wait = setTimeout(draw, 300); }; draw();
     };
 
@@ -4060,7 +4060,7 @@ window.CAMPUS_SERVICES = (() => {
       if (!live()) { location.replace("#home"); return; }
       const after = q && q.has("saved");
       page(after ? "You are set" : "Feedback", `<p>${after ? "Your groups are ready. One last thing: we" : "We"} change this app every few days, and what you write here decides what comes next.</p><form><fieldset class="opts moods"><legend>How is the app so far?</legend>${MOODS.map(([n, t]) => `<label><input type="radio" name="mood" value="${n}"><span>${t}</span></label>`).join("")}</fieldset><label>What should we fix or add? <small>(can stay empty)</small><textarea name="body" maxlength="600"></textarea></label><p class="err" role="alert"></p><button class="btn main">Send</button></form><p class="dim">Only the people who run the app read this, with your name.</p>${after ? "" : '<a class="btn wide" href="#teamchat">Or message the team, and get an answer</a>'}${after ? '<a class="btn" href="#groups">Skip, show my groups</a>' : ""}`);
-      onForm((v) => { if (!v.mood) return "Choose one of the five."; const b = $("form .main"); b.disabled = true; C.feedback(+v.mood, v.body).then(() => { toast("Thank you. We read every one."); location.hash = after ? "#groups" : "#home"; }).catch((e) => { b.disabled = false; $(".err").textContent = C.say(e); }); return ""; });
+      onForm((v, wrong) => { if (!v.mood) return "Choose one of the five."; const b = $("form .main"); b.disabled = true; C.feedback(+v.mood, v.body).then(() => { toast("Thank you. We read every one."); location.hash = after ? "#groups" : "#home"; }).catch((e) => { b.disabled = false; wrong(C.say(e)); }); return ""; });
     };
     A.countLine = async (el) => { if (!el || !live()) return; try { const n = await C.count(); if (el.isConnected && n > 0) el.innerHTML = `<p class="here"><i></i><b>${Number(n).toLocaleString("en-IN")}</b> people have joined</p>`; } catch { /* shown next time */ } };
 
@@ -4144,10 +4144,10 @@ window.CAMPUS_SERVICES = (() => {
         return q.k === "text" ? `<label>${esc(q.t)}<textarea name="q${i}" maxlength="600"></textarea></label>` : q.k === "stars" ? pick("radio", ["1", "2", "3", "4", "5"]) : pick(q.k === "many" ? "checkbox" : "radio", q.o || []);
       };
       page("Survey", `<h2 style="margin-top:8px">${esc(v.title)}</h2><form>${v.questions.map(field).join("")}<p class="err" role="alert"></p><button class="btn main">Send</button></form><p class="dim">The people who run the app see your answers with your name. You can skip a question.</p>`);
-      onForm(() => {
+      onForm((_, wrong) => {
         const f = new FormData($("form")), a = v.questions.map((q, i) => (q.k === "many" ? f.getAll("q" + i) : A.text(f.get("q" + i), 600)));
         if (a.every((x) => !x.length)) return "Answer at least one.";
-        const b = $("form .main"); b.disabled = true; C.answer(id, a).then(() => { toast("Thank you. That helps."); location.hash = "#home"; }).catch((e) => { b.disabled = false; $(".err").textContent = C.say(e); }); return "";
+        const b = $("form .main"); b.disabled = true; C.answer(id, a).then(() => { toast("Thank you. That helps."); location.hash = "#home"; }).catch((e) => { b.disabled = false; wrong(C.say(e)); }); return "";
       });
     };
 
@@ -4171,7 +4171,7 @@ window.CAMPUS_SERVICES = (() => {
         f.oninput = (e) => { const t = e.target; calm(); if (t.dataset.f) { d.qs[+t.dataset.i][t.dataset.f] = t.value; if (t.dataset.f === "k") draw(); } else if (t.name === "title") d.title = t.value; else { d.roles = new FormData(f).getAll("role"); d.college = f.elements.college.value; count(); } keep(d); };
         const add = $("[data-add]"); if (add) add.onclick = () => { d.qs.push({ t: "", k: "one", o: "" }); keep(d); const y = scrollY; draw(); scrollTo(0, y + 200); };
         for (const b of app.querySelectorAll("[data-rm]")) b.onclick = () => { d.qs.splice(+b.dataset.rm, 1); keep(d); draw(); };
-        onForm(() => { const c = A.cleanSurvey(d); if (c.error) return c.error; if (size === 0) return "Nobody is in that group yet."; if (!send.dataset.sure) { send.dataset.sure = 1; send.textContent = `Tap again: ${size == null ? "" : size + " "}${size === 1 ? "person gets" : "people get"} it`; $(".err").textContent = ""; return ""; } send.disabled = true; C.putSurvey(c.survey).then((r) => { try { localStorage.removeItem(KEEP); } catch { /* old draft stays */ } toast("Sent"); location.hash = "#surveys/" + r.id; }).catch((e) => { send.disabled = false; calm(); $(".err").textContent = C.say(e); }); return ""; });
+        onForm((_, wrong) => { const c = A.cleanSurvey(d); if (c.error) return c.error; if (size === 0) return "Nobody is in that group yet."; if (!send.dataset.sure) { send.dataset.sure = 1; send.textContent = `Tap again: ${size == null ? "" : size + " "}${size === 1 ? "person gets" : "people get"} it`; $(".err").textContent = ""; return ""; } send.disabled = true; C.putSurvey(c.survey).then((r) => { try { localStorage.removeItem(KEEP); } catch { /* old draft stays */ } toast("Sent"); location.hash = "#surveys/" + r.id; }).catch((e) => { send.disabled = false; calm(); wrong(C.say(e)); }); return ""; });
         count();
       };
       draw();
@@ -4242,11 +4242,11 @@ window.CAMPUS_SERVICES = (() => {
       const v0 = o || { title: A.text(q && q.get("t"), 80), note: "", price: null, need_by: "", place: "", photo: "" }, now = new Date(), min = new Date(now - now.getTimezoneOffset() * 6e4).toISOString().slice(0, 10), put = o ? "Save" : "Ask everyone"; let blob = null;
       page(o ? "Change" : "What do you want?", `<form><label>What do you want made or done?<input name="title" maxlength="80" minlength="2" required autocomplete="off" placeholder="A shoe prototype from my sketch" value="${esc(v0.title)}"></label><label>Tell them how it should be<textarea name="note" maxlength="400" placeholder="Size, material, how many">${esc(v0.note)}</textarea></label><label>Photo or sketch <small>(optional)</small><input type="file" accept="image/*" data-photo></label><div data-prev>${v0.photo ? `<img src="${esc(v0.photo)}" alt="" style="width:100%;border-radius:20px;margin-top:10px">` : ""}</div><div class="two"><label>Most you will pay <small>(₹, optional)</small><input name="price" type="number" inputmode="decimal" min="0" max="1000000" step="any" value="${v0.price == null ? "" : v0.price}"></label><label>Needed by <small>(optional)</small><input name="need_by" type="date"${o ? "" : ` min="${min}"`} value="${esc(v0.need_by || "")}"></label></div><label>Where to meet <small>(optional)</small><input name="place" maxlength="60" autocomplete="off" placeholder="Library steps" value="${esc(v0.place)}"></label><p class="dim">Everyone signed in sees this with your name. No phone numbers, alcohol, tobacco, drugs, weapons, or work that will be marked as yours.</p><p class="err" role="alert"></p><button class="btn main">${put}</button></form>`, o ? "#wanted/" + o.id : "#wanted");
       $("[data-photo]").onchange = async (e) => { const f = e.target.files[0]; if (!f) return; try { const url = await shrink(f); blob = await (await fetch(url)).blob(); $("[data-prev]").innerHTML = `<img src="${url}" alt="Your picture" style="width:100%;border-radius:20px;margin-top:10px">`; } catch { toast("That picture could not be read."); } };
-      onForm((v) => {
+      onForm((v, wrong) => {
         if (A.text(v.title).length < 2) return "Write what you want.";
         if (A.hasPhone([v.title, v.note, v.place].join(" | "))) return "Take the phone number out. People can message you here.";
         const b = $("form > .main"); b.disabled = true; b.textContent = "Saving…";
-        C.putOffer({ ...v, kind: "want", unit: "all" }, o, blob).then((r) => { toast(r.held ? "Saved. We look at it before others see it." : o ? "Saved" : "Everyone can see it now"); location.hash = "#wanted/" + r.id; }).catch((e) => { b.disabled = false; b.textContent = put; $(".err").textContent = C.say(e); });
+        C.putOffer({ ...v, kind: "want", unit: "all" }, o, blob).then((r) => { toast(r.held ? "Saved. We look at it before others see it." : o ? "Saved" : "Everyone can see it now"); location.hash = "#wanted/" + r.id; }).catch((e) => { b.disabled = false; b.textContent = put; wrong(C.say(e)); });
         return "";
       });
     };
@@ -4274,7 +4274,7 @@ window.CAMPUS_SERVICES = (() => {
       twice($("[data-bad]"), "Tap again to report", async () => { await C.report(o, "wanted"); toast("Thank you. We will look at it."); });
       if ($("[data-change]")) $("[data-change]").onclick = () => { const f = $("[data-form]"); f.hidden = !f.hidden; if (!f.hidden) $("[name=price]").focus(); };
       if ($("[data-back]")) twice($("[data-back]"), "Tap again", async () => { await C.dropBid(o.id); toast("Taken back"); again(); });
-      if ($("form")) onForm((v) => { const r = A.readBid(v); if (r.error) return r.error; const b = $("form > .main"); b.disabled = true; C.putBid(o.id, r.bid).then(() => { toast(`Sent to ${o.by.split(" ")[0]}`); again(); }).catch((e) => { b.disabled = false; $(".err").textContent = C.say(e); }); return ""; });
+      if ($("form")) onForm((v, wrong) => { const r = A.readBid(v); if (r.error) return r.error; const b = $("form > .main"); b.disabled = true; C.putBid(o.id, r.bid).then(() => { toast(`Sent to ${o.by.split(" ")[0]}`); again(); }).catch((e) => { b.disabled = false; wrong(C.say(e)); }); return ""; });
     };
     // On the home screen: what other people need. Nothing is shown when there is nothing.
     A.wantRows = async (el) => { if (!el || !live()) return; try { const l = (await C.offers({ kind: "want" })).list.filter((o) => o.open && !o.mine).slice(0, 3); if (el.isConnected && l.length) el.innerHTML = `<div class="h-row"><h2>Can you do this?</h2><a href="#wanted">See all</a></div>${ul(l.map((o) => row(o)).join(""))}`; } catch { /* shown next time */ } };
@@ -4463,7 +4463,7 @@ window.CAMPUS_SERVICES = (() => {
       if (!boss()) { location.replace("#talk"); return; }
       const at = here(); page("Words that hold a post", '<p>A discussion, reply, offer or group message with one of these waits until you have looked at it. Spellings like "t a n s e n" are caught too.</p><form><label>Add a word<input name="word" maxlength="40" autocomplete="off" autocapitalize="off" required></label><p class="err" role="alert"></p><button class="btn main">Add</button></form><h2>On the list</h2><p class="dim">Tap one to take it off.</p><div data-box><p class="dim">Loading…</p></div>', "#talk/waiting");
       const draw = async () => { try { const l = await C.words(); if (here() !== at) return; const box = $("[data-box]"); box.innerHTML = `<div class="chips">${l.map((w) => `<button type="button" data-w="${esc(w)}">${esc(w)}</button>`).join("")}</div>`; for (const b of box.querySelectorAll("[data-w]")) sure(b, "Take off?", async () => { await C.word(b.dataset.w, false); draw(); }); } catch (e) { if (here() === at) failed($("[data-box]"), e, draw); } };
-      onForm((v) => { const w = A.text(v.word, 40).toLowerCase(); if (!/^[\p{L}\p{M}\p{N}]{2,40}$/u.test(w)) return "Write one word, without spaces."; C.word(w, true).then(() => { $("form").reset(); toast("Added"); draw(); }).catch((e) => { $(".err").textContent = say(e); }); return ""; }); draw();
+      onForm((v, wrong) => { const f = $("form"), w = A.text(v.word, 40).toLowerCase(); if (!/^[\p{L}\p{M}\p{N}]{2,40}$/u.test(w)) return "Write one word, without spaces."; C.word(w, true).then(() => { f.reset(); toast("Added"); draw(); }).catch((e) => { wrong(say(e)); }); return ""; }); draw();
     };
     S["talk/id"] = async (id) => {
       if (!live() || !C.isId(id)) { location.replace("#talk"); return; }
@@ -4473,7 +4473,7 @@ window.CAMPUS_SERVICES = (() => {
         const box = $("[data-box]"), t = l.find((x) => x.id === id); if (!t) { box.innerHTML = '<p>This post is gone.</p><a class="btn main" href="#talk">Pantnagar talk</a>'; return; }
         box.innerHTML = `${post(t)}${t.ok && !t.hidden ? `<form class="say"><textarea name="text" rows="1" maxlength="500" required aria-label="Your reply" title="${A.WARN.open}" placeholder="Reply to ${esc(t.name.split(/\s+/)[0])}"></textarea><button class="btn main" aria-label="Send">Send</button></form><p class="err" role="alert"></p>` : ""}<div class="tw-replies">${l.filter((x) => x.parent === id).map((x) => post(x)).join("")}</div>`;
         bind(box, l, (gone) => (gone && !document.querySelector(".tw") ? (location.hash = "#talk") : C.talk("all", null, id).then((n) => (n.some((x) => x.id === id) ? draw() : (location.hash = "#talk"))).catch(() => (location.hash = "#talk"))));
-        const f = box.querySelector("form"); if (f) onForm((v) => { const w = A.text(v.text, 500); if (!w) return ""; if (A.hasPhone(w)) return "Take the phone number out. Everyone who logs in can read this."; const b = f.querySelector("button"); b.disabled = true; C.talkSay({ words: w, url: "", place: "", year: null }, [], id).then(draw).catch((e) => { b.disabled = false; $(".err").textContent = say(e); }); return ""; });
+        const f = box.querySelector("form"); if (f) onForm((v, wrong) => { const w = A.text(v.text, 500); if (!w) return ""; if (A.hasPhone(w)) return "Take the phone number out. Everyone who logs in can read this."; const b = f.querySelector("button"); b.disabled = true; C.talkSay({ words: w, url: "", place: "", year: null }, [], id).then(draw).catch((e) => { b.disabled = false; wrong(say(e)); }); return ""; });
       };
       await draw();
     };
@@ -4628,15 +4628,15 @@ window.CAMPUS_SERVICES = (() => {
     { id: "hub", name: "Energy Hub Gym", where: "Jawahar Nagar, above D2 Mart", hours: [[h("5"), h("22")]], tel: "+91 96904 13200", at: [29.0117238, 79.5220272], map: "ChIJIcGlO92HoDkRASUQrNtnby4" },
     { id: "town", name: "Gym Town", where: "Rudrapur, Shimla Bahadur Road", hours: [[h("4:30"), h("22")]], tel: "+91 95570 22086", at: [28.9758283, 79.4281127], map: "ChIJxRFBnG9_oDkR9mZ50ZgTAd0" },
   ];
-  A.clock = (m) => { const x = Math.floor(m / 60) % 24, y = m % 60; return `${x % 12 || 12}${y ? ":" + String(y).padStart(2, "0") : ""} ${x < 12 ? "am" : "pm"}`; };
+  A.gymClock = (m) => { const x = Math.floor(m / 60) % 24, y = m % 60; return `${x % 12 || 12}${y ? ":" + String(y).padStart(2, "0") : ""} ${x < 12 ? "am" : "pm"}`; };
   // Open now, in India's time, whatever the phone's own time zone is.
   A.gymOpen = (g, now = Date.now()) => {
     if (!g.hours) return { known: false, open: false, say: "Timings not confirmed" };
     const d = new Date(now + 198e5), day = d.getUTCDay(), m = d.getUTCHours() * 60 + d.getUTCMinutes(), on = day && g.hours.find(([a, b]) => m >= a && m < b);
     if (g.sunday && (!day || (day === 6 && m >= g.hours[g.hours.length - 1][1]))) return { known: true, open: false, say: "Ask about Sunday" };
-    if (on && on[2]) return { known: true, open: true, say: `${on[2]} until ${A.clock(on[1])}` };
-    if (on) return { known: true, open: true, say: `Open until ${A.clock(on[1])}` };
-    const later = day && g.hours.find(([a]) => a > m); return { known: true, open: false, say: later ? `Opens at ${A.clock(later[0])}` : `Opens ${day === 6 ? "Monday" : "tomorrow"} at ${A.clock(g.hours[0][0])}` };
+    if (on && on[2]) return { known: true, open: true, say: `${on[2]} until ${A.gymClock(on[1])}` };
+    if (on) return { known: true, open: true, say: `Open until ${A.gymClock(on[1])}` };
+    const later = day && g.hours.find(([a]) => a > m); return { known: true, open: false, say: later ? `Opens at ${A.gymClock(later[0])}` : `Opens ${day === 6 ? "Monday" : "tomorrow"} at ${A.gymClock(g.hours[0][0])}` };
   };
   A.bodyFat = ({ sex, height, neck, waist, hip }) => {
     const L = Math.log10, v = [height, neck, waist, ...(sex === "w" ? [hip] : [])]; if (v.some((x) => !(x > 0))) return null; const r = sex === "w" ? waist + hip - neck : waist - neck; if (r <= 0) return null;
@@ -4727,7 +4727,7 @@ window.CAMPUS_SERVICES = (() => {
     };
     const places = () => {
       const l = A.GYMS.map((g) => [g, A.gymOpen(g)]).sort((x, y) => (!!y[0].who - !!x[0].who) || (y[1].open - x[1].open));
-      page("Gym", `${tabs("/places")}<p class="lead">${l.filter((x) => x[1].open).length || "No"} gyms open now near Pantnagar.</p>${l.map(([g, o]) => `<section class="pane gymp"><div class="gh"><div><h3>${g.name}</h3><small>${g.where}</small></div><span class="st ${o.open ? "on" : ""}">${o.say}</span></div>${g.who ? `<div class="who2">${g.who.map(([w, e, m]) => `<div><b>${w}</b><small>Morning</small><span>${m}</span><small>Evening</small><span>${e}</span></div>`).join("")}</div><p><b>To join:</b> ${g.join}</p><p class="hrs">${g.note} Timings told to us by students on 25 December 2026.</p>` : g.hours ? `<p class="hrs">Monday to Saturday, ${g.hours.map((x) => x.map(A.clock).join(" to ")).join(" and ")}. Closed on Sunday.</p>` : ""}${g.inside ? `<p>${g.inside}</p>` : ""}<div class="acts2">${g.tel ? `<a class="btn main" href="tel:${g.tel.replace(/\s/g, "")}">Call ${g.tel.replace("+91 ", "")}</a>` : ""}<a class="btn" href="https://www.google.com/maps/search/?api=1&query=${g.at.join()}&query_place_id=${g.map}" target="_blank" rel="noopener">Directions</a></div></section>`).join("")}
+      page("Gym", `${tabs("/places")}<p class="lead">${l.filter((x) => x[1].open).length || "No"} gyms open now near Pantnagar.</p>${l.map(([g, o]) => `<section class="pane gymp"><div class="gh"><div><h3>${g.name}</h3><small>${g.where}</small></div><span class="st ${o.open ? "on" : ""}">${o.say}</span></div>${g.who ? `<div class="who2">${g.who.map(([w, e, m]) => `<div><b>${w}</b><small>Morning</small><span>${m}</span><small>Evening</small><span>${e}</span></div>`).join("")}</div><p><b>To join:</b> ${g.join}</p><p class="hrs">${g.note} Timings told to us by students on 25 December 2026.</p>` : g.hours ? `<p class="hrs">Monday to Saturday, ${g.hours.map((x) => x.map(A.gymClock).join(" to ")).join(" and ")}. Closed on Sunday.</p>` : ""}${g.inside ? `<p>${g.inside}</p>` : ""}<div class="acts2">${g.tel ? `<a class="btn main" href="tel:${g.tel.replace(/\s/g, "")}">Call ${g.tel.replace("+91 ", "")}</a>` : ""}<a class="btn" href="https://www.google.com/maps/search/?api=1&query=${g.at.join()}&query_place_id=${g.map}" target="_blank" rel="noopener">Directions</a></div></section>`).join("")}
         <section class="pane"><h3>Before you pay</h3><p>Ask for the monthly fee, a trial day, which machines work, and whether there are hours for women.</p></section><section class="pane"><h3>Do you train here, or run a gym?</h3><p>Tell us the fees, the machines inside, and if the campus gym opens on Sunday. We add what we can confirm.</p><a class="btn" href="#feedback">Tell us</a></section><p class="dim">For the other gyms, timings and numbers are from their public Google Maps pages, seen on 25 December 2026. Call before you go.</p>`);
     };
     const videos = () => page("Gym videos", `${[...new Set(A.GYMTUBE.map((x) => x[3]))].map((g) => `<h2>${g}</h2><div class="tubes">${A.GYMTUBE.filter((x) => x[3] === g).map(tube).join("")}</div>`).join("")}<p class="dim">These videos belong to their makers and open on YouTube.</p>`, "#gym");
@@ -5416,10 +5416,10 @@ window.CAMPUS_SERVICES = (() => {
       const f = $("form"), read = () => { const l = A.readMenu(f.menu.value), no = l.filter((x) => x.p == null).length; $("[data-read]").textContent = l.length ? `${l.length} things${no ? `, ${no} without a price` : ""}. Last one: ${l[l.length - 1].n}${l[l.length - 1].p == null ? "" : ", " + A.money(l[l.length - 1].p)}` : "One thing on each line, the price at the end."; }; f.menu.oninput = read; read();
       $("[data-where]").onclick = async (e) => { const b = e.currentTarget, p = await openMap({ at: st.place }); if (p) { st.place = p; b.textContent = "Marked. Change it"; } };
       $("[data-photo]").onchange = async (e) => { const x = e.target.files[0]; if (!x) return; try { st.blob = await C.small(x); $("[data-prev]").innerHTML = `<img src="${URL.createObjectURL(st.blob)}" alt=""><em>Take it again</em>`; } catch { toast("That picture could not be read."); } };
-      onForm((v) => {
+      onForm((v, wrong) => {
         const phone = String(v.phone || "").replace(/\D/g, "").replace(/^(?:91|0)(?=[6-9]\d{9}$)/, ""); if (phone && !/^(0\d{10}|[6-9]\d{9})$/.test(phone)) return "Check the phone number."; if (v.live && !v.agreed) return "Ask the owner first, then tick both boxes."; if (v.live && !st.place) return "Mark it on the map first.";
         const b = $("form .main"); b.disabled = true; b.textContent = "Saving…";
-        C.shopSave(id ? +id : null, { name: v.name, kind: v.kind, place: v.place, lat: st.place ? st.place.lat : null, lng: st.place ? st.place.lng : null, phone, whatsapp: !!v.whatsapp, hours: v.hours, note: v.note, photo: s.photo, menu: A.readMenu(v.menu), agreed: !!v.agreed, live: !!v.live }, st.blob).then((r) => { at0 = 0; all = []; toast("Saved"); location.hash = "#shop/" + r; }).catch((x) => { b.disabled = false; b.textContent = "Save"; $(".err").textContent = C.say(x); }); return "";
+        C.shopSave(id ? +id : null, { name: v.name, kind: v.kind, place: v.place, lat: st.place ? st.place.lat : null, lng: st.place ? st.place.lng : null, phone, whatsapp: !!v.whatsapp, hours: v.hours, note: v.note, photo: s.photo, menu: A.readMenu(v.menu), agreed: !!v.agreed, live: !!v.live }, st.blob).then((r) => { at0 = 0; all = []; toast("Saved"); location.hash = "#shop/" + r; }).catch((x) => { b.disabled = false; b.textContent = "Save"; wrong(C.say(x)); }); return "";
       });
       const del = $("[data-del]"); if (del) del.onclick = async () => { if (!del.dataset.sure) { del.dataset.sure = 1; del.textContent = "Tap again. Its numbers go too"; return; } del.disabled = true; try { await C.shopDrop(+id); at0 = 0; all = []; location.hash = "#shops"; } catch (e) { del.disabled = false; toast(C.say(e)); } };
     };
@@ -5616,12 +5616,12 @@ window.CAMPUS_SERVICES = (() => {
         const x = e.target.files[0]; e.target.value = ""; if (!x) return; const i = new Image(); i.alt = "Your card"; i.src = URL.createObjectURL(x); i.onerror = () => toast("That picture could not be read.");
         i.onload = () => { if (here() !== at) return; $("[data-prev]").replaceChildren(i, Object.assign(document.createElement("em"), { textContent: "Take it again" })); $(".drop").classList.add("has"); $(".err").textContent = ""; readIt(x); };
       };
-      onForm((v) => {
+      onForm((v, wrong) => {
         if (!st.num) return ""; const c = st.read, joined = (c && c.joined) || +v.joined; if (!joined) return "Choose your batch."; if (!v.sex) return "Choose woman or man."; if (!st.hostel) return "Choose your hostel.";
         if (!c && (was.joined !== joined || was.sex !== v.sex)) return "Take a photo of your card, because your details changed.";
         // seen is always false: the phone never says yes. A database that does not know `card_says` yet gets the request without it.
         const b = $("[data-rest] .btn.main"), ask = { num: st.num, joined, sex: v.sex, lateral_entry: !!v.lateral, hostel: st.hostel, seen: false }, card = c ? { name: c.name, course: [c.degree, c.branch].filter(Boolean).join(", "), year: c.joined } : {}; b.disabled = true; b.textContent = "Sending…";
-        C.idClaim({ ...ask, card_says: card }).catch((e) => { if (e.status === 404) return C.idClaim(ask); throw e; }).then((r) => { toast(r === "ok" ? "Your hostel group is open" : c ? "Your card was read. Waiting for approval." : "Sent. Waiting for approval."); location.hash = r === "ok" ? "#groups/" + st.hostel : "#groups"; }).catch((e) => { b.disabled = false; b.textContent = "Try again"; $(".err").textContent = C.say(e); });
+        C.idClaim({ ...ask, card_says: card }).catch((e) => { if (e.status === 404) return C.idClaim(ask); throw e; }).then((r) => { toast(r === "ok" ? "Your hostel group is open" : c ? "Your card was read. Waiting for approval." : "Sent. Waiting for approval."); location.hash = r === "ok" ? "#groups/" + st.hostel : "#groups"; }).catch((e) => { b.disabled = false; b.textContent = "Try again"; wrong(C.say(e)); });
         return "";
       });
     };
@@ -5807,9 +5807,9 @@ window.CAMPUS_SERVICES = (() => {
           ${m.owner ? `<h2>Add somebody</h2><input type="search" data-q aria-label="Find the account" placeholder="Name or email" autocomplete="off"><div data-found></div>${inv.length ? `<h2>Not here yet</h2><p class="dim">They join the team by themselves when they log in with Google at this address.</p>${ul(inv.map((i) => `<li><div class="row"><span class="mid"><b>${esc(i.title || i.email)}</b><small class="one">${esc(i.email)}</small></span><button class="btn sm" data-un="${esc(i.email)}">Take back</button></div></li>`).join(""))}` : ""}<form><label>Invite by email <small>(for somebody without an account)</small><input name="mail" type="email" maxlength="120" autocomplete="off" autocapitalize="off" placeholder="name@gmail.com" required></label><label>Role<input name="title" maxlength="60" autocomplete="off" placeholder="Chief Financial Officer"></label><p class="err" role="alert"></p><button class="btn">Invite</button></form>` : ""}
           <h2>What was decided</h2>${log.length ? `<div class="log">${log.map((x) => `<p><b>${esc(x.who.split(" ")[0])}</b> ${esc(x.what)}${x.about ? " " + esc(x.about) : ""} <small>${ago(x.created_at)}</small></p>`).join("")}</div>` : '<p class="dim">Nothing yet.</p>'}`, "#dashboard");
         if (!m.owner) return; let run = 0, wait = 0;
-        $("[data-q]").oninput = (e) => { clearTimeout(wait); const q = e.target.value.trim(); wait = setTimeout(async () => { const n = ++run, box = $("[data-found]"); if (q.length < 3) { box.innerHTML = ""; return; } try { const r = await C.teamFind(q); if (n !== run || !box.isConnected) return; box.innerHTML = r.length ? ul(r.map((x) => `<li><a class="hit" href="#team/${x.person}">${A.face(x.name, "t", x.icon)}<span class="mid"><b>${esc(x.name)}</b><small>${esc(x.line)}</small><small class="one sub">${esc(x.hint)}, joined ${ago(x.joined)}</small></span><span class="go" aria-hidden="true">›</span></a></li>`).join("")) : "<p>No account like that.</p>"; found = r; } catch (y) { toast(C.say(y)); } }, 300); };
+        $("[data-q]").oninput = (e) => { clearTimeout(wait); const q = e.target.value.trim(); wait = setTimeout(async () => { const n = ++run, box = $("[data-found]"); if (!box) return; if (q.length < 3) { box.innerHTML = ""; return; } try { const r = await C.teamFind(q); if (n !== run || !box.isConnected) return; box.innerHTML = r.length ? ul(r.map((x) => `<li><a class="hit" href="#team/${x.person}">${A.face(x.name, "t", x.icon)}<span class="mid"><b>${esc(x.name)}</b><small>${esc(x.line)}</small><small class="one sub">${esc(x.hint)}, joined ${ago(x.joined)}</small></span><span class="go" aria-hidden="true">›</span></a></li>`).join("")) : "<p>No account like that.</p>"; found = r; } catch (y) { toast(C.say(y)); } }, 300); };
         for (const b of app.querySelectorAll("[data-un]")) b.onclick = async () => { b.disabled = true; try { await C.teamUninvite(b.dataset.un); S.team(); } catch (e) { b.disabled = false; toast(C.say(e)); } };
-        onForm((v) => { C.teamInvite(v.mail, v.title, Object.keys(A.POWERS)).then(() => { toast("Invited. Tell them to log in with Google."); S.team(); }).catch((e) => { $(".err").textContent = C.say(e); }); return ""; });
+        onForm((v, wrong) => { C.teamInvite(v.mail, v.title, Object.keys(A.POWERS)).then(() => { toast("Invited. Tell them to log in with Google."); S.team(); }).catch((e) => { wrong(C.say(e)); }); return ""; });
       }, S.team);
     };
     let found = [];
@@ -5818,7 +5818,7 @@ window.CAMPUS_SERVICES = (() => {
       load("Team", "#team", () => Promise.all([A.teamMe(), C.teamList()]), ([m, l]) => {
         const t = l.find((x) => x.person === id), x = t || found.find((y) => y.person === id); if (!m.owner || !x || (t && t.owner)) { location.replace("#team"); return; }
         page(x.name, `<div class="person">${A.face(x.name, "t", x.icon)}<p>${esc(x.line || "")}${x.hint ? "<br>" + esc(x.hint) : ""}</p></div>${t ? "" : '<div class="note"><b>Is it really them?</b> Names can be the same. Check the address with them first.</div>'}<form><label>Role<input name="title" maxlength="60" autocomplete="off" value="${esc(t ? t.title : "")}" placeholder="Chief Strategy Officer"></label><h2>May do</h2>${boxes(t ? t.powers : Object.keys(A.POWERS))}<p class="dim">Everybody on the team sees the dashboard. Nobody on the team sees the ID cards of women; the woman who looks after their hostel does.</p><p class="err" role="alert"></p><button class="btn main">${t ? "Save" : "Add to the team"}</button></form>${t ? '<button class="btn stop" data-del>Delete</button>' : ""}`, "#team");
-        onForm((v) => { const b = $("form .main"); b.disabled = true; C.teamSet(id, v.title, picked($("form"))).then(() => { toast("Saved"); location.hash = "#team"; }).catch((e) => { b.disabled = false; $(".err").textContent = C.say(e); }); return ""; });
+        onForm((v, wrong) => { const b = $("form .main"); b.disabled = true; C.teamSet(id, v.title, picked($("form"))).then(() => { toast("Saved"); location.hash = "#team"; }).catch((e) => { b.disabled = false; wrong(C.say(e)); }); return ""; });
         const d = $("[data-del]"); if (d) { d.textContent = "Take out of the team"; d.onclick = async () => { if (!d.dataset.sure) { d.dataset.sure = 1; d.textContent = "Tap again to take out"; return; } d.disabled = true; try { await C.teamDrop(id); location.hash = "#team"; } catch (e) { d.disabled = false; toast(C.say(e)); } }; }
       }, () => S["team/id"](id));
     };
@@ -6310,7 +6310,8 @@ window.CAMPUS_SERVICES = (() => {
   }
   const placeField = (p) => `<label>Where<button type="button" class="btn" data-where style="width:100%;justify-content:flex-start;margin-top:5px;min-height:52px">${esc(p ? p.name || "Chosen on the map" : "Choose on the map")}</button></label>`;
   const bindPlace = (state) => { $("[data-where]").onclick = async (e) => { const b = e.currentTarget, p = await openMap({ at: state.place }); if (p) { state.place = p; b.textContent = p.name; } }; };
-  const onForm = (fn) => { $("form").onsubmit = (e) => { e.preventDefault(); const err = $(".err"), msg = fn(Object.fromEntries(new FormData(e.target))); if (msg) { err.textContent = msg; err.scrollIntoView({ block: "center" }); } }; };
+  // `wrong` is for an answer that comes later, when the person may be on another screen: then it is said at the bottom.
+  const onForm = (fn) => { $("form").onsubmit = (e) => { e.preventDefault(); const err = $(".err"), wrong = (t) => { if (err && err.isConnected) err.textContent = t; else if (t) toast(t); }, msg = fn(Object.fromEntries(new FormData(e.target)), wrong); if (msg) { err.textContent = msg; err.scrollIntoView({ block: "center" }); } }; };
   const exportBar = (list) => (db.all(list).length ? `<div class="acts noprint"><button class="btn" data-map>Show on the map</button><button class="btn" data-csv>Excel (CSV)</button>${list === "meals" || list === "dues" ? "" : '<button class="btn" data-geo>Map file (GeoJSON)</button>'}</div>` : "");
   const bindExport = (list, name, cols, old = () => false) => {
     const all = db.all(list), m = $("[data-map]"), c = $("[data-csv]"), g = $("[data-geo]");
