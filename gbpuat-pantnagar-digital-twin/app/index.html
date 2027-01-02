@@ -16,7 +16,7 @@
   "use strict";
   const A = (window.CampusApp = window.CampusApp || {});
   // Filled in by tools/app_site.mjs, which puts all files into one page: the version, and the line on which each file begins.
-  const VERSION = "3768e3df34ad", FILES = "crash.js:11,phone-size.js:110,qrcode.min.js:708,radarGeo.js:715,lightMap.js:862,rides.js:1007,logic.js:1245,groups.js:1409,ask.js:1480,who.js:1508,art.js:1622,icons.js:1718,heritage.js:1752,sky.js:1812,weather.js:1853,fx.js:2050,find.js:2073,market.js:2148,outlines.js:2182,study.js:2202,guides.js:2317,studio.js:2322,learn.js:2438,quiz.js:2591,syllabus.js:2789,mindmap.js:2886,barcode.js:2931,reader.js:2997,exams.js:3116,services.js:3120,cloud.js:3180,entry.js:3510,cloudui.js:3628,people.js:3939,surveys.js:4107,wanted.js:4202,talk.js:4295,cases.js:4514,gym.js:4584,player.js:4749,hub.js:4762,chat.js:4881,film.js:5103,safety.js:5138,shops.js:5193,usage.js:5459,ids.js:5499,rideowner.js:5686,team.js:5743,watch.js:5872,surprise-art.js:5964,surprise.js:6113,spread.js:6141,app.js:6249", KEY = "pantnagar-app:v1:crash", A_DAY = 10, CUT = "[...]";
+  const VERSION = "e0c247ad96a0", FILES = "crash.js:11,phone-size.js:110,qrcode.min.js:708,radarGeo.js:715,lightMap.js:862,rides.js:1007,logic.js:1245,groups.js:1436,ask.js:1507,who.js:1535,art.js:1649,icons.js:1745,heritage.js:1779,sky.js:1839,weather.js:1880,fx.js:2077,find.js:2100,market.js:2176,outlines.js:2210,study.js:2230,guides.js:2345,studio.js:2350,learn.js:2466,quiz.js:2622,syllabus.js:2820,mindmap.js:2917,barcode.js:2962,reader.js:3028,exams.js:3147,services.js:3151,cloud.js:3211,entry.js:3543,cloudui.js:3661,people.js:3972,surveys.js:4140,wanted.js:4235,talk.js:4328,cases.js:4547,gym.js:4619,player.js:4784,hub.js:4797,chat.js:4916,film.js:5138,safety.js:5173,shops.js:5228,usage.js:5494,ids.js:5534,rideowner.js:5721,team.js:5778,watch.js:5907,surprise-art.js:5999,surprise.js:6148,spread.js:6176,app.js:6284", KEY = "pantnagar-app:v1:crash", A_DAY = 10, CUT = "[...]";
   A.version = /^[0-9a-f]{12}$/.test(VERSION) ? VERSION : "dev";
   const str = (f) => { try { const v = f(); return typeof v === "string" ? v : ""; } catch { return ""; } };
 
@@ -1389,8 +1389,35 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
   A.isChrome = (ua) => /Chrome\/\d/.test(ua) && !/; wv\)|FBAN|FBAV|Instagram|WhatsApp|Line\/|SamsungBrowser|EdgA?\/|OPR\/|OPX\/|OPT\/|UCBrowser|UBrowser|MiuiBrowser|VivoBrowser|HeyTapBrowser|OppoBrowser|RealmeBrowser|HuaweiBrowser|DuckDuckGo|YaBrowser|Vivaldi|Kiwi|PHX\/|Puffin|Brave|Whale|Silk\//i.test(ua);
   // A screen of this app, as written after the # of its address.
   // Only these groups are shown: hostels, classes (for alumni the class of their year) and one for the gym. The others are kept in the database, hidden.
+  // The groups for teachers, retired teachers and staff open when enough confirmed people are in them, so that nobody walks into an empty room.
   A.GYM_GROUP = "6e7a0000-0000-4000-8000-000000000001";
-  A.keepGroup = (g) => ["hostel", "class", "batch"].includes(g.space_kind || g.kind) || String(g.id || g.key || "").replace(/^g\./, "") === A.GYM_GROUP;
+  A.ROOM_FROM = 10;
+  A.COLLEAGUES = { teacher: "teachers", retired: "retired teachers", staff: "people from the staff" };   // who has a group of colleagues, and who is counted for it
+  A.isRoom = (g) => ["teachers", "retired", "staff"].includes(g.space_kind || g.kind);
+  A.keepGroup = (g) => ["hostel", "class", "batch"].includes(g.space_kind || g.kind) || (A.isRoom(g) && +g.people >= A.ROOM_FROM) || String(g.id || g.key || "").replace(/^g\./, "") === A.GYM_GROUP;
+  A.roomLine = (role, confirmed) => (A.COLLEAGUES[role] ? `The ${role === "staff" ? "staff" : A.COLLEAGUES[role] + "'"} group opens when ${A.ROOM_FROM} ${A.COLLEAGUES[role]} are confirmed.${confirmed ? "" : " Somebody from the team confirms you first."}` : "");
+  // Home for people who are not students: what they come for stands first. Students, and people who have not said who they are, see the usual Home.
+  // rows: [address, title, one line, "sure" = only after this person is confirmed, the section that lends its icon]; apps: [section, its name here].
+  const HELP = ["cases", "Help a student", "Answer a question, or give a real problem to work on", "", "asks"];
+  A.HOMES = {
+    teacher: {
+      rows: [["waiting", "Confirm colleagues", "Teachers and staff of your college who have joined", "sure"], ["learn/check", "Check a study guide", "They are written with AI. Your name tells students that it is right"], HELP],
+      apps: [["exams", "Exams"], ["learn", "Guides"], ["colleges", "Colleges"], ["library", "Library"], ["papers", "Forms"], ["study", "Calendar"], ["people", "People"], ["help", "Help"]],
+    },
+    retired: {
+      rows: [HELP, ["talk/new", "Tell a story", "From your years at Pantnagar"]],
+      apps: [["colleges", "Colleges"], ["people", "People"], ["photos", "Photos"], ["library", "Library"], ["learn", "Guides"], ["hostels", "Hostels"], ["papers", "Forms"], ["help", "Help"]],
+    },
+    alumni: {
+      rows: [HELP, ["groups", "Your batch", "People of your college and your year"], ["talk/new", "Share a memory", "A story or a photo from your years here"]],
+      apps: [["people", "People"], ["photos", "Photos"], ["colleges", "Colleges"], ["papers", "Certificates"], ["library", "Library"], ["learn", "Study"], ["hostels", "Hostels"], ["help", "Help"]],
+    },
+    staff: {
+      rows: [["news", "Notices", "News for everybody on campus"], ["papers", "Certificates and forms", "The pages that students ask about"], ["help", "Phone numbers", "Offices, hospital, security, wardens"]],
+      apps: [["colleges", "Colleges"], ["hostels", "Hostels"], ["fees", "Fees"], ["exams", "Exams"], ["study", "Calendar"], ["library", "Library"], ["people", "People"], ["photos", "Photos"]],
+    },
+  };
+  A.homeRows = (p) => { const h = p && A.HOMES[p.role]; return h ? h.rows.filter((r) => r[3] !== "sure" || p.confirmed) : []; };
   // Installing and alerts are asked for at the moment they help, each with its own reason. Only what the app really does is promised:
   // the phone is told about messages, posts in a group and notices; nothing tells it that an order is ready.
   A.MOMENTS = {
@@ -1575,7 +1602,7 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
     return { profile: p };
   };
   // Saying yes to the terms and the privacy policy. The version is the later "Last changed" of the two pages. A new one asks everybody once more.
-  A.TERMS = "2027-01-02";
+  A.TERMS = "2027-01-03";
   A.badAgree = (x) => (!x.terms ? "Tick the box if you agree. सहमत हैं तो बॉक्स पर टिक करें।" : "");
   // Older accounts said only a year; it tells who most of them are.
   A.guessRole = (p) => (p.role || (p.year === "Teacher" ? "teacher" : p.year === "Staff" ? "staff" : p.year ? "student" : ""));
@@ -2079,6 +2106,7 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
     ["Exam dates", "Find yours by course code", "#exams", "exams", "exam date sheet schedule time table datesheet pariksha परीक्षा final"],
     ["Study for exams", "Outlines, mind maps, flashcards", "#learn", "learn", "syllabus outline notes cards padhai पढ़ाई revise topics"],
     ["Give a course outline", "Photo, PDF or text. It helps your whole class", "#learn/give?k=outline", "learn", "syllabus outline upload share pdf photo padhai course contents"],
+    ["Check a study guide", "Approve a guide written with AI, or correct it", "#learn/check", "learn", "proofread check approve guide teacher professor correct mistake ai"],
     ["Give an old question paper", "Mid term, end term or pre-final papers", "#learn/give?k=paper", "learn", "previous year paper pyq question paper old pre-final prefinal mid term end term quiz upload"],
     ["Food Technology: complete guides", "Reading, daily plan, cards and tests", "#learn/class?k=food", "learn", "food tech technology afst guide notes exam study"],
     ["Tuk-tuk", "Rides on the campus", "../tuktuk/#student", "tuk", "auto rickshaw toto e-rickshaw ride टुक driver"],
@@ -2564,7 +2592,10 @@ window.CAMPUS_GUIDES = {"AACN306":{"source":"From the printed course outline, De
       if (C && C.session) C.checks(code).then((v) => { const w = box.querySelector("[data-who]"); if (v && w) w.innerHTML = (v.ok.length ? ul(v.ok.map(named).join("")) : '<p class="dim">Nobody has approved it yet.</p>') + (v.changes ? `<p class="dim">${v.changes} ${v.changes === 1 ? "person has" : "people have"} suggested changes.</p>` : ""); }).catch(() => {});
     };
     S["learn/check"] = (_, q) => {
-      const code = q.get("c"), ex = examOf(code), as = q.get("as"); if (!ex || !A.GUIDES[code]) { S.learn(); return; }
+      const code = q.get("c"), ex = code && examOf(code), as = q.get("as");
+      // Without a course: all guides, to choose one. From Home, for teachers.
+      if (!code) { const me = C && C.session && C.profile && C.profile.role === "teacher" ? "&as=teacher" : ""; page("Check a study guide", `<p>These guides were written with AI. Choose a course you know. Approve it, or say what should change.</p>${ul(Object.keys(A.GUIDES).map((c) => [c, examOf(c)]).filter((x) => x[1]).sort((a, b) => (a[1][1] < b[1][1] ? -1 : 1)).map(([c, e]) => `<li><a href="#learn/check?c=${enc(c)}${me}"><span class="mid"><b>${esc(e[1])}</b><small>${esc(c)}</small></span><span aria-hidden="true">›</span></a></li>`).join(""))}`, "#learn"); return; }
+      if (!ex || !A.GUIDES[code]) { S.learn(); return; }
       if (!C || !C.session) { page("Proofread", '<p>Log in first, so that we know who checked it.</p><a class="btn main" href="#signin">Log in</a>', home(code)); return; }
       const url = (r) => `#learn/check?c=${enc(code)}&as=${r}`;
       page("Proofread", `<p><b>${esc(ex[1])}</b></p><p>This was written by AI. We want any teacher or student of this course to proofread it.</p>
@@ -3371,7 +3402,9 @@ window.CAMPUS_SERVICES = (() => {
   // Every conversation goes through the same functions (supabase/migrations/20261226_chat.sql). `k` names it: p.<person>, <offer>.<buyer> or g.<group>.
   C.config = config;
   const chat = (name, body = {}) => call("/rest/v1/rpc/chat_" + name, { method: "POST", body });
-  C.chatList = async () => ((await chat("list")) || []).filter((x) => x.kind !== "g" || A.keepGroup({ space_kind: x.space_kind, key: x.key })); C.chatOpen = (k, looking = true, before = null, old = "") => chat("open", { k, looking, before, old }); C.chatSend = (k, words, reply_to, pic, once) => chat("send", { k, words, reply_to: reply_to || null, pic: pic || "", once });
+  // How many people are in each of my groups, as last heard: the list of conversations does not say it, and some groups open only from a number on (A.keepGroup).
+  const sizes = {}, sized = (x) => A.keepGroup({ space_kind: x.space_kind, key: x.key, people: sizes[String(x.key || "").replace(/^g\./, "")] });
+  C.chatList = async () => { const l = (await chat("list")) || []; if (l.some((x) => x.kind === "g" && A.isRoom(x))) await C.spaces().catch(() => {}); return l.filter((x) => x.kind !== "g" || sized(x)); }; C.chatOpen = (k, looking = true, before = null, old = "") => chat("open", { k, looking, before, old }); C.chatSend = (k, words, reply_to, pic, once) => chat("send", { k, words, reply_to: reply_to || null, pic: pic || "", once });
   C.chatEdit = (k, msg, words) => chat("edit", { k, msg, words }); C.chatUndo = (k, msg) => chat("undo", { k, msg }); C.chatReact = (k, msg, face) => chat("react", { k, msg, face }); C.chatInfo = (k, msg) => chat("info", { k, msg });
   C.chatMuted = (k) => chat("muted", { k }); C.chatMute = (k, yes) => chat("mute", { k, yes }); C.chatPrefs = (show_ticks = null, show_here = null) => chat("prefs", { show_ticks, show_here });
   C.reportPerson = (other, reason, words, block) => rpcs("person_report", { other, reason, words, block }); C.reportsList = () => rpcs("reports_list"); C.reportClose = (report, block) => rpcs("report_close", { report, block });
@@ -3380,7 +3413,7 @@ window.CAMPUS_SERVICES = (() => {
 
   // --- Groups: who is in them is worked out in the database from what a person said about themselves ---
   C.rooms = () => !!(C.profile && "role" in C.profile);   // false until the database has groups
-  C.spaces = async () => ((await call("/rest/v1/rpc/my_spaces", { method: "POST", body: {} })) || []).filter(A.keepGroup);
+  C.spaces = async () => { const l = (await call("/rest/v1/rpc/my_spaces", { method: "POST", body: {} })) || []; for (const g of l) sizes[g.id] = g.people; return l.filter(A.keepGroup); };
   C.dropPost = (id) => call("/rest/v1/posts?id=eq." + id, { method: "DELETE" });
   C.reportPost = async (id) => { try { await call("/rest/v1/post_reports", { method: "POST", body: { post: id } }); } catch (e) { if (e.code !== "23505") throw e; } };
   C.people = (id) => call("/rest/v1/rpc/space_people", { method: "POST", body: { s: id } });
@@ -3765,7 +3798,7 @@ window.CAMPUS_SERVICES = (() => {
       const driver = p.year === DRIVER, role = driver ? "" : draft.role || A.guessRole(p) || ways.v.role || "";
       const done = !first && !edit && (driver || !C.rooms() || (p.role && p.listed));
       const mail = `<p class="dim">${esc(A.showId(C.session.email))}${p.university_email ? ' · <span class="tag g">University email</span>' : ""}</p>`;
-      page(first ? "Who are you?" : edit ? "Change my answers" : "My account", done ? `<div class="person"><a href="#me/icon" aria-label="Change my picture">${A.face(p.name, "t", p.icon)}</a><h2>${esc(p.name)}</h2>${A.mail(C.uid())}<p>${esc(A.meLine(p))}</p>${driver ? "" : `<p>${{ public: "Public", private: "Private" }[p.seen_as] || "Public or private: not chosen yet"}</p>`}</div><div class="acts">${driver ? "" : `<a class="btn" href="#person/${C.uid()}">See my page</a><a class="btn" href="#me/profile">Skills and links</a>`}<a class="btn" href="#me/icon">Picture</a>${p.role === "student" ? '<a class="btn" href="#id">Student ID and hostel</a>' : ""}<a class="btn" href="#me/edit">Change my answers</a></div>${mail}${tail(p, driver)}` : `${mail}${driver ? "" : role ? `<div class="acts"><span class="btn">${A.ROLES[role][0]}</span><button class="plain" data-swap>Not me, change</button></div>` : roles("")}${driver || role ? `<form><label>Your name<input name="name" maxlength="60" required autocomplete="name" value="${esc(draft.name || p.name)}"></label>${driver ? "" : ask(role, p) + `<p class="dim">${SEEN}${A.needsConfirm(role) && !p.confirmed ? ` The ${role === "staff" ? "staff" : role === "retired" ? "retired teachers'" : "teachers'"} group opens after somebody confirms you.` : ""}</p>`}<p class="err" role="alert"></p><button class="btn main">${first ? "Start" : "Save"}</button></form>` : ""}${first || edit ? "" : tail(p, driver)}`, first ? "" : edit ? "#me" : "#home"); A.install.bind();
+      page(first ? "Who are you?" : edit ? "Change my answers" : "My account", done ? `<div class="person"><a href="#me/icon" aria-label="Change my picture">${A.face(p.name, "t", p.icon)}</a><h2>${esc(p.name)}</h2>${A.mail(C.uid())}<p>${esc(A.meLine(p))}</p>${driver ? "" : `<p>${{ public: "Public", private: "Private" }[p.seen_as] || "Public or private: not chosen yet"}</p>`}</div><div class="acts">${driver ? "" : `<a class="btn" href="#person/${C.uid()}">See my page</a><a class="btn" href="#me/profile">Skills and links</a>`}<a class="btn" href="#me/icon">Picture</a>${p.role === "student" ? '<a class="btn" href="#id">Student ID and hostel</a>' : ""}<a class="btn" href="#me/edit">Change my answers</a></div>${mail}${tail(p, driver)}` : `${mail}${driver ? "" : role ? `<div class="acts"><span class="btn">${A.ROLES[role][0]}</span><button class="plain" data-swap>Not me, change</button></div>` : roles("")}${driver || role ? `<form><label>Your name<input name="name" maxlength="60" required autocomplete="name" value="${esc(draft.name || p.name)}"></label>${driver ? "" : ask(role, p) + `<p class="dim">${SEEN}${A.needsConfirm(role) && !p.confirmed ? " " + A.roomLine(role, false) : ""}</p>`}<p class="err" role="alert"></p><button class="btn main">${first ? "Start" : "Save"}</button></form>` : ""}${first || edit ? "" : tail(p, driver)}`, first ? "" : edit ? "#me" : "#home"); A.install.bind();
       const keepName = () => { const n = $("[name=name]"); if (n) draft.name = n.value; }, swap = $("[data-swap]");
       if (swap) swap.onclick = () => { keepName(); swap.parentElement.outerHTML = roles(role); $("form").hidden = true; bindRoles(); };
       const bindRoles = () => { for (const b of app.querySelectorAll("[data-role]")) b.onclick = () => { draft.role = b.dataset.role; S.me(mode); }; };
@@ -4561,19 +4594,21 @@ window.CAMPUS_SERVICES = (() => {
   A.seniorStrip = () => `<a class="duo senior" href="#cases">${A.basket()}<span><b>Ask a senior</b><small>One question can become real work</small></span></a>`;
   A.caseScreens = ({ S, page, esc }) => {
     const live = () => A.cloud.on && A.cloud.session && A.cloud.profile && A.cloud.profile.ready;
+    // Alumni and teachers are asked to help; everybody else may ask.
+    const helps = () => ["alumni", "teacher", "retired"].includes(A.cloud.profile.role);
     S.cases = () => {
       if (!live()) { location.replace("#home"); return; }
-      const alum = A.cloud.profile.role === "alumni";
-      page("Ask a senior", `${A.basket(true)}<p>${alum ? "Give students a real problem from your lab or your work, or answer one of theirs." : "Stuck on something? Seniors who studied here and teachers can answer you."}</p><a class="btn main" href="#talk/new?ask">${alum ? "Give a problem" : "Ask your question"}</a>${A.caseCard()}<h2>From alumni</h2><div data-alumni aria-live="polite"><p class="dim">Loading…</p></div>${A.treeLine()}`);
+      const helper = helps();
+      page(helper ? "Help a student" : "Ask a senior", `${A.basket(true)}<p>${helper ? "Give students a real problem from your lab or your work, or answer one of theirs." : "Stuck on something? Seniors who studied here and teachers can answer you."}</p><a class="btn main" href="#talk/new?ask">${helper ? "Give a problem" : "Ask your question"}</a>${helper ? '<a class="btn wide" href="#talk">See what students write</a>' : ""}${A.caseCard()}<h2>From alumni</h2><div data-alumni aria-live="polite"><p class="dim">Loading…</p></div>${A.treeLine()}`);
       A.fromAlumni(document.querySelector("[data-alumni]"));
     };
     S["cases/id"] = (id) => {
       const c = A.CASES.find((x) => x.id === id); if (!live() || !c) { location.replace(live() ? "#cases" : "#home"); return; }
       const link = ([t, s, u]) => `<a class="tw-link case-link" href="${esc(u)}"${/^https/.test(u) ? ' target="_blank" rel="noopener"' : ""}><span><b>${esc(t)}</b><small>${esc(s)}</small></span><span aria-hidden="true">${/^https/.test(u) ? "↗" : "›"}</span></a>`;
       const say = ([[name, line, col], words, end]) => `<article class="tw"><span class="tw-face">${A.face(name, col, "")}</span><div><p class="tw-who"><b>${esc(name)}</b>${/^Alumni/.test(line) ? ' <span class="tag">Alumni</span>' : ""}</p><p class="tw-line">${esc(line.replace(/^Alumni, now /, "Now "))}</p><p class="tw-text">${esc(words)}</p>${end ? c.end.links.map(link).join("") : ""}</div></article>`;
-      const other = A.CASES.find((x) => x.id !== id), alum = A.cloud.profile.role === "alumni";
+      const other = A.CASES.find((x) => x.id !== id), helper = helps();
       page(c.kind, `<p class="note case-note"><b>Demo.</b> This conversation is written to show how it can go. ${esc(c.end.real)}</p><h2 class="case-h">${esc(c.title).replace(/tuk-tuk/g, "<span class=\"nw\">$&</span>")}</h2><ol class="case">${c.steps.map(([h, says]) => `<li><h3>${esc(h)}</h3>${says.map(say).join("")}</li>`).join("")}</ol>
-        <h2>${alum ? "What is stuck where you are?" : "What are you stuck on?"}</h2><p>${alum ? "Give students a real problem from your lab or your work. Or answer one of theirs." : "Ask it the same way. One clear question is enough. Seniors and teachers can answer under it."}</p><a class="btn main" href="#talk/new?ask">${alum ? "Give a problem" : "Ask your question"}</a>
+        <h2>${helper ? "What is stuck where you are?" : "What are you stuck on?"}</h2><p>${helper ? "Give students a real problem from your lab or your work. Or answer one of theirs." : "Ask it the same way. One clear question is enough. Seniors and teachers can answer under it."}</p><a class="btn main" href="#talk/new?ask">${helper ? "Give a problem" : "Ask your question"}</a>
         <a class="next" href="#cases/${other.id}"><span><b>${esc(other.title)}</b><small>${other.kind} · Demo</small></span></a>${A.treeLine(id)}`, "#cases");
     };
   };
@@ -4832,9 +4867,9 @@ window.CAMPUS_SERVICES = (() => {
       let mine = [], open = [], card = null;
       // Three kinds only: the hostel (with the student ID), the class (by itself), and the gym.
       const draw = () => {
-        const box = $("[data-mine]"), hostel = open.find((g) => g.kind === "hostel" && (g.joined || g.asked)), of = (f) => ul(mine.filter(f).map(A.groupRow).join("")), rest = mine.filter((g) => g.kind !== "hostel" && g.id !== A.GYM_GROUP), gym = open.find((g) => g.id === A.GYM_GROUP), inGym = mine.some((g) => g.id === A.GYM_GROUP);
+        const box = $("[data-mine]"), hostel = open.find((g) => g.kind === "hostel" && (g.joined || g.asked)), of = (f) => ul(mine.filter(f).map(A.groupRow).join("")), rest = mine.filter((g) => g.kind !== "hostel" && g.id !== A.GYM_GROUP), gym = open.find((g) => g.id === A.GYM_GROUP), inGym = mine.some((g) => g.id === A.GYM_GROUP), room = rest.filter(A.isRoom), klass = rest.filter((g) => !A.isRoom(g));
         const home = mine.some((g) => g.kind === "hostel") ? of((g) => g.kind === "hostel") : p.role !== "student" ? "" : hostel || (card && card.state === "waiting") ? `<div class="note"><b>${esc(card && card.hostel_name || hostel.name)}</b> opens after your student ID is checked.</div>` : `<a class="nudge" href="#id"><i>${icon("house")}</i><span><b>${card && card.state === "no" ? "Send your student ID again" : "Add your student ID"}</b><small>${card && card.state === "no" ? esc(card.why || "It did not match") : "Needed once, and your hostel group opens"}</small></span></a>`;
-        box.innerHTML = `${home ? `<h2 class="tight">Hostel</h2>${home}` : ""}${rest.length ? `<h2>Class</h2>${ul(rest.map(A.groupRow).join(""))}` : ""}${gym || inGym ? `<h2>Gym</h2>${inGym ? of((g) => g.id === A.GYM_GROUP) : list([gym])}` : ""}`;
+        box.innerHTML = `${home ? `<h2 class="tight">Hostel</h2>${home}` : ""}${klass.length ? `<h2>${p.role === "alumni" ? "Your batch" : "Class"}</h2>${ul(klass.map(A.groupRow).join(""))}` : ""}${room.length ? `<h2>Colleagues</h2>${ul(room.map(A.groupRow).join(""))}` : A.COLLEAGUES[p.role] ? `<div class="note">${A.roomLine(p.role, true)}</div>` : ""}${gym || inGym ? `<h2>Gym</h2>${inGym ? of((g) => g.id === A.GYM_GROUP) : list([gym])}` : ""}`;
         bindJoin(box);
       };
       const pull = async () => { try { const [a, b, i] = await Promise.all([C.spaces(), C.openGroups(), A.idState().catch(() => null)]); if (here() !== at) return; mine = A.groupOrder(a); open = b; card = i; draw(); } catch (e) { if (here() === at && !mine.length) failed($("[data-mine]"), e, pull); } };
@@ -6365,17 +6400,20 @@ window.CAMPUS_SERVICES = (() => {
     const alt = A.sun(+now).alt, me = A.cloud.profile || getMe(), name = me && me.name ? me.name.trim().split(/\s+/)[0].slice(0, 16) : "", still = S.home.seen; S.home.seen = true;
     const who = name || "Pantnagar", mood = A.mood(alt);
     const driver = me && me.year === "Driver", inn = A.cloud.session && !driver, tile = (k, t, href) => appIcon(k, t, href);
+    // Teachers, alumni and staff: what they come for, in place of a student's first things (A.HOMES in logic.js).
+    const own = (inn && me && A.HOMES[me.role]) || null, mine = own ? `<h2>For you</h2>${rows(A.homeRows(me).map(([h, t, s, , as]) => { const [c, i] = sec(as || h.split("/")[0]); return `<li><a class="hit" href="#${h}"><span class="found t-${c}">${icon(i)}</span><span><b>${t}</b><small>${s}</small></span></a></li>`; }))}` : "";
     app.innerHTML = `<header class="hm"><a class="hme" href="#me" aria-label="My account">${A.face(name || "P", "t", me && me.icon)}${inn && me && !me.icon ? `<i>${A.UI.plus}</i>` : ""}</a><h1 tabindex="-1"><span>${A.hello(now.getHours())}</span><b>${esc(who)}</b></h1><nav>${inn ? `<a class="ib" href="#chats" aria-label="Messages">${A.UI.chat}<span class="count" data-unread2 hidden></span></a>` : ""}<a class="ib" href="#news" aria-label="Notices">${glyph("bell")}</a></nav></header>
       <a class="ask-any" href="#find">${glyph("seek")}<span>Search everything</span></a>
       <section class="sky sunny ${mood}" style="--sky:${A.skyColours(alt).join()}">${A.sunrise(alt, still)}<i class="orb" aria-hidden="true" hidden></i><i class="wxfog"></i><i class="rain" hidden></i><a class="skytap" href="#sky" tabindex="-1" aria-hidden="true"></a><a class="wxl" href="#sky"><b data-wx>Weather</b><span>${now.toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" })}</span></a><p class="by">Poster by Teertha Sri Rathod. <a href="#next">Make yours</a></p></section>
       ${driver ? '<a class="btn main wide" href="#driver">ड्यूटी चालू करें / Go on duty</a>' : ""}
       ${next ? `<a class="next" href="#learn/${encodeURIComponent(next[0])}"><span class="num">${n || "!"}</span><span><b>${n ? (n === 1 ? "day to your exam" : "days to your exam") : "Exam today"}</b><small>${esc(next[1])}</small></span></a>` : ""}
+      ${mine}
       <nav class="pair" aria-label="Market and tuk-tuk"><a class="t-m" href="#market"><i>${icon("market")}</i><b>Market</b><small>Shops and prices</small></a>${web ? `<a class="t-b" href="${TUK}"><i>${icon("tuk")}</i><b>Tuk-tuk</b><small>Rides on the campus</small></a>` : ""}</nav>
       <div data-survey></div><div data-push></div><div data-asks></div>
       <div data-fresh></div><div data-wants></div>
       <div data-talk></div><div data-people></div><div data-put></div>
-      <nav class="apps" aria-label="Sections">${EX ? tile("exams", "Exams") : ""}${tile("learn", "Study")}${tile("fees", "Fees")}${tile("hostels", "Hostels")}${tile("gym", "Gym")}${tile("colleges", "Colleges")}${tile("asks", "Ask")}${tile("help", "Help")}</nav>
-      ${driver ? "" : `<div class="duos">${A.gymCard()}${A.cloud.session ? A.seniorStrip() : ""}</div>`}
+      <nav class="apps" aria-label="Sections">${own ? own.apps.filter(([k]) => k !== "exams" || EX).map(([k, t]) => tile(k, t)).join("") : `${EX ? tile("exams", "Exams") : ""}${tile("learn", "Study")}${tile("fees", "Fees")}${tile("hostels", "Hostels")}${tile("gym", "Gym")}${tile("colleges", "Colleges")}${tile("asks", "Ask")}${tile("help", "Help")}`}</nav>
+      ${driver ? "" : `<div class="duos">${A.gymCard()}${A.cloud.session && !own ? A.seniorStrip() : ""}</div>`}
       <a class="film" href="#campus"><b>Campus in 3D</b><small>Fly over Pantnagar</small></a>
       ${oldCard()}
       <div data-count></div>
