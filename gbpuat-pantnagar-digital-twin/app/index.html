@@ -16,7 +16,7 @@
   "use strict";
   const A = (window.CampusApp = window.CampusApp || {});
   // Filled in by tools/app_site.mjs, which puts all files into one page: the version, and the line on which each file begins.
-  const VERSION = "4b7790f20c6a", FILES = "crash.js:11,phone-size.js:110,qrcode.min.js:708,radarGeo.js:715,lightMap.js:862,rides.js:1007,logic.js:1246,groups.js:1437,ask.js:1508,who.js:1536,art.js:1650,icons.js:1746,heritage.js:1780,sky.js:1840,weather.js:1881,fx.js:2078,find.js:2101,market.js:2177,outlines.js:2211,study.js:2231,guides.js:2346,studio.js:2351,learn.js:2467,quiz.js:2623,syllabus.js:2821,mindmap.js:2918,barcode.js:2963,reader.js:3029,exams.js:3148,services.js:3152,cloud.js:3212,entry.js:3544,cloudui.js:3662,people.js:3973,surveys.js:4141,wanted.js:4236,talk.js:4329,cases.js:4548,gym.js:4620,player.js:4785,hub.js:4798,chat.js:4917,film.js:5139,safety.js:5174,shops.js:5229,usage.js:5495,ids.js:5535,rideowner.js:5731,team.js:5788,watch.js:5917,surprise-art.js:6009,surprise.js:6158,spread.js:6186,app.js:6305", KEY = "pantnagar-app:v1:crash", A_DAY = 10, CUT = "[...]";
+  const VERSION = "003e7b5b1a9d", FILES = "crash.js:11,phone-size.js:114,qrcode.min.js:712,radarGeo.js:719,lightMap.js:866,rides.js:1011,logic.js:1250,groups.js:1441,ask.js:1512,who.js:1540,art.js:1654,icons.js:1750,heritage.js:1784,sky.js:1844,weather.js:1885,fx.js:2082,find.js:2105,market.js:2181,outlines.js:2215,study.js:2235,guides.js:2350,studio.js:2355,learn.js:2471,quiz.js:2627,syllabus.js:2825,mindmap.js:2922,barcode.js:2967,reader.js:3033,exams.js:3152,services.js:3156,cloud.js:3216,entry.js:3548,cloudui.js:3666,people.js:3977,surveys.js:4145,wanted.js:4240,talk.js:4333,cases.js:4552,gym.js:4624,player.js:4789,hub.js:4802,chat.js:4921,film.js:5143,safety.js:5178,shops.js:5233,usage.js:5499,ids.js:5539,rideowner.js:5735,team.js:5792,watch.js:5921,surprise-art.js:6013,surprise.js:6162,spread.js:6190,app.js:6309", KEY = "pantnagar-app:v1:crash", A_DAY = 10, CUT = "[...]";
   A.version = /^[0-9a-f]{12}$/.test(VERSION) ? VERSION : "dev";
   const str = (f) => { try { const v = f(); return typeof v === "string" ? v : ""; } catch { return ""; } };
 
@@ -68,6 +68,9 @@
     return b + ", " + os;
   };
   // Not a broken screen: no internet (iPhones have their own sentences for it), a video that was stopped, a refused permission, and code that is not ours and tells us nothing.
+  // Browsers on iPhones (Chrome, Firefox, Brave) put their own code into every page; its errors name these, and look as if they stood on our first line.
+  const FOREIGN = /\b(?:__gCrWeb|__firefox__|DarkReader|window\.ethereum)\b/;
+  A.crashForeign = (e, message, at) => FOREIGN.test(str(() => e.message) || String(message || "")) || (!!at && at.file === "index.html" && at.line <= 1);   // the first line of our page holds no code
   A.crashIgnore = (e, message) => !!(e && e.offline) || /^(?:AbortError|NotAllowedError|NetworkError)$/.test(str(() => e.name)) || /^(?:Uncaught )?(?:Script error\.?$|ResizeObserver loop|(?:TypeError: )?(?:Failed to fetch|Load failed|NetworkError when|Failed to update a ServiceWorker|The network connection was lost|The Internet connection appears to be offline|The request timed out|Could not connect to the server|A server with the specified hostname could not be found|cancelled\.?$))/i.test(str(() => e.message) || String(message || ""));
 
   // --- Noticing and sending -----------------------------------------------------------------------------------------
@@ -95,7 +98,8 @@
       if (!/^http/.test(location.protocol) || navigator.onLine === false || A.crashIgnore(e, message)) return;
       if (!url) { const f = A.crashFrame(str(() => e.stack)); url = f[0]; line = f[1]; }
       if (url && url.split("/").slice(0, 3).join("/") !== location.origin) return;   // an extension of the browser, or another site's code
-      const at = A.crashPlace(url, line, location.href, FILES), words = A.crashText(e, message, own()), key = [words, at.file, at.line].join("|");
+      const at = A.crashPlace(url, line, location.href, FILES); if (A.crashForeign(e, message, url && at)) return;
+      const words = A.crashText(e, message, own()), key = [words, at.file, at.line].join("|");
       const n = Math.max(sent, count()); if (!words || seen.has(key) || n >= A_DAY) return;
       seen.add(key); sent = n + 1; note(sent);
       send({ words, file_name: at.file, line_no: at.line, screen: A.crashScreen(location.hash, A.isScreen), app_version: A.version, browser: A.crashBrowser(navigator.userAgent) }).catch(() => {});
