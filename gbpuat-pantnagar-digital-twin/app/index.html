@@ -16,7 +16,7 @@
   "use strict";
   const A = (window.CampusApp = window.CampusApp || {});
   // Filled in by tools/app_site.mjs, which puts all files into one page: the version, and the line on which each file begins.
-  const VERSION = "9ca92d9624c7", FILES = "crash.js:11,phone-size.js:114,qrcode.min.js:714,radarGeo.js:721,lightMap.js:868,rides.js:1013,logic.js:1252,groups.js:1443,ask.js:1514,who.js:1542,art.js:1656,icons.js:1752,heritage.js:1786,sky.js:1846,weather.js:1887,fx.js:2084,find.js:2107,market.js:2183,outlines.js:2217,study.js:2237,guides.js:2352,studio.js:2357,learn.js:2473,quiz.js:2629,syllabus.js:2827,mindmap.js:2924,barcode.js:2969,reader.js:3035,exams.js:3154,services.js:3158,cloud.js:3218,entry.js:3550,cloudui.js:3668,people.js:3979,surveys.js:4147,wanted.js:4242,talk.js:4335,cases.js:4554,gym.js:4626,player.js:4791,hub.js:4804,chat.js:4923,film.js:5145,safety.js:5180,shops.js:5235,usage.js:5543,ids.js:5583,rideowner.js:5779,team.js:5836,watch.js:5965,surprise-art.js:6057,surprise.js:6206,spread.js:6234,app.js:6353", KEY = "pantnagar-app:v1:crash", A_DAY = 10, CUT = "[...]";
+  const VERSION = "99853e02bd8e", FILES = "crash.js:11,phone-size.js:114,qrcode.min.js:716,radarGeo.js:723,lightMap.js:870,rides.js:1015,logic.js:1254,groups.js:1445,ask.js:1516,who.js:1544,art.js:1658,icons.js:1754,heritage.js:1788,sky.js:1848,weather.js:1889,fx.js:2086,find.js:2109,market.js:2185,outlines.js:2219,study.js:2239,guides.js:2354,studio.js:2359,learn.js:2475,quiz.js:2631,syllabus.js:2829,mindmap.js:2926,barcode.js:2971,reader.js:3037,exams.js:3156,services.js:3160,cloud.js:3220,entry.js:3564,cloudui.js:3682,people.js:3993,surveys.js:4161,wanted.js:4256,talk.js:4349,cases.js:4568,gym.js:4640,player.js:4805,hub.js:4818,chat.js:4937,film.js:5159,safety.js:5194,shops.js:5249,usage.js:5557,ids.js:5597,rideowner.js:5801,team.js:5858,watch.js:5989,surprise-art.js:6081,surprise.js:6230,spread.js:6258,app.js:6377", KEY = "pantnagar-app:v1:crash", A_DAY = 10, CUT = "[...]";
   A.version = /^[0-9a-f]{12}$/.test(VERSION) ? VERSION : "dev";
   const str = (f) => { try { const v = f(); return typeof v === "string" ? v : ""; } catch { return ""; } };
 
@@ -702,6 +702,8 @@ main .btn.wide + .btn.wide { margin-top: 10px; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 22px 0 6px; } .pair a { display: grid; justify-items: center; align-content: center; gap: 2px; min-height: 168px; padding: 16px 10px; border-radius: 28px; background: var(--s); color: #fff; text-decoration: none; text-align: center; transition: transform .12s; } .pair a:only-child { grid-column: 1 / -1; } .pair a:active { transform: scale(.97); } .pair i { display: grid; place-items: center; width: 82px; height: 82px; color: #fff; } .pair i svg { width: 76px; height: 76px; } .pair b { font-size: 21px; line-height: 1.2; } .pair small { font-size: 14px; line-height: 1.25; }
 /* Shops: open or closed. The words say it; the dot only helps to find it. */
 .opn, .rows small.opn { display: flex; align-items: center; gap: 7px; font-weight: 600; } .opn::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: currentColor; } .opn-yes, .rows small.opn-yes { color: var(--go); } .opn-soon, .rows small.opn-soon { color: var(--warn); } .opn-no, .rows small.opn-no { color: var(--dim); } .opn-no::before { background: none; box-shadow: inset 0 0 0 2px currentColor; } [data-state] .opn { margin-top: 6px; font-size: 16px; }
+
+.cardpic { display: block; } .cardpic img { display: block; width: 100%; border-radius: 16px; }
 </style>
 </head>
 <body>
@@ -1609,7 +1611,7 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
     return { profile: p };
   };
   // Saying yes to the terms and the privacy policy. The version is the later "Last changed" of the two pages. A new one asks everybody once more.
-  A.TERMS = "2027-01-03";
+  A.TERMS = "2027-01-04";
   A.badAgree = (x) => (!x.terms ? "Tick the box if you agree. सहमत हैं तो बॉक्स पर टिक करें।" : "");
   // Older accounts said only a year; it tells who most of them are.
   A.guessRole = (p) => (p.role || (p.year === "Teacher" ? "teacher" : p.year === "Staff" ? "staff" : p.year ? "student" : ""));
@@ -3316,7 +3318,7 @@ window.CAMPUS_SERVICES = (() => {
     await tellYes();
     try { must(!(C.saidYes() && !said.kept && said.version >= A.TERMS) && !((await call("/rest/v1/rpc/my_agreement", { method: "POST", body: {} })) >= A.TERMS)); } catch { /* offline, or a database without this yet: nobody is kept out */ }
     // Has this student given the ID? Kept on the phone, so that it is asked at once next time. Not known (no internet): nobody is kept out.
-    if (C.mustId()) try { const m = ((await call("/rest/v1/rpc/id_mine", { method: "POST", body: {} })) || [])[0]; C.idGiven(!!m && m.state !== "no"); } catch { /* as it was */ }
+    if (C.mustId()) try { C.idGiven(await given(((await call("/rest/v1/rpc/id_mine", { method: "POST", body: {} })) || [])[0])); } catch { /* as it was */ }
     if (A.ageOnce && A.ageOnce() && !C.saidYes()) try { C.askAge = !(await call("/rest/v1/rpc/said_adult", { method: "POST", body: {} })); } catch { /* not known: nobody is asked */ }
   };
   // For people who already have an account: yes to today's terms. The age is asked by itself (A.AGE_ONCE in entry.js).
@@ -3346,7 +3348,7 @@ window.CAMPUS_SERVICES = (() => {
     const put = (b) => call(`/rest/v1/profiles?id=eq.${C.uid()}`, { method: "PATCH", headers: { Prefer: "return=representation" }, body: { ...b, ready: true } });
     let r; try { r = await put(v); } catch (e) { if (e.code !== "PGRST204") throw e; r = await put({ name: v.name, college: v.college, year: v.year }); } // the database does not have the newer columns yet
     C.profile = r[0]; C.left = null; write(WHO, C.profile);
-    if (C.mustId()) try { const m = (await C.idMine())[0]; C.idGiven(!!m && m.state !== "no"); } catch { /* asked when the app opens again */ }
+    if (C.mustId()) try { C.idGiven(await given((await C.idMine())[0])); } catch { /* asked when the app opens again */ }
   };
   C.signOut = async () => { await C.push.off().catch(() => {}); try { await call("/auth/v1/logout?scope=local", { method: "POST" }); } catch { /* gone anyway */ } C.forget(); };
   // Every file goes before the account does: afterwards nobody is left who may delete them. So a box that cannot be emptied stops it, and the person can try again.
@@ -3496,8 +3498,20 @@ window.CAMPUS_SERVICES = (() => {
     try { localStorage.removeItem("pantnagar-app:v1:card-gone"); const r = await rpcs("id_save", { ...v, card }); if (card) uncard(card); return r; } catch (e) { if (card) await call("/storage/v1/object/cards", { method: "DELETE", body: { prefixes: [card] } }).catch(() => {}); throw e; } };
   // Older cards of mine go when a new one is sent.
   const uncard = async (keep) => { try { const l = await call("/storage/v1/object/list/cards", { method: "POST", body: { prefix: C.uid(), limit: 100 } }), old = (l || []).map((f) => `${C.uid()}/${f.name}`).filter((x) => x !== keep); if (old.length) await call("/storage/v1/object/cards", { method: "DELETE", body: { prefixes: old } }); } catch { /* tried again with the next one */ } };
+  // The photo for the person who decides (20270109_card_photo.sql). A database without it yet asks for none.
+  const later = async (f) => { try { return !!(await f()); } catch (e) { if (e.status === 404) return false; throw e; } };
+  C.idPhotoGoes = (hostel, sex) => later(() => rpcs("id_photo_goes", { hostel, sex })); C.idPhotoMissing = () => later(() => rpcs("id_photo_missing"));
+  // Drawn again on the phone, which also takes out the place and time that a camera writes into a picture.
+  C.idPhoto = async (file) => {
+    const card = `${C.uid()}/${Date.now().toString(36)}${b64(crypto.getRandomValues(new Uint8Array(12))).toLowerCase().replace(/[^0-9a-z]/g, "")}.jpg`;
+    await uncard(""); await call("/storage/v1/object/cards/" + card, { method: "POST", body: await C.small(file), headers: { "Content-Type": "image/jpeg" } });
+    let yes = false; try { yes = await rpcs("id_photo", { card }); localStorage.removeItem("pantnagar-app:v1:card-gone"); } finally { if (!yes) await call("/storage/v1/object/cards", { method: "DELETE", body: { prefixes: [card] } }).catch(() => {}); }
+    return yes;
+  };
+  // Is the student through? After a no, and while the photo is missing, the ID is asked for again.
+  const given = async (m) => !!m && m.state !== "no" && !(m.state === "waiting" && (await C.idPhotoMissing()));
   // The photo goes first: once the answer is written, nobody but its owner may see the file, and what cannot be seen cannot be deleted.
-  C.idDecide = async (who, yes, reason, card) => { if (card) await call("/storage/v1/object/cards", { method: "DELETE", body: { prefixes: [card] } }); await rpcs("id_decide", { who, yes, reason }); };
+  C.idDecide = async (who, yes, reason, card, twin) => { if (card && yes && twin && (await later(() => rpcs("id_taken", { who })))) throw Object.assign(new Error("taken"), { say: "This number is already accepted for somebody else." }); if (card) await call("/storage/v1/object/cards", { method: "DELETE", body: { prefixes: [card] } }); await rpcs("id_decide", { who, yes, reason }); };
   // Any time, by its owner: the photo of the card, and the note about it. Before the check this takes the request back.
   C.cardThere = async () => ((await call("/storage/v1/object/list/cards", { method: "POST", body: { prefix: C.uid(), limit: 100 } })) || []).length > 0;
   C.cardDelete = async () => { const l = (await call("/storage/v1/object/list/cards", { method: "POST", body: { prefix: C.uid(), limit: 100 } })) || []; if (l.length) await call("/storage/v1/object/cards", { method: "DELETE", body: { prefixes: l.map((f) => `${C.uid()}/${f.name}`) } }); if (await C.cardThere()) throw new Error("still there"); try { return await rpcs("id_uncard"); } catch (e) { if (e.status === 404) return ""; throw e; } };
@@ -5648,13 +5662,13 @@ window.CAMPUS_SERVICES = (() => {
   // Goes with a request whose number was typed because the card could not be read.
   A.TYPED = "Typed by the student, not read";
   A.idOdd = (x) => {
-    if (x.card_says && x.card_says.course === A.TYPED) return ["The card could not be read. See the card yourself before you accept.", ...(x.twin ? ["Somebody else gave the same number"] : [])];
-    const c = x.card_says && Object.keys(x.card_says).length ? x.card_says : null, l = []; if (x.twin) l.push("Somebody else gave the same number"); if (!c && !x.card && !x.card_read) l.push(x.card_says ? "No card was read" : "What was read is not known yet");
+    if (x.card_says && x.card_says.course === A.TYPED) return [x.card ? "The phone could not read the card. Compare the photo with the number." : "The card could not be read. See the card yourself before you accept.", ...(x.twin ? ["Somebody else gave the same number"] : [])];
+    const c = x.card_says && Object.keys(x.card_says).length ? x.card_says : null, l = []; if (x.card === "") l.push("No photo of the card was sent"); if (x.twin) l.push("Somebody else gave the same number"); if (!c && !x.card && !x.card_read) l.push(x.card_says ? "No card was read" : "What was read is not known yet");
     if (c && !c.name) l.push("Name not found on the card"); if (c && c.course && !String(x.line).startsWith(c.course.split(",")[0])) l.push("The card says another course"); if (c && !c.year) l.push("The year was chosen, not read from the card"); else if (c && x.joined && c.year !== x.joined) l.push("The card says another year"); return l;
   };
   A.idOrder = (list) => list.map((x) => [A.idOdd(x).length, x]).sort((a, b) => b[0] - a[0] || Date.parse(a[1].created_at) - Date.parse(b[1].created_at)).map((r) => r[1]);
   // One tap rejects. The student reads the second text.
-  A.ID_NO = [["Wrong name", "The name on the card is not yours."], ["Wrong number", "This number belongs to somebody else."], ["Not this hostel", "You do not live in this hostel."]];
+  A.ID_NO = [["Wrong name", "The name on the card is not yours."], ["Wrong number", "This number belongs to somebody else."], ["Not this hostel", "You do not live in this hostel."], ["Photo not clear", "Please send your ID again, with a sharp photo of the whole card."]];
 
   A.idScreens = ({ S, app, $, page, esc, ul, icon, toast, onForm }) => {
     const live = () => C.on && C.session && C.profile && C.profile.ready, here = () => location.hash, student = () => live() && C.profile.role === "student" && C.profile.listed;
@@ -5668,15 +5682,15 @@ window.CAMPUS_SERVICES = (() => {
     S.id = async () => {
       if (!student()) { location.replace(live() ? "#me" : "#home"); return; }
       const at = here(), p = C.profile; page("Student ID", '<div data-box><p class="dim">Loading…</p></div>', must() ? "" : "#groups");
-      let was, open; try { [was, open] = await Promise.all([C.idMine(), C.openGroups()]); was = was[0] || null; } catch (e) { if (here() === at) failed($("[data-box]"), e, S.id); return; }
+      let was, open, lacks; try { [was, open, lacks] = await Promise.all([C.idMine(), C.openGroups(), C.idPhotoMissing()]); was = was[0] || null; } catch (e) { if (here() === at) failed($("[data-box]"), e, S.id); return; }
       if (here() !== at) return;
-      const halls = open.filter((g) => g.kind === "hostel").sort((a, b) => a.name.localeCompare(b.name)), st = { read: null, num: was && was.state !== "no" ? was.num : "", hostel: was ? was.hostel || (was.state !== "no" ? NONE : "") : "", look: 0 }, years = A.batches(), first = was ? was.joined : A.joinedIn(p.year), saved = !!st.num;
-      const note = !was ? (must() ? "<p><b>One step before you begin.</b> Every student shows their ID once. It puts you into the groups of your batch and keeps strangers out. You can go on as soon as it is sent.</p>" : "<p>Once, for your hostel group. It keeps women's hostels to women, men's hostels to men, and strangers out of both.</p>") : `<div class="note">${{ waiting: `<b>Waiting for approval.</b> ${was.hostel_name ? `${esc(was.hostel_name)} opens after a yes.` : "You can use the app meanwhile."}`, ok: `<b>Approved ✓</b> ${was.hostel_name ? esc(was.hostel_name) + ". " : ""}You can change your hostel here.`, no: `<b>Please send it again.</b> ${esc(was.why || "The card did not match.")}` }[was.state]}</div>`;
+      const halls = open.filter((g) => g.kind === "hostel").sort((a, b) => a.name.localeCompare(b.name)), st = { read: null, num: was && was.state !== "no" ? was.num : "", hostel: was ? was.hostel || (was.state !== "no" ? NONE : "") : "", look: 0, file: null }, years = A.batches(), first = was ? was.joined : A.joinedIn(p.year), saved = !!st.num;
+      const note = !was ? (must() ? "<p><b>One step before you begin.</b> Every student shows their ID once. It puts you into the groups of your batch and keeps strangers out. You can go on as soon as it is sent.</p>" : "<p>Once, for your hostel group. It keeps women's hostels to women, men's hostels to men, and strangers out of both.</p>") : `<div class="note">${lacks ? "<b>One thing is missing: a photo of your ID card.</b> The person who checks your ID compares it with your details. Take it below and send it." : { waiting: `<b>Waiting for approval.</b> ${was.hostel_name ? `${esc(was.hostel_name)} opens after a yes.` : "You can use the app meanwhile."}`, ok: `<b>Approved ✓</b> ${was.hostel_name ? esc(was.hostel_name) + ". " : ""}You can change your hostel here.`, no: `<b>Please send it again.</b> ${esc(was.why || "The card did not match.")}` }[was.state]}</div>`;
       page("Student ID", `${note}<form class="idf"><p class="lab">${saved ? "Your ID card" : "First, a photo of your ID card"}</p>
-        <label class="drop idcard"><span data-prev>${A.UI.camera}<b>${saved ? "Only needed if your details changed" : "Take a photo of your card"}</b><small>The barcode, your name, course and year must be sharp.<br>You may cover your birthday, address and phone number.</small></span><input type="file" accept="image/*" data-photo aria-label="Photo of your ID card"></label>
-        <p class="warn1">Read by itself on your phone. The photo is not sent to us, and no person sees it.</p><div data-card aria-live="polite"></div>
+        <label class="drop idcard"><span data-prev>${A.UI.camera}<b>${saved && !lacks ? "Only needed if your details changed" : "Take a photo of your card"}</b><small>The barcode, your name, course and year must be sharp.<br>You may cover your birthday, address and phone number.</small></span><input type="file" accept="image/*" data-photo aria-label="Photo of your ID card"></label>
+        <p class="warn1">Your phone reads the card. Then the photo goes to the person who checks your ID, and it is deleted as soon as they have decided. That person is on the team that runs the app, or looks after your hostel's group; it can be a man or a woman. Women may also cover their picture. Other students never see it.</p><div data-card aria-live="polite"></div>
         <div data-rest hidden><div data-batch>${radio("joined", "Which batch? <small>The year you joined</small>", years.map((y) => [y, y]), first, "five")}</div><label class="latt"><input type="checkbox" name="lateral"${was && was.lateral_entry ? " checked" : ""}><span>I came by lateral entry</span></label>${radio("sex", "I am a", [["f", "Woman"], ["m", "Man"]], was ? was.sex : "", "two2")}<div data-halls></div><p class="err" role="alert"></p><button class="btn main">${saved ? "Save" : "Send for approval"}</button></div></form>
-        <p class="dim">${A.UI.lock.replace("<svg", '<svg class="lk"')}We keep your number and what you choose here, to keep strangers out. Until somebody has decided, also what the phone read: course, year, and whether your name was there. <b>You can delete your number yourself, here, at any time.</b> Once accepted, your year, hostel and whether you are a woman or a man stay until you delete your account. Your number is never shown to other students. This is not an official university check.</p>${must() ? '<p class="dim"><a href="#me">My account: sign out or delete</a> · <a href="#help">Emergency numbers</a> · <a href="../privacy.html">Privacy policy</a></p>' : ""}`, must() ? "" : "#groups");
+        <p class="dim">${A.UI.lock.replace("<svg", '<svg class="lk"')}We keep your number and what you choose here, to keep strangers out. Until somebody has decided, also the photo and what the phone read: course, year, and whether your name was there. <b>You can delete your number yourself, here, at any time.</b> Once accepted, your year, hostel and whether you are a woman or a man stay until you delete your account. Your number is never shown to other students. This is not an official university check.</p>${must() ? '<p class="dim"><a href="#me">My account: sign out or delete</a> · <a href="#help">Emergency numbers</a> · <a href="../privacy.html">Privacy policy</a></p>' : ""}`, must() ? "" : "#groups");
       // The details belong to the student: gone with two taps, any time.
       if (was) {
         const el = document.createElement("div"); el.className = "cardgone"; el.innerHTML = was.num ? `<span><b>${was.state === "ok" ? "Your ID number" : "Your ID details"}</b><small>${was.state === "ok" ? "Your hostel group stays open without them." : "If you delete them, your request is taken back."}</small></span><button type="button" class="btn stop" data-gone>Delete</button>` : "<span><b>Your ID number is deleted ✓</b><small>Your hostel group stays open.</small></span>"; $("form.idf").before(el);
@@ -5721,14 +5735,19 @@ window.CAMPUS_SERVICES = (() => {
       if (saved) box.innerHTML = `<div class="idno"><small>Your number</small><b>${esc(st.num)}</b></div>`; rest();
       $("[data-photo]").onchange = (e) => {
         const x = e.target.files[0]; e.target.value = ""; if (!x) return; const i = new Image(); i.alt = "Your card"; i.src = URL.createObjectURL(x); i.onerror = () => toast("That picture could not be read.");
-        i.onload = () => { if (here() !== at) return; $("[data-prev]").replaceChildren(i, Object.assign(document.createElement("em"), { textContent: "Take it again" })); $(".drop").classList.add("has"); $(".err").textContent = ""; readIt(x); };
+        i.onload = () => { if (here() !== at) return; st.file = x; $("[data-prev]").replaceChildren(i, Object.assign(document.createElement("em"), { textContent: "Take it again" })); $(".drop").classList.add("has"); $(".err").textContent = ""; readIt(x); };
       };
       onForm((v, wrong) => {
         if (!st.num) return ""; const c = st.read, joined = (c && c.joined) || +v.joined; if (!joined) return "Choose your batch."; if (!v.sex) return "Choose woman or man."; if (!st.hostel) return "Choose your hostel.";
         if (!c && !st.typed && (was.joined !== joined || was.sex !== v.sex)) return "Take a photo of your card, because your details changed.";
         // seen is always false: the phone never says yes. A database that does not know `card_says` yet gets the request without it.
         const b = $("[data-rest] .btn.main"), ask = { num: st.num, joined, sex: v.sex, lateral_entry: !!v.lateral, hostel: st.hostel === NONE ? null : st.hostel, seen: false }, card = c ? { name: c.name, course: [c.degree, c.branch].filter(Boolean).join(", "), year: c.joined } : st.typed ? { course: A.TYPED } : {}; b.disabled = true; b.textContent = "Sending…";
-        C.idClaim({ ...ask, card_says: card }).catch((e) => { if (e.status === 404) return C.idClaim(ask); throw e; }).then(async (r) => { const first = must(); C.idGiven(); await C.fresh().catch(() => {}); toast(r === "ok" ? "Your hostel group is open" : c ? "Your card was read. Waiting for approval." : "Sent. Waiting for approval."); const to = first ? "#home" : r === "ok" && st.hostel !== NONE ? "#groups/" + st.hostel : "#groups"; if (here() === to || (first && !here())) A.again(); else location.hash = to; }).catch((e) => { b.disabled = false; b.textContent = "Try again"; wrong(C.say(e)); });
+        (async () => {
+          // The photo goes only where somebody may open it, and only with a request that waits. Without it the app does not go on.
+          const goes = await C.idPhotoGoes(ask.hostel, ask.sex), have = !!was && was.state === "waiting" && !lacks && !c && !st.typed; if (goes && !st.file && !have && !(was && was.state === "ok" && !c && !st.typed)) throw Object.assign(new Error("photo"), { say: "Take a photo of your card first." });
+          const r = await C.idClaim({ ...ask, card_says: card }).catch((e) => { if (e.status === 404) return C.idClaim(ask); throw e; });
+          if (goes && r !== "ok" && st.file) await C.idPhoto(st.file); return r;
+        })().then(async (r) => { const first = must(); C.idGiven(); await C.fresh().catch(() => {}); toast(r === "ok" ? "Your hostel group is open" : c ? "Your card was read. Waiting for approval." : "Sent. Waiting for approval."); const to = first ? "#home" : r === "ok" && st.hostel !== NONE ? "#groups/" + st.hostel : "#groups"; if (here() === to || (first && !here())) A.again(); else location.hash = to; }).catch((e) => { b.disabled = false; b.textContent = "Try again"; wrong(e.say || C.say(e)); });
         return "";
       });
     };
@@ -5747,7 +5766,7 @@ window.CAMPUS_SERVICES = (() => {
     // --- For the people who run the app ---------------------------------------------------------------------------
     S.ids = async () => {
       if (!live()) { location.replace("#home"); return; }
-      const at = here(), back = C.profile.admin ? "#dashboard" : "#groups"; page("Student IDs", '<p>Accept only who lives there. The phone read these cards; it cannot know whose hand held them.</p><div data-box><p class="dim">Loading…</p></div><div data-ok></div><div data-sum></div>', back);
+      const at = here(), back = C.profile.admin ? "#dashboard" : "#groups"; page("Student IDs", '<p>Compare the photo with the name, number and course before you accept. The photo is deleted as soon as you decide. Do not save it or show it to anybody.</p><div data-box><p class="dim">Loading…</p></div><div data-ok></div><div data-sum></div>', back);
       const undo = async () => {
         const box = $("[data-ok]"); let g; try { g = await C.idAccepted(); } catch { return; } if (here() !== at || !box) return;
         box.innerHTML = g.length ? `<details><summary class="btn">Accepted in the last 14 days (${g.length})</summary><p class="dim">Was one of them wrong? Taking it back closes the groups, and the student has to send the ID again.</p>${ul(g.map((x, i) => `<li><div class="row"><span><b>${esc(x.name)}</b><small>${esc([x.line, x.hostel_name || "no hostel"].filter(Boolean).join(", "))}</small></span><button type="button" class="btn sm stop" data-back="${i}">Take back</button></div></li>`).join(""))}</details>` : "";
@@ -5762,12 +5781,15 @@ window.CAMPUS_SERVICES = (() => {
       const sum = (x) => x.reduce((n, r) => n + Number(r.n), 0), names = (x) => x.map((r) => `${esc(r.hostel_name || "No hostel")} ${r.n}`).join(", ") || "Nobody yet";
       $("[data-sum]").innerHTML = by.size ? `<h2>By batch</h2>${[...by].map(([y, g]) => `<div class="pane"><h3>${y}</h3><p><b>Women, ${sum(g.f)}:</b> ${names(g.f)}</p><p><b>Men, ${sum(g.m)}:</b> ${names(g.m)}</p></div>`).join("")}` : "";
       l = A.idOrder(l); const count = () => { const n = app.querySelectorAll(".idc").length; $("[data-n]").textContent = `${n} waiting`; if (!n) S.ids(); }, says = (x, k) => (x.card_says && x.card_says[k]) || "";
-      $("[data-box]").innerHTML = l.length ? `<h2 data-n>${l.length} waiting</h2>${l.map((x, i) => `<article class="pane idc" data-i="${i}">${A.idOdd(x).map((t) => `<p class="tag s">${t}</p>`).join("") || `<p class="tag g">${x.card ? "With a photo" : "Read from the card, nothing unusual"}</p>`}${x.card ? '<button type="button" class="btn wide" data-see>Show the card</button>' : ""}<h3>${esc(x.name)}</h3><p>${esc(x.line)}</p>
+      $("[data-box]").innerHTML = l.length ? `<h2 data-n>${l.length} waiting</h2>${l.map((x, i) => `<article class="pane idc" data-i="${i}">${A.idOdd(x).map((t) => `<p class="tag s">${t}</p>`).join("") || `<p class="tag g">Read from the card, nothing unusual</p>`}${x.card ? '<button type="button" class="btn wide" data-see>Show the card</button>' : ""}<h3>${esc(x.name)}</h3><p>${esc(x.line)}</p>
         <dl class="says">${[["Number", `<b>${esc(x.num)}</b>`], ["On the card", esc(says(x, "course"))], [says(x, "year") ? "Admission" : "Batch", `${x.joined}${x.lateral_entry ? ", lateral entry" : ""}${says(x, "year") || !x.card_says ? "" : ", chosen"}`], ["Hostel", `${esc(x.hostel_name || "Lives in no hostel")}, ${x.sex === "f" ? "woman" : "man"}`]].filter((r) => r[1]).map(([t, v]) => `<dt>${t}</dt><dd>${v}</dd>`).join("")}</dl>
         <button class="btn main wide" data-yes>Accept</button><p class="lab">Reject</p><div class="acts">${A.ID_NO.map(([t], n) => `<button class="btn sm stop" data-w="${n}">${t}</button>`).join("")}</div></article>`).join("")}` : "<p>Nothing is waiting.</p>";
       for (const a of app.querySelectorAll(".idc")) {
-        const x = l[+a.dataset.i], end = async (yes, why = "") => { for (const b of a.querySelectorAll("button")) b.disabled = true; try { await C.idDecide(x.person, yes, why, x.card); toast(`${x.name.split(" ")[0]}: ${yes ? "accepted" : "rejected"}`); a.remove(); if (here() === at) { count(); undo(); } A.teamMe(true).catch(() => {}); } catch (e) { for (const b of a.querySelectorAll("button")) b.disabled = false; toast(C.say(e)); } };
-        if (x.card) a.querySelector("[data-see]").onclick = async (e) => { const b = e.currentTarget; b.disabled = true; try { const u = URL.createObjectURL(await C.cardFile(x.card)); b.outerHTML = `<img src="${u}" alt="Card of ${esc(x.name)}">`; } catch (y) { b.disabled = false; toast(C.say(y)); } };
+        const x = l[+a.dataset.i], end = async (yes, why = "") => { for (const b of a.querySelectorAll("button")) b.disabled = true; try { await C.idDecide(x.person, yes, why, x.card, x.twin); toast(`${x.name.split(" ")[0]}: ${yes ? "accepted" : "rejected"}`); a.remove(); if (here() === at) { count(); undo(); } A.teamMe(true).catch(() => {}); } catch (e) { for (const b of a.querySelectorAll("button")) b.disabled = false; toast(e.say || C.say(e)); } };
+        const see = x.card && a.querySelector("[data-see]");
+        // The photo opens by itself when the request comes into view, one after the other.
+        if (see && typeof IntersectionObserver === "function") { const o = new IntersectionObserver((v) => { if (v.some((y) => y.isIntersecting)) { o.disconnect(); if (see.isConnected && !see.disabled) see.click(); } }, { rootMargin: "120px" }); o.observe(a); }
+        if (see) see.onclick = async () => { const b = see; b.disabled = true; try { const u = URL.createObjectURL(await C.cardFile(x.card)); b.outerHTML = `<a class="cardpic" href="${u}" target="_blank" rel="noopener"><img src="${u}" alt="Card of ${esc(x.name)}"></a>`; } catch (y) { b.disabled = false; toast(C.say(y)); } };
         a.querySelector("[data-yes]").onclick = () => end(true); for (const w of a.querySelectorAll("[data-w]")) w.onclick = () => end(false, A.ID_NO[+w.dataset.w][1]);
       }
     };
@@ -5837,8 +5859,10 @@ window.CAMPUS_SERVICES = (() => {
 (() => {
   "use strict";
   const A = (window.CampusApp = window.CampusApp || {}), C = A.cloud;
-  A.POWERS = { posts: ["Posts and market", "Let held posts, photos and offers through, or remove them"], people: ["People", "Confirm teachers and staff, choose group admins"], news: ["Notices and surveys", "Write to everybody"], ids_m: ["Student IDs of men", "Check the cards for men's hostels"] };
-  A.powerLine = (l) => { const n = Object.keys(A.POWERS).filter((k) => (l || []).includes(k)); return n.length === Object.keys(A.POWERS).length ? "All powers" : n.map((k) => A.POWERS[k][0]).join(", ") || "Can look, not change"; };
+  A.POWERS = { posts: ["Posts and market", "Let held posts, photos and offers through, or remove them"], people: ["People", "Confirm teachers and staff, choose group admins"], news: ["Notices and surveys", "Write to everybody"], ids_m: ["Student IDs of men", "See and check the cards of men"], ids_f: ["Student IDs of women", "See and check the cards of women. Give it to as few people as possible, best to a woman."] };
+  // What a new teammate gets unless the owner changes it. The cards of women are never among it: the owner chooses that one by hand.
+  A.POWERS_NEW = ["posts", "people", "news", "ids_m"];
+  A.powerLine = (l) => { const n = Object.keys(A.POWERS).filter((k) => (l || []).includes(k)); return A.POWERS_NEW.every((k) => n.includes(k)) ? (n.includes("ids_f") ? "All powers, and student IDs of women" : "All powers") : n.map((k) => A.POWERS[k][0]).join(", ") || "Can look, not change"; };
 
   // Errors that crash.js noticed. "often": the most frequent first, otherwise the newest first.
   A.crashOrder = (l, by) => [...l].sort((a, b) => (by === "often" && b.times - a.times) || Date.parse(b.last_at) - Date.parse(a.last_at));
@@ -5925,7 +5949,7 @@ window.CAMPUS_SERVICES = (() => {
         if (!m.owner) return; let run = 0, wait = 0;
         $("[data-q]").oninput = (e) => { clearTimeout(wait); const q = e.target.value.trim(); wait = setTimeout(async () => { const n = ++run, box = $("[data-found]"); if (!box) return; if (q.length < 3) { box.innerHTML = ""; return; } try { const r = await C.teamFind(q); if (n !== run || !box.isConnected) return; box.innerHTML = r.length ? ul(r.map((x) => `<li><a class="hit" href="#team/${x.person}">${A.face(x.name, "t", x.icon)}<span class="mid"><b>${esc(x.name)}</b><small>${esc(x.line)}</small><small class="one sub">${esc(x.hint)}, joined ${ago(x.joined)}</small></span><span class="go" aria-hidden="true">›</span></a></li>`).join("")) : "<p>No account like that.</p>"; found = r; } catch (y) { toast(C.say(y)); } }, 300); };
         for (const b of app.querySelectorAll("[data-un]")) b.onclick = async () => { b.disabled = true; try { await C.teamUninvite(b.dataset.un); S.team(); } catch (e) { b.disabled = false; toast(C.say(e)); } };
-        onForm((v, wrong) => { C.teamInvite(v.mail, v.title, Object.keys(A.POWERS)).then(() => { toast("Invited. Tell them to log in with Google."); S.team(); }).catch((e) => { wrong(C.say(e)); }); return ""; });
+        onForm((v, wrong) => { C.teamInvite(v.mail, v.title, A.POWERS_NEW).then(() => { toast("Invited. Tell them to log in with Google."); S.team(); }).catch((e) => { wrong(C.say(e)); }); return ""; });
       }, S.team);
     };
     let found = [];
@@ -5933,7 +5957,7 @@ window.CAMPUS_SERVICES = (() => {
       if (!live() || !C.profile.admin || !C.isId(id)) { location.replace("#home"); return; }
       load("Team", "#team", () => Promise.all([A.teamMe(), C.teamList()]), ([m, l]) => {
         const t = l.find((x) => x.person === id), x = t || found.find((y) => y.person === id); if (!m.owner || !x || (t && t.owner)) { location.replace("#team"); return; }
-        page(x.name, `<div class="person">${A.face(x.name, "t", x.icon)}<p>${esc(x.line || "")}${x.hint ? "<br>" + esc(x.hint) : ""}</p></div>${t ? "" : '<div class="note"><b>Is it really them?</b> Names can be the same. Check the address with them first.</div>'}<form><label>Role<input name="title" maxlength="60" autocomplete="off" value="${esc(t ? t.title : "")}" placeholder="Chief Strategy Officer"></label><h2>May do</h2>${boxes(t ? t.powers : Object.keys(A.POWERS))}<p class="dim">Everybody on the team sees the dashboard. Nobody on the team sees the ID cards of women; the woman who looks after their hostel does.</p><p class="err" role="alert"></p><button class="btn main">${t ? "Save" : "Add to the team"}</button></form>${t ? '<button class="btn stop" data-del>Delete</button>' : ""}`, "#team");
+        page(x.name, `<div class="person">${A.face(x.name, "t", x.icon)}<p>${esc(x.line || "")}${x.hint ? "<br>" + esc(x.hint) : ""}</p></div>${t ? "" : '<div class="note"><b>Is it really them?</b> Names can be the same. Check the address with them first.</div>'}<form><label>Role<input name="title" maxlength="60" autocomplete="off" value="${esc(t ? t.title : "")}" placeholder="Chief Strategy Officer"></label><h2>May do</h2>${boxes(t ? t.powers : A.POWERS_NEW)}<p class="dim">Everybody on the team sees the dashboard. The ID cards of women are opened only by you, by those to whom you give that power here, and by who looks after their hostel's group.</p><p class="err" role="alert"></p><button class="btn main">${t ? "Save" : "Add to the team"}</button></form>${t ? '<button class="btn stop" data-del>Delete</button>' : ""}`, "#team");
         onForm((v, wrong) => { const b = $("form .main"); b.disabled = true; C.teamSet(id, v.title, picked($("form"))).then(() => { toast("Saved"); location.hash = "#team"; }).catch((e) => { b.disabled = false; wrong(C.say(e)); }); return ""; });
         const d = $("[data-del]"); if (d) { d.textContent = "Take out of the team"; d.onclick = async () => { if (!d.dataset.sure) { d.dataset.sure = 1; d.textContent = "Tap again to take out"; return; } d.disabled = true; try { await C.teamDrop(id); location.hash = "#team"; } catch (e) { d.disabled = false; toast(C.say(e)); } }; }
       }, () => S["team/id"](id));
