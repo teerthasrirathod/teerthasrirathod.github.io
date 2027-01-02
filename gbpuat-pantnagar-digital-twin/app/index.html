@@ -16,7 +16,7 @@
   "use strict";
   const A = (window.CampusApp = window.CampusApp || {});
   // Filled in by tools/app_site.mjs, which puts all files into one page: the version, and the line on which each file begins.
-  const VERSION = "3bc1a92b43bb", FILES = "crash.js:11,demo.js:114,phone-size.js:182,qrcode.min.js:784,radarGeo.js:791,lightMap.js:938,rides.js:1083,logic.js:1322,groups.js:1513,ask.js:1584,who.js:1612,art.js:1726,icons.js:1822,heritage.js:1856,sky.js:1916,weather.js:1957,fx.js:2154,find.js:2177,market.js:2253,outlines.js:2287,study.js:2307,guides.js:2422,studio.js:2427,learn.js:2543,quiz.js:2699,syllabus.js:2897,mindmap.js:2994,barcode.js:3039,reader.js:3105,exams.js:3224,services.js:3228,cloud.js:3288,entry.js:3634,cloudui.js:3752,people.js:4073,surveys.js:4241,wanted.js:4336,talk.js:4429,cases.js:4648,gym.js:4720,player.js:4885,hub.js:4898,chat.js:5017,film.js:5239,safety.js:5274,shops.js:5329,usage.js:5637,ids.js:5677,rideowner.js:5920,team.js:5977,watch.js:6108,surprise-art.js:6200,surprise.js:6349,spread.js:6377,app.js:6496", KEY = "pantnagar-app:v1:crash", A_DAY = 10, CUT = "[...]";
+  const VERSION = "9d2939b8c1c3", FILES = "crash.js:11,demo.js:114,phone-size.js:182,qrcode.min.js:784,radarGeo.js:791,lightMap.js:938,rides.js:1083,logic.js:1327,groups.js:1518,ask.js:1589,who.js:1617,art.js:1731,icons.js:1827,heritage.js:1861,sky.js:1921,weather.js:1962,fx.js:2159,find.js:2182,market.js:2258,outlines.js:2292,study.js:2312,guides.js:2427,studio.js:2432,learn.js:2548,quiz.js:2704,syllabus.js:2902,mindmap.js:2999,barcode.js:3044,reader.js:3110,exams.js:3229,services.js:3233,cloud.js:3293,entry.js:3639,cloudui.js:3757,people.js:4078,surveys.js:4246,wanted.js:4341,talk.js:4434,cases.js:4653,gym.js:4725,player.js:4890,hub.js:4903,chat.js:5022,film.js:5244,safety.js:5279,shops.js:5334,usage.js:5642,ids.js:5682,rideowner.js:5925,team.js:5982,watch.js:6113,surprise-art.js:6205,surprise.js:6354,spread.js:6382,app.js:6501", KEY = "pantnagar-app:v1:crash", A_DAY = 10, CUT = "[...]";
   A.version = /^[0-9a-f]{12}$/.test(VERSION) ? VERSION : "dev";
   const str = (f) => { try { const v = f(); return typeof v === "string" ? v : ""; } catch { return ""; } };
 
@@ -1269,6 +1269,11 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
       ask: ({ from, to, people }) => S("ask", { a: place(from), b: place(to), heads: Math.round(Number(people)) || 0 }),
       mine: () => S("mine"),
       watch: student.watch,
+      // One of the ready-made messages (TT.WORDS). Both sides may; the answer says which one it was.
+      say: (id, what) => both("say", { ride: id, what: text(what, 12) }),
+      link: (id, yes) => S("link", { ride: id, yes: !!yes }),
+      // For somebody without an account: what the link of a ride shows, or null when it shows nothing any more.
+      follow: async (link) => { const r = await post("/rest/v1/rpc/ride_follow", { link: text(link, 32) }); if (r.status >= 300) throw fail(r.status === 429 || r.status >= 500 ? "offline" : "failed"); if (r.body) clock(r.body.now); return r.body ? local(r.body) : null; },
       history: async () => { const v = await V("history"); clock(v.now); return local(v.list); },
       cancel: (id, why) => both("cancel", { ride: id, reason: text(why, 60) }),
       rate: (id, stars, note) => V("rate", { ride: id, stars: Math.round(Number(stars)) || 0, words: text(note, 300) }).then(() => { student.wake(); driver.wake(); }),

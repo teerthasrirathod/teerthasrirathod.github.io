@@ -3493,3 +3493,90 @@ do $$ declare d text; a text := '  if not exists (select 1 from public.student_i
   execute replace(d, a, '  if hostel is not null and private.id_sure(me) and exists (select 1 from public.spaces h where h.id = hostel and h.sex <> ''f'') then perform private.into_hostel(me, hostel); end if;' || chr(10) || a);
 end $$;
 revoke all on function private.checks_as(text) from public, anon, authenticated;
+
+-- Every hostel group opens only after a person's yes, men's hostels too. Decided by the owner on 2 January 2027.
+-- This takes back the last part of 20270110_card_first.sql;
+-- the groups of the batch still open when the system finds the card in order (private.id_sure).
+-- Whoever came into a hostel group that way, and whom no person has checked yet, goes back to waiting: the ID and its photo stay, only the group closes. Admins of a hostel group stay.
+-- One block: all of it happens, or nothing.
+do $$ declare d text; n integer; a text := '  if hostel is not null and private.id_sure(me) and exists (select 1 from public.spaces h where h.id = hostel and h.sex <> ''f'') then perform private.into_hostel(me, hostel); end if;' || chr(10); begin
+  select pg_get_functiondef(p.oid) into strict d from pg_proc p where p.proname = 'id_claim' and p.pronamespace = 'public'::regnamespace;
+  if position(a in d) = 0 then raise exception 'id_claim is not as expected'; end if;
+  execute replace(d, a, '');
+  insert into public.space_asks (space, person) select m.space, m.person from public.space_members m join public.spaces s on s.id = m.space and s.kind = 'hostel' join public.student_ids i on i.person = m.person
+    where i.state = 'waiting' and i.decided_at is null and not exists (select 1 from public.space_admins x where x.space = m.space and x.person = m.person) on conflict do nothing;
+  delete from public.space_members m using public.spaces s, public.student_ids i where s.id = m.space and s.kind = 'hostel' and i.person = m.person
+    and i.state = 'waiting' and i.decided_at is null and not exists (select 1 from public.space_admins x where x.space = m.space and x.person = m.person);
+  get diagnostics n = row_count; raise notice '% people wait for a check before their hostel group opens again', n;
+end $$;
+
+-- Tuk-tuk rides: short ready-made messages between the student and the driver, and a link with which somebody the student trusts can follow the ride.
+-- The messages are chosen from a list, never typed: nothing has to be checked, no number can be passed on, and each side reads them in its own language.
+-- The link is a random word of 32 letters. It works without a login, only while the ride is open and ten minutes after, and only until the student takes it back.
+-- Both stand in a table of their own, which goes with the ride and is emptied when the ride's points are (24 hours after the end).
+create table private.ride_extra (
+  ride uuid primary key references private.rides (id) on delete cascade,
+  said jsonb not null default '[]' check (jsonb_typeof(said) = 'array'),   -- the last six: who, what, at
+  count smallint not null default 0,
+  link text unique check (link ~ '^[0-9a-f]{32}$')
+);
+alter table private.ride_extra enable row level security; revoke all on private.ride_extra from public, anon, authenticated;
+create function private.ride_extra_gone() returns trigger language plpgsql security definer set search_path = '' as $$ begin delete from private.ride_extra x where x.ride = new.id; return null; end $$;
+create trigger ride_extra_gone after update of from_lat on private.rides for each row when (old.from_lat is not null and new.from_lat is null) execute function private.ride_extra_gone();
+
+-- What may be said, and how it reads in a phone alert. Null: not on the list. The same words are in campus/tuktuk/rideTalk.js.
+create function private.ride_word(what text, drives boolean) returns text language sql immutable set search_path = '' as $$
+  select case when drives then case what when 'coming' then 'I am on my way.' when 'here' then 'I am here.' when 'wait' then 'I need a few minutes more.' when 'where' then 'Where are you?' when 'ok' then 'OK.' end
+    else case what when 'coming' then 'मैं आ रहा/रही हूँ। / I am coming.' when 'here' then 'मैं यहाँ खड़ा/खड़ी हूँ। / I am at the pickup place.' when 'wait' then '2 मिनट रुकिए। / Please wait 2 minutes.' when 'where' then 'आप कहाँ हैं? / Where are you?' when 'ok' then 'ठीक है। / OK.' end end $$;
+create function public.ride_say(ride uuid, what text) returns jsonb language plpgsql security definer set search_path = '' as $$
+declare me uuid := private.ride_me(false); r private.rides := private.ride_side(ride_say.ride, me); drives boolean := r.driver is not distinct from me; side text := case when drives then 'driver' else 'student' end; x private.ride_extra; last jsonb; t timestamptz := clock_timestamp();
+begin
+  if r.state not in ('accepted', 'arrived') then perform private.ride_no('gone'); end if;
+  if private.ride_word(what, drives) is null then perform private.ride_no('failed'); end if;
+  insert into private.ride_extra (ride) values (r.id) on conflict do nothing; select * into x from private.ride_extra e where e.ride = r.id for update;
+  last := x.said -> -1;
+  -- A double tap says it once. Thirty in one ride are enough.
+  if last ->> 'who' = side and last ->> 'what' = what and (last ->> 'at')::timestamptz > t - interval '10 seconds' then return private.ride_answer_for(r, me); end if;
+  if x.count >= 30 then perform private.ride_no('slow'); end if;
+  update private.ride_extra e set count = e.count + 1, said = (select coalesce(jsonb_agg(v order by n), '[]') from (select v, n from jsonb_array_elements(e.said) with ordinality a(v, n) order by n desc limit 5) k) || jsonb_build_object('who', side, 'what', what, 'at', t) where e.ride = r.id;
+  perform private.ride_tell(case when drives then r.student else r.driver end, 'ridesaid', r.id || '.' || side || '.' || what);
+  return private.ride_answer_for(r, me);
+end $$;
+
+-- Only the student makes the link, and can take it back. The same link for the whole ride.
+create function public.ride_link(ride uuid, yes boolean) returns jsonb language plpgsql security definer set search_path = '' as $$
+declare me uuid := private.ride_me(false); r private.rides := private.ride_side(ride_link.ride, me);
+begin
+  if r.student <> me then perform private.ride_no('not_allowed'); end if;
+  if yes then
+    if r.state not in ('accepted', 'arrived', 'riding') then perform private.ride_no('gone'); end if;
+    insert into private.ride_extra as e (ride, link) values (r.id, replace(gen_random_uuid()::text, '-', '')) on conflict on constraint ride_extra_pkey do update set link = coalesce(e.link, excluded.link);
+  else update private.ride_extra e set link = null where e.ride = r.id; end if;
+  return private.ride_student_state(me);
+end $$;
+-- What the link shows: the driver's first name, the number, the newest position, where the ride goes. Nothing about the student, no start code, and it changes nothing.
+create function public.ride_follow(link text) returns jsonb language sql stable security definer set search_path = '' as $$
+  select jsonb_build_object('now', clock_timestamp(), 'state', r.state, 'from', r.from_name, 'to', jsonb_build_object('name', r.to_name, 'lat', r.to_lat, 'lng', r.to_lng), 'ended_at', r.ended_at, 'started_at', r.started_at,
+    'driver', jsonb_build_object('name', private.ride_first(d.name), 'tag', d.tag, 'lat', case when f.ok then d.lat end, 'lng', case when f.ok then d.lng end, 'heading', case when f.ok then d.heading end, 'at', case when f.ok then d.at end))
+  from private.ride_extra x join private.rides r on r.id = x.ride join private.ride_drivers d on d.person = r.driver, lateral (select r.ended_at is null and d.lat is not null and d.at > clock_timestamp() - interval '2 minutes' ok) f
+  where x.link = ride_follow.link and (r.ended_at is null or r.ended_at > clock_timestamp() - interval '10 minutes') $$;
+
+-- Both sides of a ride see what was said; only the student sees the link.
+alter function private.ride_json(private.rides, uuid) rename to ride_json_before_words;
+create function private.ride_json(r private.rides, me uuid) returns jsonb language sql volatile security definer set search_path = '' as $$
+  select private.ride_json_before_words(r, me) || coalesce((select jsonb_build_object('said', case when r.ended_at is null then x.said else '[]' end, 'link', case when r.student = me and r.ended_at is null then x.link end) from private.ride_extra x where x.ride = r.id), '{"said": [], "link": null}'::jsonb) $$;
+
+-- The alert. It is not sent any more once the ride has begun or ended.
+alter function public.push_job(text, text, integer) set schema private; alter function private.push_job(text, text, integer) rename to push_job_before_words;
+create function public.push_job(what text, row_id text, page integer) returns jsonb language plpgsql stable security definer set search_path = '' as $$
+declare n text := split_part(row_id, '.', 1); drives boolean := split_part(row_id, '.', 2) = 'driver'; w text := private.ride_word(split_part(row_id, '.', 3), split_part(row_id, '.', 2) = 'driver');
+begin
+  if what = 'ridesaid' then return (select jsonb_build_object('title', case when drives then private.ride_first(d.name) || ', your driver' else 'छात्र का संदेश / From the student' end, 'body', w, 'url', case when drives then '#ride' else '#drive' end, 'to', private.ride_phones(case when drives then r.student else r.driver end), 'tag', 'ride', 'ttl', 180, 'urgent', true)
+    from private.rides r join private.ride_drivers d on d.person = r.driver where r.id::text = n and r.state in ('accepted', 'arrived') and w is not null); end if;
+  return private.push_job_before_words(what, row_id, page);
+end $$;
+
+revoke all on function public.push_job(text, text, integer), private.push_job_before_words(text, text, integer) from public, anon, authenticated; grant execute on function public.push_job(text, text, integer) to service_role;
+revoke all on function private.ride_extra_gone(), private.ride_word(text, boolean), private.ride_json(private.rides, uuid), private.ride_json_before_words(private.rides, uuid), public.ride_say(uuid, text), public.ride_link(uuid, boolean), public.ride_follow(text) from public, anon, authenticated;
+grant execute on function public.ride_say(uuid, text), public.ride_link(uuid, boolean) to authenticated;
+grant execute on function public.ride_follow(text) to anon, authenticated;
