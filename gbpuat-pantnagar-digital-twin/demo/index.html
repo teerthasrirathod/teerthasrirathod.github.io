@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Pantnagar Campus: demo</title>
+  <link rel="icon" href="../app/logo-poster-192.png">
+  <style>
+    @font-face { font-family: Inter; src: url(../app/inter.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+    :root { --ground: #f4f4f7; --ink: #141414; --dim: #5d5d66; --card: #fff; --line: #e1e1e8; --gold: #ffc83d; }
+    @media (prefers-color-scheme: dark) { :root { --ground: #141416; --ink: #f3f3f5; --dim: #a5a5ae; --card: #1f1f23; --line: #34343b; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100dvh; display: flex; flex-direction: column; font: 16px/1.45 Inter, system-ui, sans-serif; background: var(--ground); color: var(--ink); }
+    header { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 12px 18px; background: var(--gold); color: #1a1400; }
+    header b { font-size: 17px; }
+    header p { margin: 0; flex: 1 1 260px; }
+    header a { color: inherit; font-weight: 600; }
+    nav { display: flex; gap: 8px; padding: 12px 18px 0; }
+    nav button { flex: 1; min-height: 44px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
+    nav button[aria-pressed="true"] { background: var(--ink); color: var(--ground); }
+    button:focus-visible, a:focus-visible { outline: 3px solid #2f6fed; outline-offset: 2px; }
+    main { flex: 1; display: flex; justify-content: center; gap: 26px; padding: 14px 18px 18px; min-height: 0; }
+    figure { margin: 0; width: min(100%, 400px); display: flex; flex-direction: column; gap: 8px; }
+    figcaption { text-align: center; color: var(--dim); }
+    figcaption b { color: var(--ink); }
+    iframe { flex: 1; width: 100%; min-height: 560px; border: 1px solid var(--line); border-radius: 26px; background: var(--card); }
+    #wait { margin: 18vh auto; text-align: center; padding: 0 18px; }
+    #wait i { display: block; width: 220px; height: 6px; margin: 18px auto 0; border-radius: 3px; background: linear-gradient(90deg, var(--gold) 40%, var(--line) 40%); background-size: 200% 100%; animation: run 1.4s linear infinite; }
+    @keyframes run { from { background-position: 120% 0; } to { background-position: -80% 0; } }
+    @media (prefers-reduced-motion: reduce) { #wait i { animation: none; } }
+    [hidden] { display: none !important; }
+    .one header { flex-wrap: nowrap; padding: 8px 14px; font-size: 14px; } .one header p { flex: 1; } .one header a { white-space: nowrap; }
+    .one nav { max-width: 440px; width: 100%; margin: 0 auto; }
+    @media (min-width: 900px) { body:not(.one) nav { display: none; } body:not(.one) figure[hidden] { display: flex !important; } }
+    @media (max-width: 899px) { main { padding: 10px 0 0; } figure { width: 100%; } iframe { border-radius: 0; border-width: 1px 0 0; } figcaption { padding: 0 18px; font-size: 14px; } .one nav { padding-top: 8px; } .one figcaption { display: none; } .one main { padding-top: 8px; } }
+  </style>
+</head>
+<body>
+  <header><b>Demo</b><p>Every person, shop and ride here is made up. Nothing you do reaches the real app, and it all starts fresh when you open this page again.</p><a href="../app/">Open the real app</a></header>
+  <nav hidden aria-label="Who to look as">
+    <button type="button" data-show="student" aria-pressed="true">Student</button>
+    <button type="button" data-show="driver" aria-pressed="false">Driver</button>
+    <button type="button" data-show="team" aria-pressed="false">Team</button>
+  </nav>
+  <div id="wait" role="status"><p>Loading…</p><i></i></div>
+  <main hidden></main>
+  <noscript>The demo needs JavaScript.</noscript>
+  <script type="module" src="demo.js"></script>
+</body>
+</html>

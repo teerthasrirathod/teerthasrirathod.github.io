@@ -16,7 +16,7 @@
   "use strict";
   const A = (window.CampusApp = window.CampusApp || {});
   // Filled in by tools/app_site.mjs, which puts all files into one page: the version, and the line on which each file begins.
-  const VERSION = "ca39ee3ac9ef", FILES = "crash.js:11,phone-size.js:114,qrcode.min.js:716,radarGeo.js:723,lightMap.js:870,rides.js:1015,logic.js:1254,groups.js:1445,ask.js:1516,who.js:1544,art.js:1658,icons.js:1754,heritage.js:1788,sky.js:1848,weather.js:1889,fx.js:2086,find.js:2109,market.js:2185,outlines.js:2219,study.js:2239,guides.js:2354,studio.js:2359,learn.js:2475,quiz.js:2631,syllabus.js:2829,mindmap.js:2926,barcode.js:2971,reader.js:3037,exams.js:3156,services.js:3160,cloud.js:3220,entry.js:3566,cloudui.js:3684,people.js:4002,surveys.js:4170,wanted.js:4265,talk.js:4358,cases.js:4577,gym.js:4649,player.js:4814,hub.js:4827,chat.js:4946,film.js:5168,safety.js:5203,shops.js:5258,usage.js:5566,ids.js:5606,rideowner.js:5849,team.js:5906,watch.js:6037,surprise-art.js:6129,surprise.js:6278,spread.js:6306,app.js:6425", KEY = "pantnagar-app:v1:crash", A_DAY = 10, CUT = "[...]";
+  const VERSION = "3bc1a92b43bb", FILES = "crash.js:11,demo.js:114,phone-size.js:182,qrcode.min.js:784,radarGeo.js:791,lightMap.js:938,rides.js:1083,logic.js:1322,groups.js:1513,ask.js:1584,who.js:1612,art.js:1726,icons.js:1822,heritage.js:1856,sky.js:1916,weather.js:1957,fx.js:2154,find.js:2177,market.js:2253,outlines.js:2287,study.js:2307,guides.js:2422,studio.js:2427,learn.js:2543,quiz.js:2699,syllabus.js:2897,mindmap.js:2994,barcode.js:3039,reader.js:3105,exams.js:3224,services.js:3228,cloud.js:3288,entry.js:3634,cloudui.js:3752,people.js:4073,surveys.js:4241,wanted.js:4336,talk.js:4429,cases.js:4648,gym.js:4720,player.js:4885,hub.js:4898,chat.js:5017,film.js:5239,safety.js:5274,shops.js:5329,usage.js:5637,ids.js:5677,rideowner.js:5920,team.js:5977,watch.js:6108,surprise-art.js:6200,surprise.js:6349,spread.js:6377,app.js:6496", KEY = "pantnagar-app:v1:crash", A_DAY = 10, CUT = "[...]";
   A.version = /^[0-9a-f]{12}$/.test(VERSION) ? VERSION : "dev";
   const str = (f) => { try { const v = f(); return typeof v === "string" ? v : ""; } catch { return ""; } };
 
@@ -107,6 +107,74 @@
   };
   addEventListener("error", (e) => notice(e.error, e.message, e.filename, e.lineno));
   addEventListener("unhandledrejection", (e) => notice(e.reason === undefined ? null : e.reason, "", "", 0));
+})();
+
+</script>
+  <script>
+/* The demo (campus/demo/): the same app, shown inside the demo page, with made-up people. This file is loaded by the app and by the
+   tuk-tuk page before anything that asks or keeps something. Everywhere else it only knows how to open the demo. Inside the demo it makes sure that nothing can reach the real service or the person's own
+   login: what the page keeps, asks and sends goes to the demo page, which answers from a database in this browser's memory. */
+(() => {
+  "use strict";
+  // In the app itself: an ID such as demo-student (cloudui.js) lays the demo over the whole screen. The address stays as it is.
+  const A = (window.CampusApp = window.CampusApp || {});
+  A.openDemo = (as) => {
+    if (host) { window.top.location.reload(); return; }   // already inside the demo: begin again
+    const frame = document.createElement("iframe");
+    frame.src = `../demo/?as=${as}`; frame.title = "Demo"; frame.allow = "geolocation";
+    frame.style.cssText = "position:fixed;inset:0;width:100%;height:100%;border:0;z-index:2147483647;background:#f4f4f7";
+    document.body.append(frame); document.documentElement.style.overflow = "hidden";
+  };
+  let host = null;
+  const role = (/^campus-demo:(student|driver|team)$/.exec(window.name) || [])[1];
+  if (!role) return;
+  try { host = window.parent !== window && window.parent.CampusDemo; } catch { /* another site's page: not the demo */ }
+  if (!host) { window.name = ""; return; }
+
+  // What the app keeps on a phone: here a box of its own for each of the three people, gone when the demo page closes.
+  const shelf = (box) => {
+    const own = {
+      getItem: (k) => (Object.hasOwn(box, k) ? box[k] : null),
+      setItem: (k, v) => { box[k] = String(v); },
+      removeItem: (k) => { delete box[k]; },
+      clear: () => { for (const k of Object.keys(box)) delete box[k]; },
+      key: (i) => Object.keys(box)[i] ?? null,
+    };
+    return new Proxy(box, {
+      get: (_, k) => (k === "length" ? Object.keys(box).length : own[k] || box[k]),
+      set: (_, k, v) => { box[k] = String(v); return true; },
+    });
+  };
+  const replace = (on, name, value) => Object.defineProperty(on, name, { configurable: true, get: () => value });
+  replace(window, "localStorage", shelf(host.kept(role)));
+  replace(window, "sessionStorage", shelf(host.kept(role + ":visit")));
+
+  // Every question to the service is answered by the demo page.
+  const real = window.fetch.bind(window);
+  window.fetch = async (input, init = {}) => {
+    const address = new URL(String((input && input.url) || input), document.baseURI);
+    if (!/^\/(?:rest|auth|storage|functions|realtime)\/v1\//.test(address.pathname)) return real(input, init);
+    const a = await host.answer(role, { method: init.method || "GET", path: address.pathname, query: address.search, body: init.body });
+    return new Response(a.body, { status: a.status, headers: { "Content-Type": a.type || "application/json" } });
+  };
+  // No live line, no alerts, no copy of the app for later.
+  window.WebSocket = class { constructor() { this.readyState = 0; } send() {} close() { this.readyState = 3; } };
+  const never = new Promise(() => {});
+  replace(navigator, "serviceWorker", { ready: never, controller: null, register: () => never, getRegistration: async () => undefined, addEventListener() {} });
+
+  // Visitors are seldom on the campus, and a ride needs a place there.
+  const here = () => ({ coords: { ...host.place(role), accuracy: 8, altitude: null, altitudeAccuracy: null, heading: null, speed: 0 }, timestamp: Date.now() });
+  const watches = new Map();
+  let last = 0;
+  replace(navigator, "geolocation", {
+    getCurrentPosition: (ok) => { setTimeout(() => ok(here()), 80); },
+    watchPosition: (ok) => { const id = ++last; setTimeout(() => ok(here()), 80); watches.set(id, setInterval(() => ok(here()), 2000)); return id; },
+    clearWatch: (id) => { clearInterval(watches.get(id)); watches.delete(id); },
+  });
+  if (navigator.permissions) {
+    const ask = navigator.permissions.query.bind(navigator.permissions);
+    navigator.permissions.query = (what) => (what && what.name === "geolocation" ? Promise.resolve({ state: "granted", addEventListener() {} }) : ask(what));
+  }
 })();
 
 </script>
@@ -3797,6 +3865,9 @@ window.CAMPUS_SERVICES = (() => {
       for (const b of app.querySelectorAll("[data-by]")) b.onclick = () => { hold(); v.by = b.dataset.by; S.login(); };
       const eye = $("[data-eye]"); if (eye) eye.onclick = () => { const i = $("[name=password]"), on = i.type === "password"; i.type = on ? "text" : "password"; eye.textContent = on ? "Hide" : "Show"; eye.setAttribute("aria-pressed", on); };
       onForm((x, wrong) => {
+        // Three IDs open the app with made-up people (campus/demo/), right here. No password is asked, because there is nothing real behind them.
+        const demo = !join && /^demo[-_ ]?(student|driver|team)$/i.exec(x.email.trim());
+        if (demo) { A.openDemo(demo[1].toLowerCase()); return ""; }
         // Each step is checked with the rules of the whole registration, the later answers filled in for it.
         const last = at === 4 || at === "d2", bad = !join ? (!x.email.trim() || !x.password ? "Write your number or email, and your PIN." : "") : at === 3 ? badWho(v.role, x) : C.badJoin({ name: card ? "Student" : v.name, email: "a@b.co", password: "fill-in-12", ...x });
         if (bad) return bad;
