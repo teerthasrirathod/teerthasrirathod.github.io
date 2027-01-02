@@ -234,6 +234,7 @@
     riding: ["The ride has already begun.", "सवारी शुरू हो चुकी है।"],
     on_duty: ["You are on duty as a driver. End that first.", "आप ड्यूटी पर हैं। पहले उसे खत्म करें।"],
     not_allowed: ["This is not yours to change.", "इसे आप नहीं बदल सकते।"],
+    papers_new: ["The driver has sent other papers since. Open them again.", "ड्राइवर ने नए कागज़ भेजे हैं। उन्हें फिर से देखें।"],
     papers: ["All three papers are needed: licence, registration and insurance.", "तीनों कागज़ ज़रूरी हैं: लाइसेंस, गाड़ी के कागज़ और बीमा।"],
     failed: ["That did not work. Try again.", "यह नहीं हुआ। फिर कोशिश करें।"],
   };
@@ -431,7 +432,7 @@
       setTester: (id, yes) => V("set_tester", { who: id, yes: !!yes }).then(() => {}),
       drivers: async () => local(await V("drivers")),
       // After a no the photos are deleted: they are not needed any more.
-      decide: async (id, what, note, papers) => { await V("decide", { who: id, what, words: text(note, 300) }); if (what === "no" && papers) await file("DELETE", BOX, JSON.stringify({ prefixes: PAPERS.map((k) => papers[k]) })).catch(() => {}); },
+      decide: async (id, what, note, papers) => { await V("decide", { who: id, what, words: text(note, 300), ...(what === "ok" && papers && papers.at ? { looked: papers.at } : {}) }); if (what === "no" && papers) await file("DELETE", BOX, JSON.stringify({ prefixes: PAPERS.map((k) => papers[k]) })).catch(() => {}); },
       reports: async () => local(await V("reports")),
       closeReport: (id, note) => V("report_close", { report: id, words: text(note, 300) }).then(() => {}),
     };

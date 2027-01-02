@@ -16,7 +16,7 @@
   "use strict";
   const A = (window.CampusApp = window.CampusApp || {});
   // Filled in by tools/app_site.mjs, which puts all files into one page: the version, and the line on which each file begins.
-  const VERSION = "e0c247ad96a0", FILES = "crash.js:11,phone-size.js:110,qrcode.min.js:708,radarGeo.js:715,lightMap.js:862,rides.js:1007,logic.js:1245,groups.js:1436,ask.js:1507,who.js:1535,art.js:1649,icons.js:1745,heritage.js:1779,sky.js:1839,weather.js:1880,fx.js:2077,find.js:2100,market.js:2176,outlines.js:2210,study.js:2230,guides.js:2345,studio.js:2350,learn.js:2466,quiz.js:2622,syllabus.js:2820,mindmap.js:2917,barcode.js:2962,reader.js:3028,exams.js:3147,services.js:3151,cloud.js:3211,entry.js:3543,cloudui.js:3661,people.js:3972,surveys.js:4140,wanted.js:4235,talk.js:4328,cases.js:4547,gym.js:4619,player.js:4784,hub.js:4797,chat.js:4916,film.js:5138,safety.js:5173,shops.js:5228,usage.js:5494,ids.js:5534,rideowner.js:5721,team.js:5778,watch.js:5907,surprise-art.js:5999,surprise.js:6148,spread.js:6176,app.js:6284", KEY = "pantnagar-app:v1:crash", A_DAY = 10, CUT = "[...]";
+  const VERSION = "4b7790f20c6a", FILES = "crash.js:11,phone-size.js:110,qrcode.min.js:708,radarGeo.js:715,lightMap.js:862,rides.js:1007,logic.js:1246,groups.js:1437,ask.js:1508,who.js:1536,art.js:1650,icons.js:1746,heritage.js:1780,sky.js:1840,weather.js:1881,fx.js:2078,find.js:2101,market.js:2177,outlines.js:2211,study.js:2231,guides.js:2346,studio.js:2351,learn.js:2467,quiz.js:2623,syllabus.js:2821,mindmap.js:2918,barcode.js:2963,reader.js:3029,exams.js:3148,services.js:3152,cloud.js:3212,entry.js:3544,cloudui.js:3662,people.js:3973,surveys.js:4141,wanted.js:4236,talk.js:4329,cases.js:4548,gym.js:4620,player.js:4785,hub.js:4798,chat.js:4917,film.js:5139,safety.js:5174,shops.js:5229,usage.js:5495,ids.js:5535,rideowner.js:5731,team.js:5788,watch.js:5917,surprise-art.js:6009,surprise.js:6158,spread.js:6186,app.js:6305", KEY = "pantnagar-app:v1:crash", A_DAY = 10, CUT = "[...]";
   A.version = /^[0-9a-f]{12}$/.test(VERSION) ? VERSION : "dev";
   const str = (f) => { try { const v = f(); return typeof v === "string" ? v : ""; } catch { return ""; } };
 
@@ -1033,6 +1033,7 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
     riding: ["The ride has already begun.", "सवारी शुरू हो चुकी है।"],
     on_duty: ["You are on duty as a driver. End that first.", "आप ड्यूटी पर हैं। पहले उसे खत्म करें।"],
     not_allowed: ["This is not yours to change.", "इसे आप नहीं बदल सकते।"],
+    papers_new: ["The driver has sent other papers since. Open them again.", "ड्राइवर ने नए कागज़ भेजे हैं। उन्हें फिर से देखें।"],
     papers: ["All three papers are needed: licence, registration and insurance.", "तीनों कागज़ ज़रूरी हैं: लाइसेंस, गाड़ी के कागज़ और बीमा।"],
     failed: ["That did not work. Try again.", "यह नहीं हुआ। फिर कोशिश करें।"],
   };
@@ -1230,7 +1231,7 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
       setTester: (id, yes) => V("set_tester", { who: id, yes: !!yes }).then(() => {}),
       drivers: async () => local(await V("drivers")),
       // After a no the photos are deleted: they are not needed any more.
-      decide: async (id, what, note, papers) => { await V("decide", { who: id, what, words: text(note, 300) }); if (what === "no" && papers) await file("DELETE", BOX, JSON.stringify({ prefixes: PAPERS.map((k) => papers[k]) })).catch(() => {}); },
+      decide: async (id, what, note, papers) => { await V("decide", { who: id, what, words: text(note, 300), ...(what === "ok" && papers && papers.at ? { looked: papers.at } : {}) }); if (what === "no" && papers) await file("DELETE", BOX, JSON.stringify({ prefixes: PAPERS.map((k) => papers[k]) })).catch(() => {}); },
       reports: async () => local(await V("reports")),
       closeReport: (id, note) => V("report_close", { report: id, words: text(note, 300) }).then(() => {}),
     };
@@ -3484,7 +3485,7 @@ window.CAMPUS_SERVICES = (() => {
   C.idClaim = (v) => rpcs("id_claim", v); C.idForget = async () => { const l = (await call("/storage/v1/object/list/cards", { method: "POST", body: { prefix: C.uid(), limit: 100 } })) || []; if (l.length) await call("/storage/v1/object/cards", { method: "DELETE", body: { prefixes: l.map((f) => `${C.uid()}/${f.name}`) } }); return rpcs("id_forget"); };
   // After the ID the server may know the year of study better than the page does.
   C.fresh = async () => { const r = await call(`/rest/v1/profiles?id=eq.${C.uid()}`); if (r && r[0]) { C.profile = r[0]; write(WHO, C.profile); } };
-  C.idMine = () => rpcs("id_mine"); C.idList = () => rpcs("id_list"); C.idCounts = () => rpcs("id_counts");
+  C.idMine = () => rpcs("id_mine"); C.idList = () => rpcs("id_list"); C.idAccepted = async () => { try { return (await rpcs("id_accepted")) || []; } catch (e) { if (e.status === 404) return []; throw e; } }; C.idCounts = () => rpcs("id_counts");
   C.idSave = async (v, blob) => { let card = ""; if (blob) { card = `${C.uid()}/${Date.now().toString(36)}${b64(crypto.getRandomValues(new Uint8Array(12))).toLowerCase().replace(/[^0-9a-z]/g, "")}.jpg`; await call("/storage/v1/object/cards/" + card, { method: "POST", body: blob, headers: { "Content-Type": "image/jpeg" } }); }
     try { localStorage.removeItem("pantnagar-app:v1:card-gone"); const r = await rpcs("id_save", { ...v, card }); if (card) uncard(card); return r; } catch (e) { if (card) await call("/storage/v1/object/cards", { method: "DELETE", body: { prefixes: [card] } }).catch(() => {}); throw e; } };
   // Older cards of mine go when a new one is sent.
@@ -5627,11 +5628,11 @@ window.CAMPUS_SERVICES = (() => {
         <label class="drop idcard"><span data-prev>${A.UI.camera}<b>${saved ? "Only needed if your details changed" : "Take a photo of your card"}</b><small>The barcode, your name, course and year must be sharp.<br>You may cover your birthday, address and phone number.</small></span><input type="file" accept="image/*" data-photo aria-label="Photo of your ID card"></label>
         <p class="warn1">Read by itself on your phone. The photo is not sent to us, and no person sees it.</p><div data-card aria-live="polite"></div>
         <div data-rest hidden><div data-batch>${radio("joined", "Which batch? <small>The year you joined</small>", years.map((y) => [y, y]), first, "five")}</div><label class="latt"><input type="checkbox" name="lateral"${was && was.lateral_entry ? " checked" : ""}><span>I came by lateral entry</span></label>${radio("sex", "I am a", [["f", "Woman"], ["m", "Man"]], was ? was.sex : "", "two2")}<div data-halls></div><p class="err" role="alert"></p><button class="btn main">${saved ? "Save" : "Send for approval"}</button></div></form>
-        <p class="dim">${A.UI.lock.replace("<svg", '<svg class="lk"')}We keep your number and what you choose here, to keep strangers out. Until somebody has decided, also what the phone read: course, year, and whether your name was there. <b>You can delete it all yourself, here, at any time.</b> Your number is never shown to other students. This is not an official university check.</p>${must() ? '<p class="dim"><a href="#me">My account: sign out or delete</a> · <a href="#help">Emergency numbers</a> · <a href="../privacy.html">Privacy policy</a></p>' : ""}`, must() ? "" : "#groups");
+        <p class="dim">${A.UI.lock.replace("<svg", '<svg class="lk"')}We keep your number and what you choose here, to keep strangers out. Until somebody has decided, also what the phone read: course, year, and whether your name was there. <b>You can delete your number yourself, here, at any time.</b> Once accepted, your year, hostel and whether you are a woman or a man stay until you delete your account. Your number is never shown to other students. This is not an official university check.</p>${must() ? '<p class="dim"><a href="#me">My account: sign out or delete</a> · <a href="#help">Emergency numbers</a> · <a href="../privacy.html">Privacy policy</a></p>' : ""}`, must() ? "" : "#groups");
       // The details belong to the student: gone with two taps, any time.
       if (was) {
-        const el = document.createElement("div"); el.className = "cardgone"; el.innerHTML = was.num ? `<span><b>Your ID details</b><small>${was.state === "ok" ? "Your hostel group stays open without them." : "If you delete them, your request is taken back."}</small></span><button type="button" class="btn stop" data-gone>Delete</button>` : "<span><b>Your ID details are deleted ✓</b><small>Your hostel group stays open.</small></span>"; $("form.idf").before(el);
-        const b = el.querySelector("[data-gone]"); if (b) b.onclick = async () => { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = "Tap again"; setTimeout(() => { if (b.isConnected && !b.disabled) { delete b.dataset.sure; b.textContent = "Delete"; } }, 3500); return; } b.disabled = true; try { C.idGiven((await C.idForget()) === "ok"); toast("Your ID details are deleted"); if (here() === at) S.id(); } catch (e) { b.disabled = false; toast(C.say(e)); } };
+        const el = document.createElement("div"); el.className = "cardgone"; el.innerHTML = was.num ? `<span><b>${was.state === "ok" ? "Your ID number" : "Your ID details"}</b><small>${was.state === "ok" ? "Your hostel group stays open without them." : "If you delete them, your request is taken back."}</small></span><button type="button" class="btn stop" data-gone>Delete</button>` : "<span><b>Your ID number is deleted ✓</b><small>Your hostel group stays open.</small></span>"; $("form.idf").before(el);
+        const b = el.querySelector("[data-gone]"); if (b) b.onclick = async () => { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = "Tap again"; setTimeout(() => { if (b.isConnected && !b.disabled) { delete b.dataset.sure; b.textContent = "Delete"; } }, 3500); return; } b.disabled = true; try { const kept = (await C.idForget()) === "ok"; C.idGiven(kept); toast(kept ? "Your ID number is deleted" : "Your ID details are deleted"); if (here() === at) S.id(); } catch (e) { b.disabled = false; toast(C.say(e)); } };
       }
       const f = $("form"), about = () => ({ ...p, degree: (st.read && st.read.degree) || p.degree });
       const draw = () => {
@@ -5698,7 +5699,16 @@ window.CAMPUS_SERVICES = (() => {
     // --- For the people who run the app ---------------------------------------------------------------------------
     S.ids = async () => {
       if (!live()) { location.replace("#home"); return; }
-      const at = here(), back = C.profile.admin ? "#dashboard" : "#groups"; page("Student IDs", '<p>Accept only who lives there. The phone read these cards; it cannot know whose hand held them.</p><div data-box><p class="dim">Loading…</p></div><div data-sum></div>', back);
+      const at = here(), back = C.profile.admin ? "#dashboard" : "#groups"; page("Student IDs", '<p>Accept only who lives there. The phone read these cards; it cannot know whose hand held them.</p><div data-box><p class="dim">Loading…</p></div><div data-ok></div><div data-sum></div>', back);
+      const undo = async () => {
+        const box = $("[data-ok]"); let g; try { g = await C.idAccepted(); } catch { return; } if (here() !== at || !box) return;
+        box.innerHTML = g.length ? `<details><summary class="btn">Accepted in the last 14 days (${g.length})</summary><p class="dim">Was one of them wrong? Taking it back closes the groups, and the student has to send the ID again.</p>${ul(g.map((x, i) => `<li><div class="row"><span><b>${esc(x.name)}</b><small>${esc([x.line, x.hostel_name || "no hostel"].filter(Boolean).join(", "))}</small></span><button type="button" class="btn sm stop" data-back="${i}">Take back</button></div></li>`).join(""))}</details>` : "";
+        for (const b of box.querySelectorAll("[data-back]")) b.onclick = async () => {
+          const x = g[+b.dataset.back]; if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = "Tap again"; setTimeout(() => { if (b.isConnected && !b.disabled) { delete b.dataset.sure; b.textContent = "Take back"; } }, 3500); return; }
+          b.disabled = true; try { await C.idDecide(x.person, false, "It was accepted by mistake. Please send your ID again.", ""); toast(`${x.name.split(" ")[0]}: taken back`); b.closest("li").remove(); } catch (e) { b.disabled = false; b.textContent = "Take back"; toast(C.say(e)); }
+        };
+      };
+      undo();
       let l, c; try { [l, c] = await Promise.all([C.idList(), C.idCounts(), A.teamMe()]).then((r) => { if (!r[2]) location.replace("#home"); return r; }); } catch (e) { if (here() === at) failed($("[data-box]"), e, S.ids); return; } if (here() !== at) return;
       const by = new Map(); for (const r of c) { const k = r.joined; if (!by.has(k)) by.set(k, { f: [], m: [] }); by.get(k)[r.sex].push(r); }
       const sum = (x) => x.reduce((n, r) => n + Number(r.n), 0), names = (x) => x.map((r) => `${esc(r.hostel_name || "No hostel")} ${r.n}`).join(", ") || "Nobody yet";
@@ -5708,7 +5718,7 @@ window.CAMPUS_SERVICES = (() => {
         <dl class="says">${[["Number", `<b>${esc(x.num)}</b>`], ["On the card", esc(says(x, "course"))], [says(x, "year") ? "Admission" : "Batch", `${x.joined}${x.lateral_entry ? ", lateral entry" : ""}${says(x, "year") || !x.card_says ? "" : ", chosen"}`], ["Hostel", `${esc(x.hostel_name || "Lives in no hostel")}, ${x.sex === "f" ? "woman" : "man"}`]].filter((r) => r[1]).map(([t, v]) => `<dt>${t}</dt><dd>${v}</dd>`).join("")}</dl>
         <button class="btn main wide" data-yes>Accept</button><p class="lab">Reject</p><div class="acts">${A.ID_NO.map(([t], n) => `<button class="btn sm stop" data-w="${n}">${t}</button>`).join("")}</div></article>`).join("")}` : "<p>Nothing is waiting.</p>";
       for (const a of app.querySelectorAll(".idc")) {
-        const x = l[+a.dataset.i], end = async (yes, why = "") => { for (const b of a.querySelectorAll("button")) b.disabled = true; try { await C.idDecide(x.person, yes, why, x.card); toast(`${x.name.split(" ")[0]}: ${yes ? "accepted" : "rejected"}`); a.remove(); if (here() === at) count(); A.teamMe(true).catch(() => {}); } catch (e) { for (const b of a.querySelectorAll("button")) b.disabled = false; toast(C.say(e)); } };
+        const x = l[+a.dataset.i], end = async (yes, why = "") => { for (const b of a.querySelectorAll("button")) b.disabled = true; try { await C.idDecide(x.person, yes, why, x.card); toast(`${x.name.split(" ")[0]}: ${yes ? "accepted" : "rejected"}`); a.remove(); if (here() === at) { count(); undo(); } A.teamMe(true).catch(() => {}); } catch (e) { for (const b of a.querySelectorAll("button")) b.disabled = false; toast(C.say(e)); } };
         if (x.card) a.querySelector("[data-see]").onclick = async (e) => { const b = e.currentTarget; b.disabled = true; try { const u = URL.createObjectURL(await C.cardFile(x.card)); b.outerHTML = `<img src="${u}" alt="Card of ${esc(x.name)}">`; } catch (y) { b.disabled = false; toast(C.say(y)); } };
         a.querySelector("[data-yes]").onclick = () => end(true); for (const w of a.querySelectorAll("[data-w]")) w.onclick = () => end(false, A.ID_NO[+w.dataset.w][1]);
       }
@@ -5764,7 +5774,7 @@ window.CAMPUS_SERVICES = (() => {
           box.innerHTML = all.length ? ul(all.map((p) => `<li><div class="row"><span><b>${esc(p.name)}</b><small>${esc(p.line)}</small></span><button class="btn" style="min-height:58px" data-test="${esc(p.id)}">Add</button></div></li>`).join("")) : "<p>Nobody by that name. Only drivers and people who chose public are found.</p>"; for (const b of box.querySelectorAll("[data-test]")) b.onclick = () => test(b, b.dataset.test, true);
         };
         // A no and a stop take effect at once, so they are asked twice.
-        const go = (b, sure, fn) => { b.onclick = async () => { if (sure && !b.dataset.sure) { b.dataset.sure = 1; b.textContent = "Tap again"; return; } b.disabled = true; try { await fn(b.closest("article").querySelector("[data-note]").value.trim()); toast("Saved"); if (here() === at) await draw(); } catch (e) { b.disabled = false; toast((e && e.say) || "That did not work. Try again."); } }; };
+        const go = (b, sure, fn) => { b.onclick = async () => { if (sure && !b.dataset.sure) { b.dataset.sure = 1; b.textContent = "Tap again"; return; } b.disabled = true; try { await fn(b.closest("article").querySelector("[data-note]").value.trim()); toast("Saved"); if (here() === at) await draw(); } catch (e) { b.disabled = false; toast((e && e.say) || "That did not work. Try again."); if (e && e.code === "papers_new" && here() === at) await draw(); } }; };
         for (const b of app.querySelectorAll("[data-to]")) go(b, b.dataset.to !== "ok", (n) => { const id = b.closest("[data-d]").dataset.d; return R.decide(id, b.dataset.to, n, (l.find((x) => x.id === id) || {}).papers); });
         for (const b of app.querySelectorAll("[data-close]")) go(b, false, (n) => { const id = b.closest("[data-r]").dataset.r, x = r.find((o) => String(o.id) === id); return R.closeReport(x.id, n); });
       };
@@ -6181,8 +6191,6 @@ window.CAMPUS_SERVICES = (() => {
 
   // The address to share (README, "Two addresses"). With "app/", so that a link with a screen after the # opens the app and not the 3D map.
   A.SHARE_URL = "https://pantnagar-io.github.io/Campus-App/app/";
-  // Turn on in the same change that puts tuk-tuk booking live: until then nobody may be told about it.
-  A.RIDES_LIVE = false;
 
   // [key, for whom, screen the link opens, Hinglish, English]
   A.MESSAGES = [
@@ -6192,13 +6200,16 @@ window.CAMPUS_SERVICES = (() => {
     ["market", "Buy and sell", "#join", "Kuch bechna hai, koi skill offer karni hai, ya kuch banwana hai? Pantnagar Campus ke Market mein likho. Deal se pehle saamne milo aur saaman dekh lo. Account 18 saal se.", "Something to sell, a skill to offer, or something you want made? Post it in the Market on Pantnagar Campus. Meet in person and check the item before you pay. Accounts from 18."],
     ["cr", "Class representative", "#join/student", "Hi, hum kuch students ne Pantnagar Campus app banayi hai (official university app nahi). Isme exam dates, study tools aur class group hai. Aapko theek lage to apni class mein share kar dijiye. Jo kami dikhe, app ke Feedback mein likhiye. Koi pressure nahi.", "Hi, a few of us students built the Pantnagar Campus app (it is not an official university app). It has exam dates, study tools and class groups. If you find it useful, please share it with your class. Tell us what is missing through Feedback in the app. No pressure at all."],
     ["alumni", "Alumni", "#join/alumni", "Respected Sir/Ma'am, hum Pantnagar ke students ek app bana rahe hain jo students, teachers aur alumni ko jodti hai. Degree aur saal chunkar aap apna batch aur department dhoondh sakte hain. Yeh student project hai, university ki official service nahi. Aap judein aur batayein ki aapko kya theek lagta hai, to humein khushi hogi.", "Respected Sir/Ma'am, we are students at Pantnagar building an app that brings students, teachers and alumni together. Choose your degree and year to find your batch and department. It is a student project, not an official university service. We would be grateful if you joined and told us what you think."],
+    ["teacher", "Teachers", "#join/teacher", "Respected Sir/Ma'am, hum Pantnagar ke kuch students ek app bana rahe hain jo students, teachers aur alumni ko ek jagah laati hai: exam dates, hostel aur office numbers, aur class aur department ke groups. Yeh student project hai, university ki official service nahi. Thoda waqt mile to dekhiye aur batayein ki aapke kaam ka kya hoga.", "Respected Sir/Ma'am, a few of us students at Pantnagar are building one app that brings students, teachers and alumni together: exam dates, hostel and office numbers, and groups for each class and department. It is a student project, not an official university service. If you have a few minutes, please have a look and tell us what would be useful to you."],
+    ["staff", "Staff", "#join/staff", "Respected Sir/Ma'am, hum Pantnagar ke kuch students ne ek app banayi hai: hostel aur office ke phone numbers, fees aur forms ke links, campus shops ke menu aur groups. Yeh student project hai, university ki official service nahi. Dekhiye, aur koi number ya link galat lage to app ke Feedback mein batayein.", "Respected Sir/Ma'am, a few of us students at Pantnagar have built an app with hostel and office phone numbers, links for fees and forms, menus of campus shops, and groups. It is a student project, not an official university service. Please have a look, and if a number or a link is wrong, tell us through Feedback in the app."],
   ];
+  // The app knows no fare today. When payment inside the app goes live, the two texts below and the tuk-tuk poster change with it.
   A.RIDE_MESSAGES = [
     ["ride", "Tuk-tuk: students", "../tuktuk/#student", "Ab Pantnagar Campus app mein tuk-tuk maango. Driver haan kare to map pe aata dekho, baithte waqt start code batao, kiraya driver se tay karke cash do. Account chahiye, sirf 18+. Students ki banayi app hai, university ki official service nahi.", "Ask for a tuk-tuk in Pantnagar Campus. When a driver accepts, watch it come on the map, tell the start code as you get in, and pay the driver in cash, at the fare you agree. Needs an account, 18 and over. Made by students, not an official university service."],
     // For drivers there is one text, in Hindi.
-    ["driver", "Tuk-tuk: drivers", "#driver", "भैया, Pantnagar Campus ऐप में टुक-टुक बुकिंग है। चलाने के लिए चाहिए: इंटरनेट और लोकेशन वाला स्मार्टफ़ोन; ड्यूटी के समय ऐप का पेज स्क्रीन पर खुला रहे; और टीम की मंज़ूरी (ऐप में \"Driver\" चुनकर खाता बनाएँ, उम्र 18+, फिर अपना नाम और टुक-टुक नंबर भेजें)। किराया आप और सवारी तय करेंगे, पैसा नकद। यह छात्रों की बनाई ऐप है, विश्वविद्यालय की आधिकारिक सेवा नहीं।", ""],
+    ["driver", "Tuk-tuk: drivers", "#driver", "भैया, Pantnagar Campus ऐप में टुक-टुक बुकिंग है। चलाने के लिए चाहिए: इंटरनेट और लोकेशन वाला स्मार्टफ़ोन, और ड्राइविंग लाइसेंस, रजिस्ट्रेशन (RC) और बीमा की साफ़ फ़ोटो। नीचे के लिंक से ड्राइवर का खाता बनाइए (उम्र 18+), फिर अपना नाम, टुक-टुक नंबर और तीनों कागज़ भेजिए। टीम की मंज़ूरी के बाद ड्यूटी चालू कर सकेंगे। ड्यूटी के समय ऐप का पेज स्क्रीन पर खुला रहे। किराया आप और सवारी तय करेंगे, पैसा नकद। यह छात्रों की बनाई ऐप है, विश्वविद्यालय की आधिकारिक सेवा नहीं।", ""],
   ];
-  A.messages = (lang, rides = A.RIDES_LIVE) => [...(rides ? A.RIDE_MESSAGES : []), ...A.MESSAGES].map(([key, who, at, hi, en]) => ({ key, who, text: `${(lang === "en" && en) || hi}\n${new URL(at, A.SHARE_URL).href}` }));
+  A.messages = (lang, rides = false) => [...(rides ? A.RIDE_MESSAGES : []), ...A.MESSAGES].map(([key, who, at, hi, en]) => ({ key, who, text: `${(lang === "en" && en) || hi}\n${new URL(at, A.SHARE_URL).href}` }));
 
   const WORDS = {
     hi: { foot: ["Students ki banayi app.", "University ki official service nahi."] },
@@ -6210,7 +6221,7 @@ window.CAMPUS_SERVICES = (() => {
     { key: "campus", who: "Campus life", hi: { head: ["HOSTEL.", "CLASS.", "CAMPUS."], line: "Groups, zaroori numbers, market aur 3D campus, phone par.", note: "Free. Account 18+." }, en: { head: ["HOSTEL.", "CLASS.", "CAMPUS."], line: "Groups, important numbers, a market and the campus in 3D, on your phone.", note: "Free. Accounts from 18." } },
     { key: "ride", who: "Tuk-tuk", rides: true, hi: { head: ["TUK-TUK", "BULAO"], steps: [["App mein tuk-tuk maango", "Kahan se, kahan tak"], ["Map pe aata dekho", "Jab driver haan kar de"], ["Start code batao", "Baithte waqt, driver ko"], ["Cash do", "Kiraya driver se tay karo"]], note: "Account chahiye. Sirf 18+." }, en: { head: ["CALL A", "TUK-TUK"], steps: [["Ask in the app", "From where, to where"], ["Watch it on the map", "Once a driver accepts"], ["Tell the start code", "To the driver, as you get in"], ["Pay in cash", "Agree the fare with the driver"]], note: "Needs an account. 18 and over." } },
   ];
-  A.posters = (rides = A.RIDES_LIVE) => A.POSTERS.filter((p) => rides || !p.rides);
+  A.posters = (rides = false) => A.POSTERS.filter((p) => rides || !p.rides);
 
   // Lines of `text` that fit into `width`, in the font that is set on the canvas.
   A.wrap = (ctx, text, width) => String(text).split(" ").reduce((l, w) => { const t = l.length ? l[l.length - 1] + " " + w : w; if (l.length && ctx.measureText(t).width <= width) l[l.length - 1] = t; else l.push(w); return l; }, []);
@@ -6253,8 +6264,11 @@ window.CAMPUS_SERVICES = (() => {
 
   A.spreadScreens = ({ S, app, page, esc, share, download, toast }) => {
     const SIZES = { status: [1080, 1920], a4: [1240, 1754] };
-    S.share = async (_, q) => {
-      const lang = q && q.get("l") === "en" ? "en" : "hi", list = A.messages(lang), posters = A.posters(), at = location.hash;
+    // Tuk-tuk texts and their poster show only while booking is open for everybody: the owner's switch, asked of the server.
+    // A guest cannot ask it, so a guest is not shown them unless the app has already heard "open".
+    let open = false, run = 0;
+    const show = async (q, rides) => {
+      const lang = q && q.get("l") === "en" ? "en" : "hi", list = A.messages(lang, rides), posters = A.posters(rides), at = location.hash, n = ++run;
       page("Share the app", `<p>Ready messages and posters. Nothing goes anywhere until you pick who gets it. In a group, ask its admin first.</p>
         <nav class="segs" aria-label="Language">${[["hi", "Hinglish"], ["en", "English"]].map(([k, t]) => `<a href="#share?l=${k}"${k === lang ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</nav>
         <h2>Messages</h2>${list.map((m, i) => `<div class="card"><b>${esc(m.who)}</b><p class="spread">${esc(m.text)}</p><div class="acts"><button class="btn" data-send="${i}">Share</button><button class="btn" data-copy="${i}">Copy</button></div></div>`).join("")}
@@ -6263,7 +6277,7 @@ window.CAMPUS_SERVICES = (() => {
       for (const b of app.querySelectorAll("[data-copy]")) b.onclick = async () => { try { await navigator.clipboard.writeText(list[+b.dataset.copy].text); toast("Copied."); } catch { toast("Could not copy."); } };
       // A canvas does not wait for a font, so the app's two fonts are asked for first.
       try { await Promise.all([document.fonts.load("800 100px Anek"), document.fonts.load("600 100px Inter")]); } catch { /* the phone's own font is drawn */ }
-      if (location.hash !== at) return;
+      if (n !== run || location.hash !== at) return;
       for (const c of app.querySelectorAll("[data-poster]")) draw(c, ...SIZES.status, posters[+c.dataset.poster], lang);
       for (const b of app.querySelectorAll("[data-pic]")) b.onclick = () => {
         const p = posters[+b.dataset.pic], size = b.dataset.size, c = document.createElement("canvas"), name = `pantnagar-campus-${p.key}-${size}.png`;
@@ -6275,6 +6289,13 @@ window.CAMPUS_SERVICES = (() => {
           download(name, "image/png", blob);
         }, "image/png");
       };
+    };
+    S.share = async (_, q) => {
+      const at = location.hash, R = (window.TukTuk || {}).rides;
+      show(q, open);
+      if (!R || !R.open || A.guest()) return;
+      let now; try { now = !!(await R.open()); } catch { return; }
+      if (now !== open && location.hash === at) { open = now; show(q, open); }
     };
   };
 })();
