@@ -16,7 +16,7 @@
   "use strict";
   const A = (window.CampusApp = window.CampusApp || {});
   // Filled in by tools/app_site.mjs, which puts all files into one page: the version, and the line on which each file begins.
-  const VERSION = "9d2939b8c1c3", FILES = "crash.js:11,demo.js:114,phone-size.js:182,qrcode.min.js:784,radarGeo.js:791,lightMap.js:938,rides.js:1083,logic.js:1327,groups.js:1518,ask.js:1589,who.js:1617,art.js:1731,icons.js:1827,heritage.js:1861,sky.js:1921,weather.js:1962,fx.js:2159,find.js:2182,market.js:2258,outlines.js:2292,study.js:2312,guides.js:2427,studio.js:2432,learn.js:2548,quiz.js:2704,syllabus.js:2902,mindmap.js:2999,barcode.js:3044,reader.js:3110,exams.js:3229,services.js:3233,cloud.js:3293,entry.js:3639,cloudui.js:3757,people.js:4078,surveys.js:4246,wanted.js:4341,talk.js:4434,cases.js:4653,gym.js:4725,player.js:4890,hub.js:4903,chat.js:5022,film.js:5244,safety.js:5279,shops.js:5334,usage.js:5642,ids.js:5682,rideowner.js:5925,team.js:5982,watch.js:6113,surprise-art.js:6205,surprise.js:6354,spread.js:6382,app.js:6501", KEY = "pantnagar-app:v1:crash", A_DAY = 10, CUT = "[...]";
+  const VERSION = "3dad8974687a", FILES = "crash.js:11,demo.js:114,phone-size.js:182,qrcode.min.js:785,radarGeo.js:792,lightMap.js:939,rides.js:1084,logic.js:1331,groups.js:1522,ask.js:1593,who.js:1621,art.js:1735,icons.js:1831,heritage.js:1865,sky.js:1925,weather.js:1966,fx.js:2163,find.js:2186,market.js:2262,outlines.js:2296,study.js:2316,guides.js:2431,studio.js:2436,learn.js:2552,quiz.js:2708,syllabus.js:2906,mindmap.js:3003,barcode.js:3048,reader.js:3114,exams.js:3233,services.js:3237,cloud.js:3297,entry.js:3643,cloudui.js:3761,people.js:4082,surveys.js:4250,wanted.js:4345,talk.js:4438,cases.js:4657,gym.js:4729,player.js:4894,hub.js:4907,chat.js:5026,film.js:5248,safety.js:5283,shops.js:5338,usage.js:5646,ids.js:5686,rideowner.js:5929,team.js:5992,watch.js:6123,surprise-art.js:6215,surprise.js:6364,spread.js:6392,app.js:6511", KEY = "pantnagar-app:v1:crash", A_DAY = 10, CUT = "[...]";
   A.version = /^[0-9a-f]{12}$/.test(VERSION) ? VERSION : "dev";
   const str = (f) => { try { const v = f(); return typeof v === "string" ? v : ""; } catch { return ""; } };
 
@@ -772,6 +772,7 @@ main .btn.wide + .btn.wide { margin-top: 10px; }
 .opn, .rows small.opn { display: flex; align-items: center; gap: 7px; font-weight: 600; } .opn::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: currentColor; } .opn-yes, .rows small.opn-yes { color: var(--go); } .opn-soon, .rows small.opn-soon { color: var(--warn); } .opn-no, .rows small.opn-no { color: var(--dim); } .opn-no::before { background: none; box-shadow: inset 0 0 0 2px currentColor; } [data-state] .opn { margin-top: 6px; font-size: 16px; }
 
 .cardpic { display: block; } .cardpic img { display: block; width: 100%; border-radius: 16px; }
+.gaps { display: grid; gap: 7px; margin-top: 12px; } .gaps div { display: grid; grid-template-columns: 52px minmax(0, 1fr) 56px; gap: 10px; align-items: center; font-size: 15px; } .gaps span { color: var(--dim); } .gaps i { display: block; width: max(var(--n), 6px); height: 16px; border-radius: 5px; background: var(--go); overflow: hidden; } .gaps u { display: block; height: 100%; background: var(--stop); } .gaps b { font-weight: 640; text-align: right; }
 </style>
 </head>
 <body>
@@ -1242,7 +1243,7 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
     let spot = null, sent = 0;
     const position = () => { sent = now(); return spot && !hidden() && Math.abs(now() - spot.t) < 600000 && driver.state && driver.state.duty ? spot.v : {}; };
     const beat = (s) => (hidden() ? 0 : !s ? PACE.idle : s.ride && !s.ride.ended_at ? PACE.driving : s.offer ? PACE.offer : s.duty ? PACE.duty : PACE.idle);
-    const driver = side(() => ["here", position()], (v) => ({ duty: !!v.duty, phone: v.phone || null, offer: v.offer || null, ride: v.ride || null }), beat);
+    const driver = side(() => ["here", position()], (v) => ({ duty: !!v.duty, phone: v.phone || null, offer: v.offer || null, ride: v.ride || null, wanted: v.wanted || 0 }), beat);
     const n = (x, lo, hi) => (typeof x === "number" && Number.isFinite(x) && x >= lo && x <= hi ? x : null);
 
     let left = 0;
@@ -1272,6 +1273,9 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
       // One of the ready-made messages (TT.WORDS). Both sides may; the answer says which one it was.
       say: (id, what) => both("say", { ride: id, what: text(what, 12) }),
       link: (id, yes) => S("link", { ride: id, yes: !!yes }),
+      // "Tell me when one is free", for an hour: { until, alert }. `from` is only used for the name of the place.
+      wait: async (yes, from) => { const v = await V("wait", { yes: !!yes, a: from && from.lat != null ? place(from) : null }); clock(v.now); return { until: v.until && new Date(Date.parse(v.until) + (shift || 0)).toISOString(), alert: !!v.alert }; },
+      gaps: () => V("gaps"),
       // For somebody without an account: what the link of a ride shows, or null when it shows nothing any more.
       follow: async (link) => { const r = await post("/rest/v1/rpc/ride_follow", { link: text(link, 32) }); if (r.status >= 300) throw fail(r.status === 429 || r.status >= 500 ? "offline" : "failed"); if (r.body) clock(r.body.now); return r.body ? local(r.body) : null; },
       history: async () => { const v = await V("history"); clock(v.now); return local(v.list); },
@@ -5927,6 +5931,11 @@ window.CAMPUS_SERVICES = (() => {
 (() => {
   "use strict";
   const A = (window.CampusApp = window.CampusApp || {}), C = A.cloud;
+  // When nobody drove: the hours of the last 30 days in which students asked and no driver was on duty. It says when drivers are needed.
+  A.rideGaps = (g, esc) => {
+    if (!g || !g.asked) return ""; const at = (h) => `${h % 12 || 12} ${h < 12 ? "am" : "pm"}`, top = Math.max(...g.hours.map((x) => x.asked)), bad = g.hours.filter((x) => x.none).sort((a, b) => b.none - a.none || a.h - b.h)[0];
+    return `<article class="pane"><h3>${g.none ? `${g.none} of ${g.asked} times nobody was driving` : "A driver was there every time"}</h3><p>${bad ? `Most often at about ${at(bad.h)}. Ask the drivers to be on duty then.` : "Last 30 days."}${g.looking ? ` <b>${g.looking} looking now.</b>` : ""}</p><div class="gaps">${g.hours.map((x) => `<div><span>${esc(at(x.h))}</span><i style="--n:${(x.asked / top) * 100}%"><u style="width:${(x.none / x.asked) * 100}%"></u></i><b>${x.none ? `${x.none} of ${x.asked}` : x.asked}</b></div>`).join("")}</div><p class="dim">Red: asked while no driver was free. Last 30 days, by the hour.</p></article>`;
+  };
   A.rideScreens = ({ S, $, app, page, esc, ul, toast }) => {
     const here = () => location.hash, day = (t) => (t ? new Date(t).toLocaleDateString("en-IN", { day: "numeric", month: "short" }) : "");
     // Phone alerts can only open a screen of the app.
@@ -5936,12 +5945,13 @@ window.CAMPUS_SERVICES = (() => {
       const at = here(), R = (window.TukTuk || {}).rides; page("Tuk-tuk rides", '<div data-box><p class="dim">Loading…</p></div>', "#dashboard");
       if (!R) { $("[data-box]").innerHTML = "<p>Ride booking is not switched on yet.</p>"; return; }
       const draw = async () => {
-        let l, r, on, tests, owner = false; try { [l, r, on, tests, owner] = await Promise.all([R.drivers(), R.reports(), R.open ? R.open() : true, R.testers ? R.testers() : [], C.teamMe().then((m) => !!(m && m.owner)).catch(() => false)]); } catch (e) { if (here() !== at) return; $("[data-box]").innerHTML = `<p class="err" role="alert">${esc((e && e.say) || "That did not work. Try again.")}</p><button class="btn main" style="min-height:58px" data-again>Try again</button>`; $("[data-again]").onclick = draw; return; }
+        let l, r, on, tests, owner = false, gaps = null; try { [l, r, on, tests, owner, gaps] = await Promise.all([R.drivers(), R.reports(), R.open ? R.open() : true, R.testers ? R.testers() : [], C.teamMe().then((m) => !!(m && m.owner)).catch(() => false), R.gaps ? R.gaps().catch(() => null) : null]); } catch (e) { if (here() !== at) return; $("[data-box]").innerHTML = `<p class="err" role="alert">${esc((e && e.say) || "That did not work. Try again.")}</p><button class="btn main" style="min-height:58px" data-again>Try again</button>`; $("[data-again]").onclick = draw; return; }
         if (here() !== at) return;
         const of = (s) => l.filter((d) => d.state === s), note = '<label>Note to the driver <small>(they can read it)</small><input data-note style="min-height:58px" maxlength="200" autocomplete="off"></label>';
         const papers = (d) => (d.papers ? `<button class="btn" style="min-height:58px;width:100%" data-papers>See the 3 papers</button><div data-pics></div>` : "");
         const card = (d, acts, more = "") => `<article class="pane" data-d="${esc(d.id)}"><h3>${esc(d.name)}</h3><p><b>${esc(d.tag)}</b></p>${more}${papers(d)}${note}<div class="acts">${acts}</div></article>`;
         $("[data-box]").innerHTML = `${R.setOpen ? `<article class="pane"><h3>Booking is ${on ? "open" : "closed"}</h3><p>${on ? "Every student can ask for a ride. Closing it lets rides that have begun go on, and takes drivers off duty." : "Only the owner and the testers below can ask or drive. Everybody else reads that it opens soon."}</p>${owner ? `<div class="acts"><button class="btn ${on ? "stop" : "main"}" style="min-height:58px" data-open>${on ? "Close booking" : "Open booking for everyone"}</button></div>` : `<p class="dim">Only the owner can ${on ? "close" : "open"} it.</p>`}</article>` : ""}<p>A driver gets rides only after your yes. Open the papers first: the name, the number of the tuk-tuk, and that no date is over. The app does not check them with the transport office.</p>
+          ${A.rideGaps(gaps, esc)}
           <h2>Waiting for your yes</h2>${of("waiting").map((d) => card(d, '<button class="btn main" style="min-height:58px" data-to="ok" data-first disabled>Open the papers first</button><button class="btn stop" style="min-height:58px" data-to="no">No</button>', d.asked_at ? `<p class="dim">Asked on ${day(d.asked_at)}</p>` : "")).join("") || "<p>Nobody is waiting.</p>"}
           ${of("papers").length ? `<h2>Papers missing</h2><p>They cannot go on duty until all three have come and you have said yes.</p><button class="btn main" style="min-height:58px" data-remind>Send them an alert</button>${of("papers").map((d) => card(d, '<button class="btn stop" style="min-height:58px" data-to="stopped">Stop this driver</button>')).join("")}` : ""}
           <h2>Reports</h2>${r.map((x) => `<article class="pane" data-r="${esc(x.id)}"><h3>${esc(x.why)}</h3>${x.note ? `<p>${esc(x.note)}</p>` : ""}<p class="dim">From the ${x.by === "driver" ? "driver" : "student"}, ${day(x.at)}. ${esc(x.from)} to ${esc(x.to)}.<br>Driver: ${esc((x.driver && x.driver.name) || "none yet")}${x.driver && x.driver.tag ? `, ${esc(x.driver.tag)}` : ""}. Student: ${esc((x.rider && x.rider.name) || "")}.</p><label>What you did <small>(only for the team)</small><input data-note style="min-height:58px" maxlength="200" autocomplete="off"></label><div class="acts"><button class="btn main" style="min-height:58px" data-close>Answered</button></div></article>`).join("") || "<p>No open reports.</p>"}

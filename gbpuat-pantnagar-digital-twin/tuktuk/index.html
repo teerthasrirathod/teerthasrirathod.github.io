@@ -435,7 +435,7 @@
     let spot = null, sent = 0;
     const position = () => { sent = now(); return spot && !hidden() && Math.abs(now() - spot.t) < 600000 && driver.state && driver.state.duty ? spot.v : {}; };
     const beat = (s) => (hidden() ? 0 : !s ? PACE.idle : s.ride && !s.ride.ended_at ? PACE.driving : s.offer ? PACE.offer : s.duty ? PACE.duty : PACE.idle);
-    const driver = side(() => ["here", position()], (v) => ({ duty: !!v.duty, phone: v.phone || null, offer: v.offer || null, ride: v.ride || null }), beat);
+    const driver = side(() => ["here", position()], (v) => ({ duty: !!v.duty, phone: v.phone || null, offer: v.offer || null, ride: v.ride || null, wanted: v.wanted || 0 }), beat);
     const n = (x, lo, hi) => (typeof x === "number" && Number.isFinite(x) && x >= lo && x <= hi ? x : null);
 
     let left = 0;
@@ -465,6 +465,9 @@
       // One of the ready-made messages (TT.WORDS). Both sides may; the answer says which one it was.
       say: (id, what) => both("say", { ride: id, what: text(what, 12) }),
       link: (id, yes) => S("link", { ride: id, yes: !!yes }),
+      // "Tell me when one is free", for an hour: { until, alert }. `from` is only used for the name of the place.
+      wait: async (yes, from) => { const v = await V("wait", { yes: !!yes, a: from && from.lat != null ? place(from) : null }); clock(v.now); return { until: v.until && new Date(Date.parse(v.until) + (shift || 0)).toISOString(), alert: !!v.alert }; },
+      gaps: () => V("gaps"),
       // For somebody without an account: what the link of a ride shows, or null when it shows nothing any more.
       follow: async (link) => { const r = await post("/rest/v1/rpc/ride_follow", { link: text(link, 32) }); if (r.status >= 300) throw fail(r.status === 429 || r.status >= 500 ? "offline" : "failed"); if (r.body) clock(r.body.now); return r.body ? local(r.body) : null; },
       history: async () => { const v = await V("history"); clock(v.now); return local(v.list); },
@@ -750,6 +753,7 @@
   .tt-track { position:relative; height:9px; margin:50px 0 8px; border-radius:9px; background:var(--t-soft); --at:0; } .tt-track > i { position:absolute; inset:0 auto 0 0; width:calc(34px + (100% - 68px)*var(--at)); border-radius:9px; background:#2148c7; transition:width 1s linear; } .tt-track > span { position:absolute; bottom:-3px; left:calc((100% - 68px)*var(--at)); transition:left 1s linear; } .tt-track .tt-side { width:68px; height:51px; margin:0; } .tt-track .tt-side > svg { width:60px; height:42px; } @media (prefers-color-scheme: dark) { .tt-track > i { background:var(--t-me); } }
   .tt-said { display:grid; gap:1px; width:fit-content; max-width:92%; margin:12px 0 0; padding:9px 16px 10px; border-radius:20px 20px 20px 6px; background:var(--t-lamp); color:var(--t-dark); } .tt-said[hidden] { display:none; } .tt-said b { font-size:19px; font-weight:740; line-height:1.2; } .tt-said small { font-size:14px; line-height:1.25; opacity:.8; } .tt-said.mine { margin-left:auto; border-radius:20px 20px 6px 20px; background:var(--t-soft); color:var(--t-ink); } .tt-big.say { background:var(--t-soft); color:var(--t-ink); min-height:58px; margin-top:8px; font-size:18px; }
   .tt-live { display:flex; align-items:center; gap:9px; margin:10px 4px 0 !important; font-size:16px; } .tt-live i { width:11px; height:11px; border-radius:50%; background:#1c9a5f; flex:none; } .tt-live button { min-height:44px; margin-left:auto; padding:0 14px; border:0; background:none; color:var(--t-stop); font-weight:640; font-size:16px; }
+  .tt-wait { margin:0 0 14px; padding:14px 16px 16px; border-radius:22px; background:var(--t-soft); } .tt-big + .tt-wait, .tt-pick4 + .tt-wait, p + .tt-wait { margin-top:14px; } .tt-wait > b { display:block; font-size:19px; font-weight:740; line-height:1.2; } .tt-wait p { margin:5px 0 0 !important; font-size:16px; line-height:1.35; } .tt-wait button { width:100%; } .tt-wait .tt-big.say { background:var(--t-bg); min-height:52px; } .tt-wait button:not(.tt-big) { min-height:48px; margin-top:6px; border:0; background:none; color:var(--t-me); font-weight:640; font-size:16px; } .tt-look4 { background:var(--t-lamp) !important; color:var(--t-dark) !important; }
   .tt-mine { display:flex; gap:8px; margin-top:10px; } .tt-mine button { flex:1; min-width:0; display:flex; align-items:center; justify-content:center; gap:8px; min-height:52px; padding:0 14px; border:0; border-radius:99px; background:var(--t-soft); color:var(--t-ink); font-weight:640; font-size:16px; } .tt-mine svg { width:20px; height:20px; flex:none; } .tt-mine span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .tt-mine .none { color:var(--t-dim); } .tt-mk.spot > i { width:22px; height:22px; left:-11px; top:-11px; border-radius:50%; background:#ffc83d; border:3px solid #17152e; } .tt-mk.spot::before { content:""; position:absolute; left:-32px; top:-32px; width:64px; height:64px; border-radius:50%; background:#ffc83d55; } .tt-mk.old { opacity:.45; } .tt-mk.mine::before { content:""; position:absolute; left:-33px; top:-33px; width:66px; height:66px; border-radius:50%; background:#ffc83d88; animation:tt-pulse 1.800s ease-out infinite; } .tt-mk.mine em { background:#ffc83d; color:#17152e; }
   .tt-mk.pin > i { width:32px; height:44px; left:-16px; top:-43px; filter:drop-shadow(0 2px 2px rgba(0,0,0,.35)); } .tt-mk.pin em { top:5px; } .tt-mk.from { --pin:#0c6b43; } .tt-mk.me > i { width:20px; height:20px; left:-10px; top:-10px; border-radius:50%; background:#2148c7; border:3px solid #fff; box-shadow:0 1px 6px rgba(0,0,0,.5); } .tt-mk.me em { top:14px; } .tt-mk.seek::before, .tt-mk.seek::after { content:""; position:absolute; z-index:-1; left:-80px; top:-80px; width:160px; height:160px; border-radius:50%; background:#2148c73b; animation:tt-pulse 2.600s ease-out infinite; } .tt-mk.seek::after { left:-46px; top:-46px; width:92px; height:92px; animation-delay:1.300s; }
   .tt-mk.end > i { width:18px; height:18px; left:-9px; top:-9px; border-radius:50%; background:#12142e; border:5px solid #fff; box-shadow:0 1px 6px rgba(0,0,0,.5); } .tt-mk.end.goal > i { border-radius:4px; } .tt-mk.end em { display:flex; align-items:center; gap:9px; max-width:min(210px, 62vw); width:max-content; white-space:normal; line-height:1.15; font-size:14.500px; padding:7px 13px; border-radius:14px; background:var(--t-bg); color:var(--t-ink); box-shadow:0 2px 10px rgba(0,0,0,.32); } .tt-mk.end em:empty { display:none; } .tt-mk.end em b { flex:none; margin:-7px 0 -7px -13px; padding:7px 9px; border-radius:14px 0 0 14px; align-self:stretch; display:grid; place-items:center; align-content:center; background:#12142e; color:#fff; font-size:18px; font-weight:780; line-height:.95; } .tt-mk.end em b small { display:block; font-size:11.500px; font-weight:640; } .tt-mk.end.up em { bottom:16px; } .tt-mk.end.dn em { top:16px; } @keyframes tt-pulse { from { transform:scale(.35); opacity:1; } to { transform:scale(1.400); opacity:0; } }
@@ -1007,6 +1011,10 @@
     driver: { here: ["I am here", "मैं यहाँ हूँ"], coming: ["I am on my way", "मैं आ रहा हूँ"], wait: ["I need a few minutes more", "थोड़ा समय और लगेगा"], where: ["Where are you?", "आप कहाँ हैं?"], ok: ["OK", "ठीक है"] },
   };
   TT.wordOf = (m, hindi) => { const w = m && TT.WORDS[m.who] && TT.WORDS[m.who][m.what]; return w ? w[hindi ? 1 : 0] : ""; };
+  // Drivers off duty are called only from 6 in the morning to 10 at night (private.ride_call_drivers), by the clock of Pantnagar.
+  TT.calls = (now = Date.now()) => { const h = new Date(now + 19800e3).getUTCHours(); return h >= 6 && h < 22; };
+  // Reads aloud in Hindi, for a phone in a holder. Silent where the phone has no voice.
+  TT.speak = (text) => { try { const s = window.speechSynthesis; if (!s || !TT.sound.ready()) return; s.cancel(); const w = new SpeechSynthesisUtterance(text); w.lang = "hi-IN"; w.rate = 0.95; s.speak(w); } catch { /* no voice here */ } };
   // `side` is who holds this phone. `line` goes into the sheet, `paint` keeps it true, `write` opens the list.
   TT.talk = (u, side) => {
     const hindi = side === "driver", R = TT.rides, esc = u.esc; let heard = "";
@@ -1019,7 +1027,7 @@
         box.dataset.k = k; box.classList.toggle("mine", mine); box.innerHTML = `<small>${mine ? (hindi ? "आपने कहा / You" : "You") : hindi ? "छात्र / Student" : esc(String((r.driver && r.driver.name) || "Driver").split(" ")[0])}</small><b>${esc(t)}</b>${hindi && !mine ? `<small lang="en">${esc(TT.wordOf(m))}</small>` : ""}`; u.layout();
       },
       // A new message from the other one: heard and felt once.
-      listen(r, first) { const m = last(r, hindi ? "student" : "driver"), k = m ? r.id + m.at + m.what : ""; if (k && k !== heard && !first) { TT.sound.beep([990, 1320]); TT.sound.buzz([120, 80, 120]); } heard = k; },
+      listen(r, first) { const m = last(r, hindi ? "student" : "driver"), k = m ? r.id + m.at + m.what : ""; if (k && k !== heard && !first) { TT.sound.beep([990, 1320]); TT.sound.buzz([120, 80, 120]); if (hindi) setTimeout(() => TT.speak("छात्र का संदेश: " + TT.wordOf(m, true)), 500); } heard = k; },
       async write(r) {
         const v = await u.card(hindi ? 'छात्र को बताएँ<small>Tell the student</small>' : "Tell the driver", hindi ? "" : "<p>The driver reads it in Hindi.</p>", [...Object.entries(TT.WORDS[side]).map(([k, w]) => [k, hindi ? `${w[1]} <small lang="en">${w[0]}</small>` : w[0], "say"]), ["", hindi ? "वापस / Back" : "Back", "link"]]);
         if (v) try { await R.say(r.id, v); } catch (e) { u.fail(e); }
@@ -1091,6 +1099,9 @@
     const S = { step: "home", from: null, to: null, people: 1, quote: null, ride: null, known: false, live: true, free: null, gone: false, stars: 0, state: "" };
     let edit = "to", stopWatch = null, born = Date.now(), lastFree = 0;
     const shut = () => kept.get("closed") || "", inRide = () => S.ride && (OPEN.has(S.ride.state) || S.ride.id !== shut());
+    // "Tell me when one is free": kept on this phone as the time until which the list counts.
+    const hope = () => { const h = kept.get("hope"); return h && Date.parse(h.until) > Date.now() ? h : null; }, till = (t) => new Date(t).toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" });
+    const waitBox = (why, small) => { const h = hope(); return h ? `<div class="tt-wait"><b>We tell you when a tuk-tuk is free</b><p>${h.alert ? "An alert comes on your phone, also when this page is closed." : "Keep this page open. To get an alert with the page closed, switch on alerts in the app."} Until ${till(h.until)}.</p><button data-a="unwait">Do not wait any more</button></div>` : `<div class="tt-wait"><b>${why}</b>${small ? "" : `<p>We can tell you as soon as one is free. ${TT.calls() ? "The drivers who are off duty get an alert too." : "At night the drivers are not called."}</p>`}<button class="tt-big${small ? " say" : ""}" data-a="wait">Tell me when one is free</button></div>`; };
     const signed = () => !R.signedIn || R.signedIn();
 
     // --- What the server says ---
@@ -1138,7 +1149,8 @@
       const recent = (kept.get("places") || []).slice(0, 2);
       if (!signed()) { u.draw("login", `<h2>Get a tuk-tuk</h2><p>Say where to. The nearest free driver comes to you.</p><a class="tt-big" href="../app/#home">Log in</a><p class="tt-cash">${CASH}</p><div class="tt-foot"><button data-a="driver" lang="hi">ड्राइवर? / Driver?</button></div>`, acts); return; }
       if (S.closed) { u.draw("closed", `<h2>Tuk-tuk booking is not open yet</h2><p>Drivers can already sign up. When it opens, you say where to, and the nearest free one comes to you.</p><p class="tt-cash">${CASH}</p><div class="tt-act"><button data-a="look">Check again</button></div><div class="tt-foot"><button data-a="driver" lang="hi">ड्राइवर? / Driver?</button></div>`, acts); return; }
-      u.draw("home" + !!S.out + JSON.stringify([recent, S.from || S.mine, kept.get("mine")]), `${S.out ? '<p class="tt-cash" style="margin-top:0 !important"><b>You are outside Pantnagar.</b> Rides run only on the campus. You can still book one from a place there.</p>' : ""}<button class="tt-where" data-a="where">${I.find}Where to?<i>${I.clock}Now</i></button>${mineRow()}<ul class="tt-rows">${recent.map((p, i) => row("r" + i, I.clock, p.name, "", far(...u.xz(p)))).join("")}${geo.popular.filter((p) => !recent.some((q) => q.name === p.name)).slice(0, 3 - Math.min(2, recent.length)).map((p) => row("p" + geo.popular.indexOf(p), I.place, p.label, p.label === p.name ? "" : p.name, far(p.x, p.z))).join("")}</ul><div class="tt-foot"><p class="tt-free"><i></i><span data-free></span></p><button data-a="driver" lang="hi">ड्राइवर? / Driver?</button></div>`,
+      const none = R.wait && (S.free === 0 || (S.free == null && hope()));
+      u.draw("home" + !!S.out + JSON.stringify([recent, S.from || S.mine, kept.get("mine"), none && (hope() || 1)]), `${none ? waitBox("No tuk-tuk is free just now", true) : ""}${S.out ? '<p class="tt-cash" style="margin-top:0 !important"><b>You are outside Pantnagar.</b> Rides run only on the campus. You can still book one from a place there.</p>' : ""}<button class="tt-where" data-a="where">${I.find}Where to?<i>${I.clock}Now</i></button>${mineRow()}<ul class="tt-rows">${recent.map((p, i) => row("r" + i, I.clock, p.name, "", far(...u.xz(p)))).join("")}${geo.popular.filter((p) => !recent.some((q) => q.name === p.name)).slice(0, 3 - Math.min(2, recent.length)).map((p) => row("p" + geo.popular.indexOf(p), I.place, p.label, p.label === p.name ? "" : p.name, far(p.x, p.z))).join("")}</ul><div class="tt-foot"><p class="tt-free"><i></i><span data-free></span></p><button data-a="driver" lang="hi">ड्राइवर? / Driver?</button></div>`,
         { ...acts, ...Object.fromEntries(recent.map((p, i) => ["r" + i, () => goTo(p)])), ...Object.fromEntries(geo.popular.map((p, i) => ["p" + i, () => goTo(u.place(p.x, p.z, p.name))])) });
     }
     function moveMap() {
@@ -1148,16 +1160,17 @@
     function check() {
       u.middlePin(false); u.mark("me", null);
       S.way = geo.route(...u.xz(S.from), ...u.xz(S.to)); S.m = S.way.m; map.setRoute(S.way, u.xz(S.to));
-      u.draw("check" + JSON.stringify([S.from, S.to]), `<div class="tt-car">${TT.side()}<span><b>Tuk-tuk</b><small>1 to 4 people<br>${TT.metres(S.m)}</small></span><span class="r"><b data-long></b><small data-drivers></small></span></div><p class="tt-cash">${CASH}</p><div class="tt-pick4" role="group" aria-label="How many people"><span>People</span>${[1, 2, 3, 4].map((n) => `<button data-a="n${n}" aria-pressed="${S.people === n}">${n}</button>`).join("")}</div><button class="tt-big" data-a="ask">Ask for a tuk-tuk</button>`, acts);
+      const none = R.wait && S.quote && !S.quote.drivers;
+      u.draw("check" + JSON.stringify([S.from, S.to, none && (hope() || 1)]), `<div class="tt-car">${TT.side()}<span><b>Tuk-tuk</b><small>1 to 4 people<br>${TT.metres(S.m)}</small></span><span class="r"><b data-long></b><small data-drivers></small></span></div><p class="tt-cash">${CASH}</p><div class="tt-pick4" role="group" aria-label="How many people"><span>People</span>${[1, 2, 3, 4].map((n) => `<button data-a="n${n}" aria-pressed="${S.people === n}">${n}</button>`).join("")}</div>${none ? `${waitBox("No tuk-tuk is free just now")}<div class="tt-act"><button data-a="ask">Ask all the same</button></div>` : '<button class="tt-big" data-a="ask">Ask for a tuk-tuk</button>'}`, acts);
     }
     function ride(r) {
-      const st = r.state, k = `${r.id}/${st}/${r.driver ? r.driver.tag : ""}/${r.code || ""}/${r.link ? 1 : ""}`;
-      if (st === "searching") u.draw(k, `<h2>Looking for a tuk-tuk</h2><div class="tt-go">${TT.side()}</div><div class="tt-look"><i></i></div><p><b>${esc(r.from.name)} → ${esc(r.to.name)}</b></p><p class="dim">The nearest free driver is asked first, then the next. This takes up to 3 minutes. <span data-since></span></p><div class="tt-quiet"><button class="stop" data-a="stop">Cancel</button></div>`, acts);
+      const st = r.state, k = `${r.id}/${st}/${r.driver ? r.driver.tag : ""}/${r.code || ""}/${r.link ? 1 : ""}/${S.noneAt === r.id ? 1 : ""}`;
+      if (st === "searching") u.draw(k, `<h2>Looking for a tuk-tuk</h2><div class="tt-go">${TT.side()}</div><div class="tt-look"><i></i></div><p><b>${esc(r.from.name)} → ${esc(r.to.name)}</b></p><p class="dim">The nearest free driver is asked first, then the next. This takes up to 3 minutes. <span data-since></span></p>${S.noneAt === r.id ? '<div class="tt-wait"><b>Nobody is free yet</b><p>${TT.calls() ? "The drivers who are off duty get an alert. " : ""}You need not watch this page.</p><button class="tt-big" data-a="later">Tell me when one is free</button></div>' : ""}<div class="tt-quiet"><button class="stop" data-a="stop">Cancel</button></div>`, acts);
       else if (st === "accepted") u.draw(k, `<h2><span data-pick></span><small data-away></small></h2>${TT.track("How long until the tuk-tuk is here")}${talk.line}${driver(r, true)}<div class="tt-more">${code(r)}${tell(r, true)}${help(true)}</div>`, acts);
       else if (st === "arrived") u.draw(k, `<h2>Your tuk-tuk is here<small>Check the number, then get in.</small></h2>${talk.line}${plate(r)}${code(r, true)}<div class="tt-more">${driver(r)}${tell(r, true)}${help(true)}</div>`, acts);
       else if (st === "riding") u.draw(k, `<h2><span data-eta></span><small data-on>${esc(r.to.name)}</small></h2>${TT.track("How far the ride is")}<div class="tt-more">${driver(r, true)}<p class="tt-cash">${CASH}</p><div class="tt-act" data-late hidden><button data-a="over">We are there</button></div>${tell(r)}${help()}</div>`, acts);
       else if (st === "done") { u.draw(k, `<h2>You are there</h2><p class="tt-cash">${CASH}</p><h3 style="text-align:center">How was the ride${r.driver ? " with " + esc(first(r.driver.name)) : ""}?</h3><div class="tt-stars"></div><button class="tt-big" data-a="rate">Done</button><div class="tt-act"><button data-a="home2">Book the way back</button></div>${help()}`, acts); const b = u.$(".tt-stars"); if (b && !b.children.length) u.stars(b, (n) => { S.stars = n; }); }
-      else if (st === "nobody") u.draw(k, `<h2>No driver took the ride</h2><p>Nobody is free just now. You can ask again, or start from a busier place, such as a market or a gate.</p><button class="tt-big" data-a="again">Ask again</button><div class="tt-act"><button data-a="change">Change places</button><button data-a="close">Close</button></div>`, acts);
+      else if (st === "nobody") u.draw(k, `<h2>No driver took the ride</h2><p>Nobody is free just now. You can ask again, or start from a busier place, such as a market or a gate.</p>${R.wait ? '<button class="tt-big" data-a="later">Tell me when one is free</button>' : ""}<button class="tt-big${R.wait ? " say" : ""}" data-a="again">Ask again</button><div class="tt-act"><button data-a="change">Change places</button><button data-a="close">Close</button></div>`, acts);
       else if (st === "cancelled") { const who = r.cancelled_by, by = who && who !== "student"; u.draw(k, `<h2>${who === "driver" ? "The driver cancelled" : who === "team" ? "The team ended this ride" : who === "time" ? "The ride did not start" : "Ride cancelled"}</h2>${by && r.why ? `<p class="tt-cash" lang="hi">${esc(r.why)}</p>` : ""}<p>${who === "time" ? "Nothing happened for an hour, so it was closed. You pay nothing." : by ? "Sorry. You pay nothing. Ask again and the next driver is asked." : "You pay nothing."}</p>${by ? '<button class="tt-big" data-a="again">Ask again</button>' : ""}<div class="tt-act">${by ? '<button data-a="report">Report a problem</button>' : ""}<button data-a="close">Close</button></div>`, acts); }
       // The map follows the ride.
       if (st === "searching") { u.unmark("from"); map.setRoute(null); const [x, z] = u.xz(r.from); u.mark("from", { kind: "pin", cls: "from seek", x, z }); if (S.routed !== k) { S.routed = k; u.layout(); home2(); } }
@@ -1216,7 +1229,7 @@
     async function nearby() {
       if (!R.nearby || !signed() || document.hidden || inRide() || S.closed || S.step === "map") return;
       lastFree = Date.now();
-      try { const l = await R.nearby(); if (S.gone || inRide()) return; S.free = l.length; u.unmark("me", "from", "to"); if (S.step === "home" || S.step === "check") l.forEach((t, i) => { const [x, z] = u.xz(t); u.mark("free" + i, { kind: "spot", x, z, ms: 1500 }); }); paint(); } catch { /* shown next time */ }
+      try { const l = await R.nearby(); if (S.gone || inRide()) return; const was = S.free; S.free = l.length; if (l.length && hope()) { kept.set("hope", null); TT.sound.buzz([300, 120, 300, 120, 300]); TT.sound.beep([660, 880, 1100, 880, 1100]); u.toast("A tuk-tuk is free now. Ask before somebody else does.", 9000); R.wait(false).catch(() => {}); } if (!!was !== !!S.free || was == null) { if (S.step === "home") home(); else if (S.step === "check" && S.quote && !S.quote.drivers !== !S.free) review(); } u.unmark("me", "from", "to"); if (S.step === "home" || S.step === "check") l.forEach((t, i) => { const [x, z] = u.xz(t); u.mark("free" + i, { kind: "spot", x, z, ms: 1500 }); }); paint(); } catch { /* shown next time */ }
     }
 
     // --- Doing things ---
@@ -1240,14 +1253,15 @@
       if (!S.to) { S.step = "home"; show(); return; }
       if (!S.from) { choose("from"); return; }
       if (Math.hypot(...u.xz(S.from).map((v, i) => v - u.xz(S.to)[i])) < 80) { choose("to", "That is where you already are. Choose another place."); return; }
-      S.step = "check"; show(); u.layout(); frame(); try { S.quote = await R.quote({ from: S.from, to: S.to, people: S.people }); if (!S.gone) paint(); } catch { /* the map knows distance and minutes itself */ }
+      S.step = "check"; show(); u.layout(); frame(); try { S.quote = await R.quote({ from: S.from, to: S.to, people: S.people }); if (!S.gone) { if (S.step === "check" && !inRide()) { check(); u.layout(); frame(); } paint(); } } catch { /* the map knows distance and minutes itself */ }
     }
     const frame = () => map.fit(pts(S.way, u.xz(S.to)));
     async function ask() {
       const ride = await u.grown(() => R.ask({ from: S.from, to: S.to, people: S.people })); if (!ride) return;
       kept.set("places", [S.to, ...(kept.get("places") || []).filter((p) => p.name !== S.to.name)].slice(0, 5));
-      S.step = "home"; news(ride, { live: true });
+      S.step = "home"; kept.set("hope", null); if (S.quote && !S.quote.drivers) S.noneAt = ride.id; news(ride, { live: true });
     }
+    async function wait(from) { const v = await u.grown(async () => R.wait(true, from)); if (!v) return; TT.sound.wake(); kept.set("hope", { until: v.until, alert: v.alert }); show(); }
     const close = () => { if (S.ride) kept.set("closed", S.ride.id); S.from = S.mine && !S.rough ? S.from : null; S.to = null; S.step = "home"; S.routed = ""; show(); nearby(); aim(true); };
     // A ride from the list: after a day the server keeps only the names, so the place is looked up on the map again.
     const again = (p) => { if (p.lat != null) return { lat: p.lat, lng: p.lng, name: p.name }; const q = geo.places.find((x) => x.name === p.name); return q ? u.place(q.x, q.z, q.name) : null; };
@@ -1277,6 +1291,9 @@
       driver: () => { location.hash = "#driver"; },
       here: () => { const m = map.middle(), p = u.place(m.x, m.z, "", edit === "from"); if (edit === "from") { S.from = p; S.rough = 0; review(); } else goTo(p); },
       ask: (b) => u.once(b, async () => { try { await ask(); } catch (e) { if (e.code === "busy") { const r = await R.mine(); if (r) { news(r); return; } } if (e.code === "closed") { S.closed = true; show(); return; } throw e; } }),
+      wait: (b) => u.once(b, () => wait(S.from)), unwait: (b) => u.once(b, async () => { kept.set("hope", null); await R.wait(false); show(); }),
+      // From a ride that nobody took, or is taking: the ride ends, the place on the list stays.
+      later: (b) => u.once(b, async () => { const r = S.ride; if (r.state === "searching") await R.cancel(r.id, ""); kept.set("closed", r.id); reuse(); S.step = "home"; S.free = 0; await wait(S.from); }),
       look: (b) => u.once(b, gate), over: (b) => u.once(b, () => R.end(S.ride.id)),
       stop: (b) => u.once(b, () => R.cancel(S.ride.id, "")),
       cancel: async () => { const id = S.ride.id, v = await u.reasons("Cancel the ride?", ["I do not need it any more", "The wait is too long", "Wrong place", "The driver asked me to cancel", "Something else"], { yes: "Cancel the ride", no: "Keep the ride", cls: "stop" }); if (v) try { await R.cancel(id, v.why); } catch (e) { u.fail(e); } },
@@ -1374,10 +1391,10 @@
       const old = S.ride, was = S.duty;
       S.live = live; S.known = true;
       if (!known && !v.ride && kept.get("ride-d")) v = { ...v, duty: true, ride: kept.get("ride-d") };
-      S.duty = !!v.duty; S.phone = v.phone || null; S.ride = v.ride || null;
+      S.duty = !!v.duty; S.wanted = v.wanted || 0; S.phone = v.phone || null; S.ride = v.ride || null;
       if (S.ride && OPEN.has(S.ride.state)) kept.set("ride-d", S.ride); else if (known) kept.set("ride-d", null);
       const o = v.offer && v.offer.id !== refused ? v.offer : null;
-      if (o && (!S.offer || S.offer.id !== o.id)) { offerEnd = Date.now() + o.left * 1000; rung = 0; }
+      if (o && (!S.offer || S.offer.id !== o.id)) { offerEnd = Date.now() + o.left * 1000; rung = 0; setTimeout(() => { if (S.offer && S.offer.id === o.id) TT.speak(`नई सवारी। ${o.from.name} से ${o.to.name}। ${o.people} लोग।`); }, 900); }
       S.offer = o; if (S.ride) talk.listen(S.ride, !old);
       if (S.ride && old && old.id === S.ride.id && old.state !== S.ride.state) { S.digits = S.msg = ""; if (S.ride.state === "cancelled") { TT.sound.buzz([600]); TT.sound.beep([440, 330]); } if (["done", "cancelled"].includes(S.ride.state)) today(); }
       if (was && !S.duty && wanted && known) { S.ended = "1"; wanted = false; who(); }
@@ -1456,7 +1473,7 @@
       if (!box) { map.setRoute(null); u.unmark("car"); }
       if (S.duty && S.gps === "out") u.draw("out", `${strip}<h2>${two("आप पंतनगर से बाहर हैं", "You are outside Pantnagar")}</h2><p>यहाँ सवारी नहीं मिलेगी। कैंपस में लौटते ही सवारी अपने आप आने लगेगी।<br>No rides come here. They begin again by themselves when you are back on the campus.</p><div class="tt-quiet"><button data-a="off">ड्यूटी बंद करें / Go off duty</button></div>`, acts);
       else if (S.duty) u.draw("duty", `${strip}<h2>${two("सवारी का इंतज़ार", "Waiting for a ride")}</h2><div class="tt-look"><i></i></div><p><b>यह पेज खुला रखें। / Keep this page open.</b></p><div class="tt-more"><p style="margin-top:2px">बंद करने पर या दूसरा ऐप खोलने पर सवारी नहीं मिलेगी।<br>If you close it or open another app, you get no rides.</p></div><p class="err" data-awake hidden>स्क्रीन को खुद चालू रखें: फ़ोन की Settings, Display, Screen timeout।<br>This phone cannot keep the screen on by itself. Set a long screen timeout.</p><button class="tt-gps bad" data-a="sound" data-sound hidden style="margin:12px 0 0">घंटी के लिए एक बार दबाएँ / Tap once to hear the bell</button><div class="tt-quiet"><button class="stop" data-a="off">ड्यूटी बंद करें / Go off duty</button></div>`, acts);
-      else u.draw("off" + S.ended + !!S.closed, `${S.ended ? '<p class="tt-cash err" style="margin-top:0 !important">ड्यूटी बंद हो गई, क्योंकि जगह नहीं आ रही थी। / Duty ended because your position stopped.</p>' : ""}<div class="tt-who" style="margin:${S.ended ? "12px 0 0" : "0"}"><span><b>${esc(m.name)}</b></span><span class="tt-plate">${esc(m.tag)}</span></div>${S.closed ? '<p class="tt-cash">बुकिंग अभी शुरू नहीं हुई है। शुरू होने पर यहाँ हरा बटन आएगा।<br>Booking is not open yet. The green button comes here when it opens.</p>' : ""}<p><b>ड्यूटी पर यह पेज खुला रखें। / Keep this page open on duty.</b></p><p class="dim">छात्र नक्शे पर एक खाली टुक-टुक देखते हैं, बिना नाम के। नाम और नंबर उसी को दिखता है जिसकी सवारी आप लें।<br>Students see a free tuk-tuk on the map, without a name. Your name and number are shown only to the student whose ride you take.</p>${student}`, acts);
+      else u.draw("off" + S.ended + !!S.closed + (S.wanted || ""), `${S.wanted && !S.closed ? `<p class="tt-cash tt-look4" style="margin-top:0 !important"><b>${S.wanted === 1 ? "एक छात्र अभी टुक-टुक ढूँढ रहा है" : S.wanted + " छात्र अभी टुक-टुक ढूँढ रहे हैं"}</b><br>${S.wanted === 1 ? "A student is" : S.wanted + " students are"} looking for a tuk-tuk now.</p>` : ""}${S.ended ? '<p class="tt-cash err" style="margin-top:0 !important">ड्यूटी बंद हो गई, क्योंकि जगह नहीं आ रही थी। / Duty ended because your position stopped.</p>' : ""}<div class="tt-who" style="margin:${S.ended ? "12px 0 0" : "0"}"><span><b>${esc(m.name)}</b></span><span class="tt-plate">${esc(m.tag)}</span></div>${S.closed ? '<p class="tt-cash">बुकिंग अभी शुरू नहीं हुई है। शुरू होने पर यहाँ हरा बटन आएगा।<br>Booking is not open yet. The green button comes here when it opens.</p>' : ""}<p><b>ड्यूटी पर यह पेज खुला रखें। / Keep this page open on duty.</b></p><p class="dim">छात्र नक्शे पर एक खाली टुक-टुक देखते हैं, बिना नाम के। नाम और नंबर उसी को दिखता है जिसकी सवारी आप लें।<br>Students see a free tuk-tuk on the map, without a name. Your name and number are shown only to the student whose ride you take.</p>${student}`, acts);
       paint();
     }
     const clear = () => { u.unmark(); map.setRoute(null); };

@@ -3580,3 +3580,103 @@ revoke all on function public.push_job(text, text, integer), private.push_job_be
 revoke all on function private.ride_extra_gone(), private.ride_word(text, boolean), private.ride_json(private.rides, uuid), private.ride_json_before_words(private.rides, uuid), public.ride_say(uuid, text), public.ride_link(uuid, boolean), public.ride_follow(text) from public, anon, authenticated;
 grant execute on function public.ride_say(uuid, text), public.ride_link(uuid, boolean) to authenticated;
 grant execute on function public.ride_follow(text) to anon, authenticated;
+
+-- Tuk-tuk rides when nobody drives just now. Most rides that came to nothing in the first days were asked for while no driver was on duty.
+--   * A student can say "tell me when one is free" and need not sit and watch. Good for one hour.
+--   * When a student asks or waits and no driver is free, the drivers who are off duty get an alert: at most one in 30 minutes each, and none between 10 at night and 6 in the morning.
+--   * A driver sees how many are looking, without names. The team sees at which hours nobody drove.
+-- What is kept of a waiting student: who, the name of the place, and until when. It goes when they are told, when they ask, when they stop it, or after the hour.
+create table private.ride_waits (person uuid primary key references public.profiles (id) on delete cascade, place text not null default '' check (char_length(place) <= 60), at timestamptz not null, until timestamptz not null);
+create table private.ride_calls (driver uuid primary key references private.ride_drivers (person) on delete cascade, at timestamptz not null);
+alter table private.ride_waits enable row level security; alter table private.ride_calls enable row level security;
+revoke all on private.ride_waits, private.ride_calls from public, anon, authenticated;
+
+-- Drivers who could take a ride now.
+create function private.ride_ready() returns integer language sql stable security definer set search_path = '' as $$
+  select count(*)::integer from private.ride_drivers d join public.profiles p on p.id = d.person where d.state = 'ok' and d.duty and d.lat is not null and d.at > clock_timestamp() - interval '2 minutes' and p.ready and not p.blocked and private.ride_admits(d.person)
+    and not exists (select 1 from private.rides r where r.driver = d.person and r.ended_at is null) $$;
+-- People who look for one now: on the list, or asking this minute.
+create function private.ride_looking() returns integer language sql stable security definer set search_path = '' as $$
+  select ((select count(*) from private.ride_waits w where w.until > clock_timestamp()) + (select count(*) from private.rides r where r.state = 'searching'))::integer $$;
+
+create function private.ride_call_drivers() returns void language plpgsql security definer set search_path = '' as $$
+declare t timestamptz := clock_timestamp(); h integer := extract(hour from t at time zone 'Asia/Kolkata'); d record;
+begin
+  if h < 6 or h >= 22 or private.ride_ready() > 0 then return; end if;
+  for d in select v.person from private.ride_drivers v join public.profiles p on p.id = v.person where v.state = 'ok' and not v.duty and p.ready and not p.blocked and private.ride_admits(v.person)
+      and exists (select 1 from public.push_subs s where s.person = v.person) and not exists (select 1 from private.ride_calls c where c.driver = v.person and c.at > t - interval '30 minutes') loop
+    insert into private.ride_calls as c (driver, at) values (d.person, t) on conflict on constraint ride_calls_pkey do update set at = excluded.at;
+    perform private.ride_tell(d.person, 'ridewanted', d.person::text);
+  end loop;
+end $$;
+-- A driver has become free: the two who have waited longest are told, for each driver whom nobody is asking for already.
+create function private.ride_tell_waiting() returns void language plpgsql security definer set search_path = '' as $$
+declare n integer := private.ride_ready() - (select count(*) from private.rides r where r.state = 'searching'); w record;
+begin
+  if n <= 0 then return; end if;
+  for w in delete from private.ride_waits x where x.person in (select y.person from private.ride_waits y where y.until > clock_timestamp() order by y.at limit 2 * n for update skip locked) returning x.person loop
+    perform private.ride_tell(w.person, 'ridefree', w.person::text);
+  end loop;
+end $$;
+create function private.ride_waits_move() returns trigger language plpgsql security definer set search_path = '' as $$
+begin
+  if tg_table_name = 'rides' and tg_op = 'INSERT' then delete from private.ride_waits w where w.person = new.student; perform private.ride_call_drivers(); else perform private.ride_tell_waiting(); end if;
+  return null;
+end $$;
+create trigger ride_waits_asked after insert on private.rides for each row execute function private.ride_waits_move();
+create trigger ride_waits_ended after update of state on private.rides for each row when (old.ended_at is null and new.ended_at is not null and new.driver is not null) execute function private.ride_waits_move();
+create trigger ride_waits_duty after update on private.ride_drivers for each row when (new.duty and new.lat is not null and old.lat is null) execute function private.ride_waits_move();
+
+-- "Tell me when one is free", or not any more. `alert`: whether this person has a phone that takes alerts; without one the page has to stay open.
+create function public.ride_wait(yes boolean, a jsonb default null) returns jsonb language plpgsql security definer set search_path = '' as $$
+declare me uuid := private.ride_me(coalesce(yes, false)); t timestamptz := clock_timestamp(); place text := ''; ends timestamptz;
+begin
+  perform private.ride_lock();
+  if coalesce(yes, false) then
+    if not private.ride_admits(me) then perform private.ride_no('closed'); end if;
+    if exists (select 1 from private.rides r where me in (r.student, r.driver) and r.ended_at is null) then perform private.ride_no('busy'); end if;
+    if jsonb_typeof(a) = 'object' then place := private.ride_place(a) ->> 'name'; end if;
+    ends := t + interval '1 hour';
+    insert into private.ride_waits as w (person, place, at, until) values (me, place, t, ends) on conflict on constraint ride_waits_pkey do update set place = excluded.place, until = excluded.until, at = case when w.until > t then w.at else excluded.at end;
+    perform private.ride_call_drivers();
+  else delete from private.ride_waits w where w.person = me; end if;
+  return jsonb_build_object('now', t, 'until', ends, 'alert', exists (select 1 from public.push_subs s where s.person = me));
+end $$;
+
+-- For the team: the last 30 days by hour of the day. `none`: asked, and there was no driver whom it could be offered to.
+create function public.ride_gaps() returns jsonb language plpgsql stable security definer set search_path = '' as $$
+begin
+  perform private.ride_owner();
+  return (select jsonb_build_object('asked', count(*), 'done', count(*) filter (where x.state = 'done'), 'none', count(*) filter (where x.none), 'looking', private.ride_looking(), 'hours', (select coalesce(jsonb_agg(jsonb_build_object('h', h, 'asked', n, 'none', m) order by h), '[]') from (select extract(hour from r.asked_at at time zone 'Asia/Kolkata')::integer h, count(*) n,
+      count(*) filter (where not exists (select 1 from private.ride_offers o where o.ride = r.id)) m from private.rides r where r.asked_at > now() - interval '30 days' group by 1) g))
+    from (select r.state, not exists (select 1 from private.ride_offers o where o.ride = r.id) none from private.rides r where r.asked_at > now() - interval '30 days') x);
+end $$;
+
+-- The driver's state also says how many are looking.
+alter function private.ride_driver_state(uuid) rename to ride_driver_state_before_waits;
+create function private.ride_driver_state(me uuid) returns jsonb language sql volatile security definer set search_path = '' as $$
+  select private.ride_driver_state_before_waits(me) || jsonb_build_object('wanted', case when exists (select 1 from private.ride_drivers d where d.person = me and d.state = 'ok') and private.ride_admits(me) then private.ride_looking() else 0 end) $$;
+
+-- After the hour a row goes, with the other old things.
+alter function private.ride_old() rename to ride_old_before_waits;
+create function private.ride_old() returns boolean language sql volatile security definer set search_path = '' as $$ select private.ride_old_before_waits() or exists (select 1 from private.ride_waits w where w.until <= clock_timestamp()) $$;
+alter function private.ride_clean() rename to ride_clean_before_waits;
+create function private.ride_clean() returns void language plpgsql security definer set search_path = '' as $$ begin perform private.ride_clean_before_waits(); delete from private.ride_waits w where w.until <= clock_timestamp(); end $$;
+
+-- The two alerts. Neither is sent when it is no longer true.
+alter function public.push_job(text, text, integer) set schema private; alter function private.push_job(text, text, integer) rename to push_job_before_waits;
+create function public.push_job(what text, row_id text, page integer) returns jsonb language plpgsql stable security definer set search_path = '' as $$
+declare n integer;
+begin
+  if what = 'ridewanted' then
+    n := private.ride_looking(); if n = 0 or private.ride_ready() > 0 then return null; end if;
+    return (select jsonb_build_object('title', case when n = 1 then 'एक छात्र टुक-टुक ढूँढ रहा है' else n || ' छात्र टुक-टुक ढूँढ रहे हैं' end, 'body', 'ड्यूटी चालू करें। ' || case when n = 1 then 'A student is' else n || ' students are' end || ' looking for a tuk-tuk. Go on duty.', 'url', '#drive', 'to', private.ride_phones(d.person), 'tag', 'ride', 'ttl', 900, 'urgent', true) from private.ride_drivers d where d.person::text = row_id and d.state = 'ok' and not d.duty);
+  elsif what = 'ridefree' then
+    if private.ride_ready() = 0 then return null; end if;
+    return (select jsonb_build_object('title', 'A tuk-tuk is free now', 'body', 'Open the app and ask. It goes to who asks first.', 'url', '#ride', 'to', private.ride_phones(p.id), 'tag', 'ride', 'ttl', 300, 'urgent', true) from public.profiles p where p.id::text = row_id and not exists (select 1 from private.rides r where r.student = p.id and r.ended_at is null));
+  end if;
+  return private.push_job_before_waits(what, row_id, page);
+end $$;
+revoke all on function public.push_job(text, text, integer), private.push_job_before_waits(text, text, integer) from public, anon, authenticated; grant execute on function public.push_job(text, text, integer) to service_role;
+revoke all on function private.ride_ready(), private.ride_looking(), private.ride_call_drivers(), private.ride_tell_waiting(), private.ride_waits_move(), private.ride_driver_state(uuid), private.ride_driver_state_before_waits(uuid), private.ride_old(), private.ride_old_before_waits(), private.ride_clean(), private.ride_clean_before_waits(), public.ride_wait(boolean, jsonb), public.ride_gaps() from public, anon, authenticated;
+grant execute on function public.ride_wait(boolean, jsonb), public.ride_gaps() to authenticated;
