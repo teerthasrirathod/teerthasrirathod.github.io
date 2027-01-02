@@ -755,10 +755,13 @@
   .tt-said { display:grid; gap:1px; width:fit-content; max-width:92%; margin:12px 0 0; padding:9px 16px 10px; border-radius:20px 20px 20px 6px; background:var(--t-lamp); color:var(--t-dark); } .tt-said[hidden] { display:none; } .tt-said b { font-size:19px; font-weight:740; line-height:1.2; } .tt-said small { font-size:14px; line-height:1.25; opacity:.8; } .tt-said.mine { margin-left:auto; border-radius:20px 20px 6px 20px; background:var(--t-soft); color:var(--t-ink); } .tt-big.say { background:var(--t-soft); color:var(--t-ink) !important; min-height:58px; margin-top:8px; font-size:18px; }
   .tt-live { display:flex; align-items:center; gap:9px; margin:10px 4px 0 !important; font-size:16px; } .tt-live i { width:11px; height:11px; border-radius:50%; background:#1c9a5f; flex:none; } .tt-live button { min-height:44px; margin-left:auto; padding:0 14px; border:0; background:none; color:var(--t-stop); font-weight:640; font-size:16px; }
   .tt-wait { margin:0 0 14px; padding:14px 16px 16px; border-radius:22px; background:var(--t-soft); } .tt-big + .tt-wait, .tt-pick4 + .tt-wait, p + .tt-wait { margin-top:14px; } .tt-wait > b { display:block; font-size:19px; font-weight:740; line-height:1.2; } .tt-wait p { margin:5px 0 0 !important; font-size:16px; line-height:1.35; } .tt-wait button { width:100%; } .tt-wait .tt-big.say { background:var(--t-bg); min-height:52px; } .tt-wait button:not(.tt-big) { min-height:48px; margin-top:6px; border:0; background:none; color:var(--t-me); font-weight:640; font-size:16px; } .tt-look4 { background:var(--t-lamp) !important; color:var(--t-dark) !important; }
-  .tt-find { position:fixed; inset:0; z-index:50; display:grid; place-items:center; background:var(--t-bg); color:var(--t-ink); text-align:center; } .tt-find .wait { font-size:17px; font-weight:500; color:var(--t-dim); }
+  .tt-find { position:fixed; inset:0; z-index:50; pointer-events:auto; display:grid; place-items:center; background:var(--t-bg); color:var(--t-ink); text-align:center; } .tt-find .wait { font-size:17px; font-weight:500; color:var(--t-dim); }
   .tt-find .in { position:relative; display:grid; justify-items:center; gap:10px; padding:24px; } .tt-find p { margin:0; font-size:22px; font-weight:700; } .tt-find .tag { padding:5px 14px; border-radius:12px; background:var(--t-lamp); color:var(--t-dark); border:2.5px solid var(--t-dark); font-size:22px; font-weight:760; }
   .tt-find .arr { display:grid; justify-items:center; gap:2px; } .tt-find .arr i { width:96px; height:96px; background:var(--t-me); clip-path:polygon(50% 0, 92% 62%, 62% 56%, 62% 100%, 38% 100%, 38% 56%, 8% 62%); transition:rotate .25s; opacity:.95; } .tt-find .arr small { font-size:15px; font-weight:600; } .tt-find .arr b { font-size:30px; } .tt-find button { min-height:56px; padding:0 32px; border:0; border-radius:99px; background:var(--t-soft); color:var(--t-ink); font-size:19px; font-weight:700; }
-  .tt-where .mic { margin-left:0; width:52px; height:52px; border-radius:50%; background:var(--t-dark); color:var(--t-lamp); display:grid; place-items:center; flex:none; } .tt-where .mic svg { width:24px; height:24px; } .tt-where .mic.on { animation:tt-pulse 1.2s ease-out infinite; }
+  .tt-where .mic { margin-left:0; width:52px; height:52px; border-radius:50%; background:var(--t-dark); color:var(--t-lamp); display:grid; place-items:center; flex:none; } .tt-where .mic svg { width:24px; height:24px; }
+  .tt-hear .in { width:min(100%, 380px); } .tt-hear .in p { overflow-wrap:anywhere; } .tt-hear .in p[data-t] { font-size:28px; line-height:1.12; font-weight:780; } .tt-hear .in p.wait { font-size:17px; font-weight:500; line-height:1.3; min-height:2.6em; }
+  .tt-hear .ear { width:112px; height:112px; margin-bottom:18px; border-radius:50%; display:grid; place-items:center; background:var(--t-soft); color:var(--t-ink); } .tt-hear .ear svg { width:50px; height:50px; } .tt-hear.on .ear { background:var(--t-lamp); color:var(--t-dark); animation:tt-ring 1.3s ease-out infinite; } @keyframes tt-ring { from { box-shadow:0 0 0 0 #ffc83d99; } to { box-shadow:0 0 0 30px #ffc83d00; } }
+  .tt-hear button { width:100%; } .tt-hear button[data-k=again] { background:var(--t-lamp); color:var(--t-dark); } .tt-hear button.quiet { background:none; color:var(--t-me); }
   .tt-usual { display:flex; align-items:center; gap:12px; width:100%; min-height:60px; margin:0 0 10px; padding:6px 16px; border:2px solid var(--t-ink); border-radius:22px; background:none; color:var(--t-ink); text-align:left; font-size:16px; } .tt-usual b { display:block; font-size:19px; } .tt-usual svg { width:24px; height:24px; flex:none; }
   .tt-mine { display:flex; gap:8px; margin-top:10px; } .tt-mine button { flex:1; min-width:0; display:flex; align-items:center; justify-content:center; gap:8px; min-height:52px; padding:0 14px; border:0; border-radius:99px; background:var(--t-soft); color:var(--t-ink); font-weight:640; font-size:16px; } .tt-mine svg { width:20px; height:20px; flex:none; } .tt-mine span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .tt-mine .none { color:var(--t-dim); } .tt-mk.spot > i { width:22px; height:22px; left:-11px; top:-11px; border-radius:50%; background:#ffc83d; border:3px solid #17152e; } .tt-mk.spot::before { content:""; position:absolute; left:-32px; top:-32px; width:64px; height:64px; border-radius:50%; background:#ffc83d55; } .tt-mk.old { opacity:.45; } .tt-mk.mine::before { content:""; position:absolute; left:-33px; top:-33px; width:66px; height:66px; border-radius:50%; background:#ffc83d88; animation:tt-pulse 1.800s ease-out infinite; } .tt-mk.mine em { background:#ffc83d; color:#17152e; }
   .tt-mk.pin > i { width:32px; height:44px; left:-16px; top:-43px; filter:drop-shadow(0 2px 2px rgba(0,0,0,.35)); } .tt-mk.pin em { top:5px; } .tt-mk.from { --pin:#0c6b43; } .tt-mk.me > i { width:20px; height:20px; left:-10px; top:-10px; border-radius:50%; background:#2148c7; border:3px solid #fff; box-shadow:0 1px 6px rgba(0,0,0,.5); } .tt-mk.me em { top:14px; } .tt-mk.seek::before, .tt-mk.seek::after { content:""; position:absolute; z-index:-1; left:-80px; top:-80px; width:160px; height:160px; border-radius:50%; background:#2148c73b; animation:tt-pulse 2.600s ease-out infinite; } .tt-mk.seek::after { left:-46px; top:-46px; width:92px; height:92px; animation-delay:1.300s; }
@@ -1106,11 +1109,67 @@
     const close = () => { alive = false; n.remove(); TT.compass.stop(); }; n.onclick = close; return close;
   };
 
-  // Say where to. Indian English hears the names of the campus best; the list that opens is the one of typed names, filled in.
-  const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
-  TT.listen = !Rec ? null : () => new Promise((ok) => { const r = new Rec(); r.lang = "en-IN"; r.interimResults = false; r.maxAlternatives = 3; let got = ""; r.onresult = (e) => { got = [...e.results[0]].map((x) => x.transcript).sort((a, b) => b.length - a.length)[0] || ""; }; r.onend = () => ok(got.trim()); r.onerror = () => ok(""); try { r.start(); } catch { ok(""); } });
-  // Words that people say but the map does not write.
-  TT.spoken = (s) => String(s).toLowerCase().replace(/\b(bhavan|bhawan|hostel)\b/g, "bhawan").replace(/\b(take me to|i want to go to|go to|to the|please|tuk ?tuk|ride)\b/g, " ").replace(/\s+/g, " ").trim();
+  // --- Say where to. Indian English hears the names of the campus best. ---
+  // One try to listen. tell("on") when the phone listens, tell("words", text) while somebody speaks. done: { texts, why }; why is empty when words came.
+  // A browser may end without a last word, without an error, or never: each step has its own time. iPhones with iOS 27 often open the microphone
+  // and hear nothing from the second try on (WebKit bugs 326069 and 321436), so no words is an ordinary answer here and the screen offers the keyboard.
+  const Rec = window.SpeechRecognition || window.webkitSpeechRecognition, WHY = { "not-allowed": "denied", "service-not-allowed": "off", "language-not-supported": "off", "audio-capture": "nomic", network: "net" };
+  TT.TIMES = { ask: 25000, hear: 7000, word: 6000, rest: 1700 };
+  TT.listen = !Rec ? null : (tell = () => {}) => {
+    const r = new Rec(), ms = TT.TIMES; let over = false, on = false, texts = [], timer, ok; const done = new Promise((f) => { ok = f; });
+    const end = (why, how) => { if (over) return; over = true; clearTimeout(timer); if (how) try { r[how](); } catch { /* it has ended by itself */ } ok({ texts, why: texts.length ? "" : why }); };
+    const within = (t, why, how = "abort") => { clearTimeout(timer); timer = setTimeout(() => end(why, how), t); };
+    const open = () => { if (over || on) return; on = true; tell("on"); within(ms.hear, "silent"); };
+    r.lang = "en-IN"; r.interimResults = true; r.continuous = false; r.maxAlternatives = 4;
+    r.onstart = r.onaudiostart = open; r.onspeechstart = () => { open(); if (!over && !texts.length) within(ms.word, "silent"); };
+    r.onresult = (e) => {
+      if (over) return; open(); const l = [...e.results], said = (x) => String((x && x.transcript) || "").trim(), all = l.map((x) => said(x[0])).filter(Boolean).join(" "); if (!all) return;
+      texts = [...new Set([all, ...(l.length === 1 ? [...l[0]].map(said) : [])])].filter(Boolean); tell("words", all);
+      if (l[l.length - 1].isFinal) end("", "stop"); else within(ms.rest, "", "stop");
+    };
+    r.onerror = (e) => end(WHY[e.error] || "silent"); r.onend = () => end("silent");
+    within(ms.ask, "off"); try { r.start(); } catch { end("off"); }
+    return { done, stop: () => end("closed", "abort") };
+  };
+  // What the phone heard against the names on the map: "mujhe shastri bhavan jana hai" is Shastri Bhawan. Best first; [] when nothing sounds like it.
+  const FILL = new Set("a an the to of for and in at on near by i we me my us want wanna go going take drop get please tuk tuktuk tuctuc auto ride rickshaw book mujhe muje mujhko humko hame mera jana jaana jaane jaa hai he hain h chalo chalna chaliye chal le lo lelo ko tak ke ki ka se pe par mein main paas wala wali kar karo do dena chhod chhodo bhai bhaiya".split(" "));
+  const COMMON = new Set("bhawan college university pantnagar department school center centre government mandir bank market science sciences".split(" ").map(ear));
+  // Letters that sound alike are written alike.
+  function ear(w) { return w.replace(/ph/g, "f").replace(/[wv]+/g, "v").replace(/ee|ea|ii|y$/g, "i").replace(/oo|ou/g, "u").replace(/aa/g, "a").replace(/sh|z/g, "s").replace(/ck|[qc](?!h)/g, "k").replace(/([kgtdbjc])h/g, "$1").replace(/(.)\1+/g, "$1"); }
+  function near(a, b) {
+    if (a === b) return 1; const n = Math.max(a.length, b.length), m = Math.min(a.length, b.length); if (m < 3) return 0; if (b.startsWith(a) || (m >= 4 && a.startsWith(b))) return 0.9;
+    let row = Array.from({ length: b.length + 1 }, (_, j) => j); for (let i = 1; i <= a.length; i++) { const next = [i]; for (let j = 1; j <= b.length; j++) next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (a[i - 1] !== b[j - 1])); row = next; }
+    const s = 1 - row[b.length] / n; return s >= (n <= 4 ? 0.75 : 0.66) ? s : 0;
+  }
+  const words = (s) => String(s).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").replace(/\b(bhavan|bhawans?|bhavans?|bhaban|bhavana?|hostel)\b/g, "bhawan").replace(/\b(\p{L}) (?=\p{L}\b)/gu, "$1").trim().split(" ").filter(Boolean);
+  TT.placesHeard = (texts, places) => {
+    const all = places.map((p) => { const w = words(p.key || p.name), big = w.filter((x) => !["of", "and", "the"].includes(x)); return { p, w: [...new Set([...w.filter((x) => !FILL.has(x)), ...(big.length > 1 && w.length > 2 ? [big, w].map((l) => l.map((x) => x[0]).join("")) : [])].map(ear))] }; }), best = new Map();
+    for (const t of texts) {
+      const q = [...new Set(words(t).filter((x) => !FILL.has(x)).map(ear))]; if (!q.length) continue; const weight = (x) => (COMMON.has(x) ? 0.3 : 1);
+      for (const { p, w } of all) {
+        const hit = q.map((x) => Math.max(0, ...w.map((y) => near(x, y)))), own = q.some((x, i) => hit[i] && !COMMON.has(x)); if (!own && !q.every((x, i) => COMMON.has(x) && hit[i])) continue;
+        const score = q.reduce((a, x, i) => a + weight(x) * hit[i], 0) / q.reduce((a, x, i) => a + weight(x) * (hit[i] ? 1 : 0.4), 0) + 0.1 * (hit.filter(Boolean).length / w.length); if (score >= 0.48 && score > (best.get(p) || 0)) best.set(p, score);
+      }
+    }
+    const l = [...best].sort((a, b) => b[1] - a[1]); return l.filter(([, s]) => s >= l[0][1] * 0.75).slice(0, 30).map(([p]) => p);
+  };
+  // The screen that listens. It shows each word as it is heard, and says why when nothing came. got(texts) or type(hint) follow.
+  TT.hearScreen = (u, { got, type }) => {
+    const phone = /iPhone|iPad|iPod|Android/.test(navigator.userAgent), hint = phone ? "Tap the microphone on your keyboard and say the place, or type it." : "Type the place.";
+    const SAY = { denied: ["The microphone is not allowed", "Allow it for this page in the settings of your browser, then try again."], off: ["This browser cannot listen here", phone ? "The microphone on your keyboard works too." : "Type the place instead."], nomic: ["No microphone was found", "Another app may be using it. Close that app, then try again."], net: ["No answer from the speech service", "It needs the internet. Try again, or use the keyboard."], silent: ["Nothing was heard", phone ? "Some phones listen only once. The microphone on your keyboard works too." : "Check that the right microphone is switched on, then try again."] };
+    const n = u.el('<div class="tt-find tt-hear" role="dialog" aria-modal="true" aria-label="Say where to"><div class="in"><span class="ear">' + TT.icons.mic + '</span><p data-t role="status"></p><p class="wait" data-w></p><button data-k="again" hidden>Try again</button><button data-k="type">' + (phone ? "Use the keyboard" : "Type it") + '</button><button class="quiet" data-k="x">Close</button></div></div>');
+    const $ = (s) => n.querySelector(s), put = (t, w) => { $("[data-t]").textContent = t; $("[data-w]").textContent = w; }; let now = null, gone = false;
+    const shut = () => { gone = true; if (now) now.stop(); n.remove(); document.removeEventListener("visibilitychange", hide); }, hide = () => { if (document.hidden) shut(); };
+    const go = async () => {
+      n.classList.remove("on", "no"); $("[data-k=again]").hidden = true; put("One moment…", "If your phone asks, allow the microphone.");
+      const mine = ++turn; now = TT.listen((what, text) => { if (gone || mine !== turn) return; n.classList.add("on"); if (what === "words") put(text, "Keep going, or wait a moment"); else put("Say the place", "For example: Tagore Bhawan"); });
+      const r = await now.done; if (gone || mine !== turn) return; n.classList.remove("on");
+      if (r.texts.length) { shut(); got(r.texts); return; }
+      n.classList.add("no"); put(...(SAY[r.why] || SAY.silent)); $("[data-k=again]").hidden = r.why === "off";
+    };
+    let turn = 0; $("[data-k=again]").onclick = go; $("[data-k=x]").onclick = shut; $("[data-k=type]").onclick = () => { shut(); type(hint); };
+    u.root.append(n); document.addEventListener("visibilitychange", hide); go(); return shut;
+  };
 
   // The place one has gone to at about this hour on at least two days, from this phone's own list. Nothing leaves the phone.
   TT.usual = (trips, now = Date.now()) => {
@@ -1342,7 +1401,7 @@
       stop: (b) => u.once(b, () => R.cancel(S.ride.id, "")),
       cancel: async () => { const id = S.ride.id, v = await u.reasons("Cancel the ride?", ["I do not need it any more", "The wait is too long", "Wrong place", "The driver asked me to cancel", "Something else"], { yes: "Cancel the ride", no: "Keep the ride", cls: "stop" }); if (v) try { await R.cancel(id, v.why); } catch (e) { u.fail(e); } },
       usual: () => { const p = TT.usual(kept.get("trips")); if (p) goTo(p); },
-      say: async (b) => { TT.sound.wake(); b.classList.add("on"); const s = await TT.listen(); b.classList.remove("on"); if (!s) { u.toast("Nothing was heard. Try again, or type it."); return; } choose("to", "", TT.spoken(s)); },
+      say: () => TT.hearScreen(u, { got: (texts) => choose("to", "", texts), type: (hint) => { choose("to", hint); const i = u.root.querySelector("[data-f=to]"); if (i) i.focus(); } }),
       find: () => { const r = S.ride; TT.findScreen(u, { tag: r.driver ? r.driver.tag : "", where: () => { const c = car(), m = S.mine; if (!c || !m) return null; const [x, z] = u.xz(c); return { to: TT.bearing(m.x, m.z, x, z), m: Math.hypot(x - m.x, z - m.z) }; } }); locate(true).catch(() => {}); },
       report: () => u.report(S.ride), share, talk: () => talk.write(S.ride), unshare: (b) => u.once(b, async () => { await R.link(S.ride.id, false); u.toast("Stopped. The link shows nothing any more."); }),
       home2: (b) => u.once(b, async () => { const r = S.ride; if (S.stars) await R.rate(r.id, S.stars, ""); book(again(r.to), again(r.from), r.people); }),
@@ -1354,20 +1413,20 @@
 
     // Both ends of the ride on one page. The list belongs to the line that is being written. The names come from the map, so nothing is sent anywhere.
     const plain = (s) => s.toLowerCase().replace(/bhavan|hostel/g, "bhawan").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
-    function choose(which, note = "", said = "") {
+    function choose(which, note = "", said = null) {
       const all = geo.places.map((p) => { const o = geo.popular.find((q) => q.name === p.name); return { ...p, key: plain(p.name + " " + (o ? o.label : "")), label: o && o.label !== p.name ? o.label : "" }; }), pop = geo.popular.map((p) => all.find((o) => o.name === p.name));
-      let done = null, q = said ? plain(said) : "";
-      const field = (k, name, hint, v) => `<label><input type="search" data-f="${k}" aria-label="${name}" placeholder="${hint}" value="${esc(k === which && said ? said : v ? v.name : "")}" autocomplete="off" enterkeyhint="search"${k === which ? " autofocus" : ""}></label>`;
+      let done = null, q = "", heard = said ? TT.placesHeard(said, all) : []; if (said && !heard.length) note = `We heard “${said[0]}”. No place sounds like that. Choose one, or type it.`;
+      const field = (k, name, hint, v) => `<label><input type="search" data-f="${k}" aria-label="${name}" placeholder="${hint}" value="${esc(k === which && heard.length ? said[0] : v ? v.name : "")}" autocomplete="off" enterkeyhint="search"${k === which && !heard.length ? " autofocus" : ""}></label>`;
       u.page("Your ride", `${note ? `<p class="tt-cash" role="alert" style="margin:0 0 10px !important">${esc(note)}</p>` : ""}<div class="tt-two">${field("from", "From", "Where are you?", S.from)}${field("to", "To", "Where to?", S.to)}</div><div class="list"><ul class="tt-rows" data-l style="margin:0"></ul></div>`, (n) => {
         const ul = n.querySelector("[data-l]"), take = (fn) => { done = fn; n.close(); }, input = (k) => n.querySelector(`[data-f=${k}]`);
         const li = (icon, b, s, right, fn, id = "") => { const x = u.el(`<li><button${id}><em>${icon}</em><span><b>${esc(b)}</b>${s ? `<small>${esc(s)}</small>` : ""}</span>${right ? `<span class="far">${right}</span>` : ""}</button></li>`); x.firstChild.onclick = fn; return x; };
         const pick = (p) => { const from = which === "from", v = p.old ? { lat: p.lat, lng: p.lng, name: p.name } : u.place(p.x, p.z, p.name, from); if (from) { S.from = v; S.rough = 0; if (S.to) take(() => startMap("from")); else { input("from").value = v.name; input("to").focus(); } } else take(() => goTo(v)); };
         const fill = () => {
           const from = which === "from", old = from || q ? [] : (kept.get("places") || []).map((p) => { const [x, z] = u.xz(p); return { ...p, x, z, old: true }; }), not = (p) => !old.some((o) => o.name === p.name);
-          const l = q ? all.filter((p) => q.split(" ").every((w) => p.key.includes(w))).sort((a, b) => b.key.startsWith(q) - a.key.startsWith(q)) : [...old, ...pop.filter(not), ...all.filter((p) => !pop.includes(p) && not(p))];
+          const l = heard.length && !from ? heard : q ? all.filter((p) => q.split(" ").every((w) => p.key.includes(w))).sort((a, b) => b.key.startsWith(q) - a.key.startsWith(q)) : [...old, ...pop.filter(not), ...all.filter((p) => !pop.includes(p) && not(p))];
           ul.replaceChildren(...(from ? [li(I.aim, "My position now", "", "", () => take(() => locate().then((p) => p && startMap("from")).catch((e) => choose("from", e.say))), " data-gps")] : []), ...l.slice(0, 80).map((p) => li(p.old ? I.clock : I.place, p.label || p.name, p.label ? p.name : "", from ? "" : far(p.x, p.z), () => pick(p), " data-place")), ...(l.length ? [] : [u.el('<li><p class="dim" style="margin:12px 0">No place with that name.</p></li>')]), li(I.map, "Set on the map", "", "", () => take(() => startMap(which)), " data-map"));
         };
-        for (const i of n.querySelectorAll("[data-f]")) { i.onfocus = () => { i.select(); if (which === i.dataset.f) return; which = i.dataset.f; q = ""; fill(); }; i.oninput = () => { q = plain(i.value); fill(); ul.parentNode.scrollTop = 0; }; }
+        for (const i of n.querySelectorAll("[data-f]")) { i.onfocus = () => { i.select(); if (which === i.dataset.f) return; which = i.dataset.f; q = ""; heard = []; fill(); }; i.oninput = () => { heard = []; q = plain(i.value); fill(); ul.parentNode.scrollTop = 0; }; }
         fill();
       }).then(() => { if (done) done(); else show(); });
     }

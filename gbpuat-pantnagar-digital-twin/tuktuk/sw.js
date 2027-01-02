@@ -1,6 +1,6 @@
 /* Opens the tuk-tuk page from the phone when the internet is slow or gone. Only the page, its map and its font are kept.
    Positions and rides are never kept here: they always come from the server, and the page says when it has no connection. */
-const CACHE = "tuktuk-6a5d8163e8", CORE = "campus-core.js?v=4b80112119", BLOCKS = "campus-blocks.js?v=8937242851", FONT = "../app/anek.woff2", PICS = ["tuk-turn.webp", "tuk-side.webp"];
+const CACHE = "tuktuk-99adf2e65a", CORE = "campus-core.js?v=4b80112119", BLOCKS = "campus-blocks.js?v=8937242851", FONT = "../app/anek.woff2", PICS = ["tuk-turn.webp", "tuk-side.webp"];
 const at = (f) => new URL(f, self.registration.scope).href;
 self.addEventListener("install", (e) => e.waitUntil(caches.open(CACHE).then((c) => Promise.all([c.add(new Request("./", { cache: "no-cache" })), c.addAll([CORE, BLOCKS, FONT, ...PICS])])).then(() => self.skipWaiting())));
 self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith("tuktuk-") && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
