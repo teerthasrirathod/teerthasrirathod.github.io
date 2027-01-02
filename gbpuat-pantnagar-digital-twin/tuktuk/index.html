@@ -683,6 +683,7 @@
     x: line('<path d="M6 6l12 12M18 6L6 18"/>'), back: line('<path d="M15 5l-7 7 7 7"/>', 2.4), find: line('<circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/>', 2.6),
     past: line('<path d="M4 12a8 8 0 1 0 2.600-5.900M4 4.500V9h4.500M12 8v4.500l3 2"/>'), place: line('<path d="M12 21c-4.500-5-7-8-7-11.500a7 7 0 0 1 14 0C19 13 16.500 16 12 21z"/><circle cx="12" cy="9.500" r="2.300"/>'),
     aim: line('<circle cx="12" cy="12" r="6.500"/><circle cx="12" cy="12" r="1.600" fill="currentColor"/><path d="M12 2.500v3M12 18.500v3M2.500 12h3M18.500 12h3"/>', 2), map: line('<path d="M9 4L3.500 6.500v13L9 17l6 2.500 5.500-2.500V4L15 6.500zM9 4v13M15 6.500v13"/>'), star: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.800l2.800 5.900 6.400.8-4.700 4.500 1.200 6.400L12 17.300l-5.700 3.100 1.200-6.400L2.800 9.500l6.400-.8z"/></svg>',
+    mic: line('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11a6.500 6.500 0 0 0 13 0M12 17.500V21"/>'),
     house: line('<path d="M4 11.500L12 4.500l8 7M6.500 10v9.500h11V10"/>'), book: line('<path d="M12 6.500C10 5 7 4.500 4 5v13c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500V5c-3-.5-6 0-8 1.500zM12 6.500v13"/>'),
     clock: line('<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5.200l3.400 2"/>', 2.4), go: line('<path d="M5 12h13M12.500 5.500L19 12l-6.500 6.500"/>', 2.8),
     // Our tuk-tuk from the side.
@@ -754,6 +755,11 @@
   .tt-said { display:grid; gap:1px; width:fit-content; max-width:92%; margin:12px 0 0; padding:9px 16px 10px; border-radius:20px 20px 20px 6px; background:var(--t-lamp); color:var(--t-dark); } .tt-said[hidden] { display:none; } .tt-said b { font-size:19px; font-weight:740; line-height:1.2; } .tt-said small { font-size:14px; line-height:1.25; opacity:.8; } .tt-said.mine { margin-left:auto; border-radius:20px 20px 6px 20px; background:var(--t-soft); color:var(--t-ink); } .tt-big.say { background:var(--t-soft); color:var(--t-ink); min-height:58px; margin-top:8px; font-size:18px; }
   .tt-live { display:flex; align-items:center; gap:9px; margin:10px 4px 0 !important; font-size:16px; } .tt-live i { width:11px; height:11px; border-radius:50%; background:#1c9a5f; flex:none; } .tt-live button { min-height:44px; margin-left:auto; padding:0 14px; border:0; background:none; color:var(--t-stop); font-weight:640; font-size:16px; }
   .tt-wait { margin:0 0 14px; padding:14px 16px 16px; border-radius:22px; background:var(--t-soft); } .tt-big + .tt-wait, .tt-pick4 + .tt-wait, p + .tt-wait { margin-top:14px; } .tt-wait > b { display:block; font-size:19px; font-weight:740; line-height:1.2; } .tt-wait p { margin:5px 0 0 !important; font-size:16px; line-height:1.35; } .tt-wait button { width:100%; } .tt-wait .tt-big.say { background:var(--t-bg); min-height:52px; } .tt-wait button:not(.tt-big) { min-height:48px; margin-top:6px; border:0; background:none; color:var(--t-me); font-weight:640; font-size:16px; } .tt-look4 { background:var(--t-lamp) !important; color:var(--t-dark) !important; }
+  .tt-find { position:fixed; inset:0; z-index:50; display:grid; place-items:center; background:var(--t-bg); color:var(--t-ink); text-align:center; } .tt-find .wait { font-size:17px; font-weight:500; color:var(--t-dim); }
+  .tt-find .in { position:relative; display:grid; justify-items:center; gap:10px; padding:24px; } .tt-find p { margin:0; font-size:22px; font-weight:700; } .tt-find .tag { padding:5px 14px; border-radius:12px; background:var(--t-lamp); color:var(--t-dark); border:2.5px solid var(--t-dark); font-size:22px; font-weight:760; }
+  .tt-find .arr { display:grid; justify-items:center; gap:2px; } .tt-find .arr i { width:96px; height:96px; background:var(--t-me); clip-path:polygon(50% 0, 92% 62%, 62% 56%, 62% 100%, 38% 100%, 38% 56%, 8% 62%); transition:rotate .25s; opacity:.95; } .tt-find .arr small { font-size:15px; font-weight:600; } .tt-find .arr b { font-size:30px; } .tt-find button { min-height:56px; padding:0 32px; border:0; border-radius:99px; background:var(--t-soft); color:var(--t-ink); font-size:19px; font-weight:700; }
+  .tt-where .mic { margin-left:0; width:52px; height:52px; border-radius:50%; background:var(--t-dark); color:var(--t-lamp); display:grid; place-items:center; flex:none; } .tt-where .mic svg { width:24px; height:24px; } .tt-where .mic.on { animation:tt-pulse 1.2s ease-out infinite; }
+  .tt-usual { display:flex; align-items:center; gap:12px; width:100%; min-height:60px; margin:0 0 10px; padding:6px 16px; border:2px solid var(--t-ink); border-radius:22px; background:none; color:var(--t-ink); text-align:left; font-size:16px; } .tt-usual b { display:block; font-size:19px; } .tt-usual svg { width:24px; height:24px; flex:none; }
   .tt-mine { display:flex; gap:8px; margin-top:10px; } .tt-mine button { flex:1; min-width:0; display:flex; align-items:center; justify-content:center; gap:8px; min-height:52px; padding:0 14px; border:0; border-radius:99px; background:var(--t-soft); color:var(--t-ink); font-weight:640; font-size:16px; } .tt-mine svg { width:20px; height:20px; flex:none; } .tt-mine span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .tt-mine .none { color:var(--t-dim); } .tt-mk.spot > i { width:22px; height:22px; left:-11px; top:-11px; border-radius:50%; background:#ffc83d; border:3px solid #17152e; } .tt-mk.spot::before { content:""; position:absolute; left:-32px; top:-32px; width:64px; height:64px; border-radius:50%; background:#ffc83d55; } .tt-mk.old { opacity:.45; } .tt-mk.mine::before { content:""; position:absolute; left:-33px; top:-33px; width:66px; height:66px; border-radius:50%; background:#ffc83d88; animation:tt-pulse 1.800s ease-out infinite; } .tt-mk.mine em { background:#ffc83d; color:#17152e; }
   .tt-mk.pin > i { width:32px; height:44px; left:-16px; top:-43px; filter:drop-shadow(0 2px 2px rgba(0,0,0,.35)); } .tt-mk.pin em { top:5px; } .tt-mk.from { --pin:#0c6b43; } .tt-mk.me > i { width:20px; height:20px; left:-10px; top:-10px; border-radius:50%; background:#2148c7; border:3px solid #fff; box-shadow:0 1px 6px rgba(0,0,0,.5); } .tt-mk.me em { top:14px; } .tt-mk.seek::before, .tt-mk.seek::after { content:""; position:absolute; z-index:-1; left:-80px; top:-80px; width:160px; height:160px; border-radius:50%; background:#2148c73b; animation:tt-pulse 2.600s ease-out infinite; } .tt-mk.seek::after { left:-46px; top:-46px; width:92px; height:92px; animation-delay:1.300s; }
   .tt-mk.end > i { width:18px; height:18px; left:-9px; top:-9px; border-radius:50%; background:#12142e; border:5px solid #fff; box-shadow:0 1px 6px rgba(0,0,0,.5); } .tt-mk.end.goal > i { border-radius:4px; } .tt-mk.end em { display:flex; align-items:center; gap:9px; max-width:min(210px, 62vw); width:max-content; white-space:normal; line-height:1.15; font-size:14.500px; padding:7px 13px; border-radius:14px; background:var(--t-bg); color:var(--t-ink); box-shadow:0 2px 10px rgba(0,0,0,.32); } .tt-mk.end em:empty { display:none; } .tt-mk.end em b { flex:none; margin:-7px 0 -7px -13px; padding:7px 9px; border-radius:14px 0 0 14px; align-self:stretch; display:grid; place-items:center; align-content:center; background:#12142e; color:#fff; font-size:18px; font-weight:780; line-height:.95; } .tt-mk.end em b small { display:block; font-size:11.500px; font-weight:640; } .tt-mk.end.up em { bottom:16px; } .tt-mk.end.dn em { top:16px; } @keyframes tt-pulse { from { transform:scale(.35); opacity:1; } to { transform:scale(1.400); opacity:0; } }
@@ -1078,6 +1084,41 @@
     return { S, past() {}, aim() { S.at = ""; map.focus({ x: map.cam.x, z: map.cam.z }); show(); }, look: () => show(), net: show, tick() { if (Date.now() - asked > 15e3 && !document.hidden && S.v !== null && !(S.v && !OPEN.includes(S.v.state))) ask(); u.layout(); }, stop() { S.gone = true; clearTimeout(timer); } };
   };
 })();
+/* Finding the tuk-tuk in the last metres, where a map is too coarse (Waymo): an arrow that points to it, turned by the phone's compass where it has one.
+   And: say where to; and the place one usually goes at this hour. */
+(() => {
+  "use strict";
+  const TT = (window.TukTuk = window.TukTuk || {});
+
+  // Compass direction from a to b on the map (x east, z south), 0 = north, clockwise.
+  TT.bearing = (ax, az, bx, bz) => ((Math.atan2(bx - ax, -(bz - az)) * 180) / Math.PI + 360) % 360;
+  // Where the phone points, or null while it does not say. Android gives it at once; an iPhone only after a tap (`ask`).
+  let facing = null, listening = false;
+  const heard = (e) => { const w = e.webkitCompassHeading; if (typeof w === "number") facing = w; else if (e.absolute && typeof e.alpha === "number") facing = (360 - e.alpha) % 360; };
+  TT.compass = { get: () => facing, async start() { if (listening) return; try { const D = window.DeviceOrientationEvent; if (D && typeof D.requestPermission === "function" && (await D.requestPermission()) !== "granted") return; } catch { return; } listening = true; addEventListener("deviceorientationabsolute", heard); addEventListener("deviceorientation", heard); }, stop() { listening = false; facing = null; removeEventListener("deviceorientationabsolute", heard); removeEventListener("deviceorientation", heard); } };
+
+  // An arrow to the tuk-tuk and the metres, with its number. Tap to close.
+  TT.findScreen = (u, { tag, where }) => {
+    const n = u.el(`<div class="tt-find" role="dialog" aria-modal="true" aria-label="Where your tuk-tuk is"><div class="in"><p>Your tuk-tuk</p><p class="tag">${u.esc(tag)}</p><div class="arr" hidden><i></i><b data-m></b><small data-n hidden>North is up, as on the map</small></div><p class="wait" data-w>Finding where you are…</p><button>Close</button></div></div>`);
+    u.root.append(n); TT.awake(true); TT.compass.start();
+    let alive = true; const arr = n.querySelector(".arr"), i = arr.querySelector("i");
+    (function turn() { if (!alive) return; const w = where(); if (w) { arr.hidden = false; n.querySelector("[data-w]").hidden = true; const f = TT.compass.get(); i.style.rotate = (f == null ? w.to : w.to - f).toFixed(0) + "deg"; n.querySelector("[data-n]").hidden = f != null; n.querySelector("[data-m]").textContent = w.m < 15 ? "Here" : Math.round(w.m / 5) * 5 + " m"; } requestAnimationFrame(turn); })();
+    const close = () => { alive = false; n.remove(); TT.compass.stop(); }; n.onclick = close; return close;
+  };
+
+  // Say where to. Indian English hears the names of the campus best; the list that opens is the one of typed names, filled in.
+  const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  TT.listen = !Rec ? null : () => new Promise((ok) => { const r = new Rec(); r.lang = "en-IN"; r.interimResults = false; r.maxAlternatives = 3; let got = ""; r.onresult = (e) => { got = [...e.results[0]].map((x) => x.transcript).sort((a, b) => b.length - a.length)[0] || ""; }; r.onend = () => ok(got.trim()); r.onerror = () => ok(""); try { r.start(); } catch { ok(""); } });
+  // Words that people say but the map does not write.
+  TT.spoken = (s) => String(s).toLowerCase().replace(/\b(bhavan|bhawan|hostel)\b/g, "bhawan").replace(/\b(take me to|i want to go to|go to|to the|please|tuk ?tuk|ride)\b/g, " ").replace(/\s+/g, " ").trim();
+
+  // The place one has gone to at about this hour on at least two days, from this phone's own list. Nothing leaves the phone.
+  TT.usual = (trips, now = Date.now()) => {
+    const h = (t) => { const d = new Date(t + 19800e3); return d.getUTCHours() + d.getUTCMinutes() / 60; }, day = (t) => Math.floor((t + 19800e3) / 864e5), here = h(now), by = new Map();
+    for (const x of trips || []) { if (!x || !x.to || Math.abs(h(x.at) - here) > 1 || day(x.at) === day(now)) continue; const k = x.to.name, o = by.get(k) || { to: x.to, days: new Set() }; o.days.add(day(x.at)); by.set(k, o); }
+    return [...by.values()].filter((o) => o.days.size >= 2).sort((a, b) => b.days.size - a.days.size).map((o) => o.to)[0] || null;
+  };
+})();
 
 </script>
   <script>
@@ -1102,6 +1143,9 @@
     // "Tell me when one is free": kept on this phone as the time until which the list counts.
     const hope = () => { const h = kept.get("hope"); return h && Date.parse(h.until) > Date.now() ? h : null; }, till = (t) => new Date(t).toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" });
     const waitBox = (why, small) => { const h = hope(); return h ? `<div class="tt-wait"><b>We tell you when a tuk-tuk is free</b><p>${h.alert ? "An alert comes on your phone, also when this page is closed." : "Keep this page open. To get an alert with the page closed, switch on alerts in the app."} Until ${till(h.until)}.</p><button data-a="unwait">Do not wait any more</button></div>` : `<div class="tt-wait"><b>${why}</b>${small ? "" : `<p>We can tell you as soon as one is free. ${TT.calls() ? "The drivers who are off duty get an alert too." : "At night the drivers are not called."}</p>`}<button class="tt-big${small ? " say" : ""}" data-a="wait">Tell me when one is free</button></div>`; };
+    // The place one usually goes now, one tap away.
+    const usualRow = () => { const p = TT.usual(kept.get("trips")); return p ? `<button class="tt-usual" data-a="usual">${I.clock}<span><small>Usually at this time</small><b>${esc(p.name)}</b></span></button>` : ""; };
+    const findRow = (r) => (r.driver ? '<div class="tt-act"><button data-a="find">Where is my tuk-tuk?</button></div>' : "");
     const signed = () => !R.signedIn || R.signedIn();
 
     // --- What the server says ---
@@ -1150,7 +1194,7 @@
       if (!signed()) { u.draw("login", `<h2>Get a tuk-tuk</h2><p>Say where to. The nearest free driver comes to you.</p><a class="tt-big" href="../app/#home">Log in</a><p class="tt-cash">${CASH}</p><div class="tt-foot"><button data-a="driver" lang="hi">ड्राइवर? / Driver?</button></div>`, acts); return; }
       if (S.closed) { u.draw("closed", `<h2>Tuk-tuk booking is not open yet</h2><p>Drivers can already sign up. When it opens, you say where to, and the nearest free one comes to you.</p><p class="tt-cash">${CASH}</p><div class="tt-act"><button data-a="look">Check again</button></div><div class="tt-foot"><button data-a="driver" lang="hi">ड्राइवर? / Driver?</button></div>`, acts); return; }
       const none = R.wait && (S.free === 0 || (S.free == null && hope()));
-      u.draw("home" + !!S.out + JSON.stringify([recent, S.from || S.mine, kept.get("mine"), none && (hope() || 1)]), `${none ? waitBox("No tuk-tuk is free just now", true) : ""}${S.out ? '<p class="tt-cash" style="margin-top:0 !important"><b>You are outside Pantnagar.</b> Rides run only on the campus. You can still book one from a place there.</p>' : ""}<button class="tt-where" data-a="where">${I.find}Where to?<i>${I.clock}Now</i></button>${mineRow()}<ul class="tt-rows">${recent.map((p, i) => row("r" + i, I.clock, p.name, "", far(...u.xz(p)))).join("")}${geo.popular.filter((p) => !recent.some((q) => q.name === p.name)).slice(0, 3 - Math.min(2, recent.length)).map((p) => row("p" + geo.popular.indexOf(p), I.place, p.label, p.label === p.name ? "" : p.name, far(p.x, p.z))).join("")}</ul><div class="tt-foot"><p class="tt-free"><i></i><span data-free></span></p><button data-a="driver" lang="hi">ड्राइवर? / Driver?</button></div>`,
+      u.draw("home" + !!S.out + JSON.stringify([recent, S.from || S.mine, kept.get("mine"), none && (hope() || 1)]), `${none ? waitBox("No tuk-tuk is free just now", true) : ""}${S.out ? '<p class="tt-cash" style="margin-top:0 !important"><b>You are outside Pantnagar.</b> Rides run only on the campus. You can still book one from a place there.</p>' : ""}${usualRow()}<div class="tt-where" role="group"><button data-a="where" style="all:unset;display:flex;align-items:center;gap:13px;flex:1;min-height:74px;cursor:pointer">${I.find}Where to?</button>${TT.listen ? `<button class="mic" data-a="say" aria-label="Say where to">${I.mic}</button>` : `<i>${I.clock}Now</i>`}</div>${mineRow()}<ul class="tt-rows">${recent.map((p, i) => row("r" + i, I.clock, p.name, "", far(...u.xz(p)))).join("")}${geo.popular.filter((p) => !recent.some((q) => q.name === p.name)).slice(0, 3 - Math.min(2, recent.length)).map((p) => row("p" + geo.popular.indexOf(p), I.place, p.label, p.label === p.name ? "" : p.name, far(p.x, p.z))).join("")}</ul><div class="tt-foot"><p class="tt-free"><i></i><span data-free></span></p><button data-a="driver" lang="hi">ड्राइवर? / Driver?</button></div>`,
         { ...acts, ...Object.fromEntries(recent.map((p, i) => ["r" + i, () => goTo(p)])), ...Object.fromEntries(geo.popular.map((p, i) => ["p" + i, () => goTo(u.place(p.x, p.z, p.name))])) });
     }
     function moveMap() {
@@ -1166,8 +1210,8 @@
     function ride(r) {
       const st = r.state, k = `${r.id}/${st}/${r.driver ? r.driver.tag : ""}/${r.code || ""}/${r.link ? 1 : ""}/${S.noneAt === r.id ? 1 : ""}`;
       if (st === "searching") u.draw(k, `<h2>Looking for a tuk-tuk</h2><div class="tt-go">${TT.side()}</div><div class="tt-look"><i></i></div><p><b>${esc(r.from.name)} → ${esc(r.to.name)}</b></p><p class="dim">The nearest free driver is asked first, then the next. This takes up to 3 minutes. <span data-since></span></p>${S.noneAt === r.id ? '<div class="tt-wait"><b>Nobody is free yet</b><p>${TT.calls() ? "The drivers who are off duty get an alert. " : ""}You need not watch this page.</p><button class="tt-big" data-a="later">Tell me when one is free</button></div>' : ""}<div class="tt-quiet"><button class="stop" data-a="stop">Cancel</button></div>`, acts);
-      else if (st === "accepted") u.draw(k, `<h2><span data-pick></span><small data-away></small></h2>${TT.track("How long until the tuk-tuk is here")}${talk.line}${driver(r, true)}<div class="tt-more">${code(r)}${tell(r, true)}${help(true)}</div>`, acts);
-      else if (st === "arrived") u.draw(k, `<h2>Your tuk-tuk is here<small>Check the number, then get in.</small></h2>${talk.line}${plate(r)}${code(r, true)}<div class="tt-more">${driver(r)}${tell(r, true)}${help(true)}</div>`, acts);
+      else if (st === "accepted") u.draw(k, `<h2><span data-pick></span><small data-away></small></h2>${TT.track("How long until the tuk-tuk is here")}${talk.line}${driver(r, true)}${findRow(r)}<div class="tt-more">${code(r)}${tell(r, true)}${help(true)}</div>`, acts);
+      else if (st === "arrived") u.draw(k, `<h2>Your tuk-tuk is here<small>Check the number, then get in.</small></h2>${talk.line}${plate(r)}${findRow(r)}${code(r, true)}<div class="tt-more">${driver(r)}${tell(r, true)}${help(true)}</div>`, acts);
       else if (st === "riding") u.draw(k, `<h2><span data-eta></span><small data-on>${esc(r.to.name)}</small></h2>${TT.track("How far the ride is")}<div class="tt-more">${driver(r, true)}<p class="tt-cash">${CASH}</p><div class="tt-act" data-late hidden><button data-a="over">We are there</button></div>${tell(r)}${help()}</div>`, acts);
       else if (st === "done") { u.draw(k, `<h2>You are there</h2><p class="tt-cash">${CASH}</p><h3 style="text-align:center">How was the ride${r.driver ? " with " + esc(first(r.driver.name)) : ""}?</h3><div class="tt-stars"></div><button class="tt-big" data-a="rate">Done</button><div class="tt-act"><button data-a="home2">Book the way back</button></div>${help()}`, acts); const b = u.$(".tt-stars"); if (b && !b.children.length) u.stars(b, (n) => { S.stars = n; }); }
       else if (st === "nobody") u.draw(k, `<h2>No driver took the ride</h2><p>Nobody is free just now. You can ask again, or start from a busier place, such as a market or a gate.</p>${R.wait ? '<button class="tt-big" data-a="later">Tell me when one is free</button>' : ""}<button class="tt-big${R.wait ? " say" : ""}" data-a="again">Ask again</button><div class="tt-act"><button data-a="change">Change places</button><button data-a="close">Close</button></div>`, acts);
@@ -1258,7 +1302,7 @@
     const frame = () => map.fit(pts(S.way, u.xz(S.to)));
     async function ask() {
       const ride = await u.grown(() => R.ask({ from: S.from, to: S.to, people: S.people })); if (!ride) return;
-      kept.set("places", [S.to, ...(kept.get("places") || []).filter((p) => p.name !== S.to.name)].slice(0, 5));
+      kept.set("trips", [...(kept.get("trips") || []).slice(-39), { to: S.to, at: Date.now() }]); kept.set("places", [S.to, ...(kept.get("places") || []).filter((p) => p.name !== S.to.name)].slice(0, 5));
       S.step = "home"; kept.set("hope", null); if (S.quote && !S.quote.drivers) S.noneAt = ride.id; news(ride, { live: true });
     }
     async function wait(from) { const v = await u.grown(async () => R.wait(true, from)); if (!v) return; TT.sound.wake(); kept.set("hope", { until: v.until, alert: v.alert }); show(); }
@@ -1297,6 +1341,9 @@
       look: (b) => u.once(b, gate), over: (b) => u.once(b, () => R.end(S.ride.id)),
       stop: (b) => u.once(b, () => R.cancel(S.ride.id, "")),
       cancel: async () => { const id = S.ride.id, v = await u.reasons("Cancel the ride?", ["I do not need it any more", "The wait is too long", "Wrong place", "The driver asked me to cancel", "Something else"], { yes: "Cancel the ride", no: "Keep the ride", cls: "stop" }); if (v) try { await R.cancel(id, v.why); } catch (e) { u.fail(e); } },
+      usual: () => { const p = TT.usual(kept.get("trips")); if (p) goTo(p); },
+      say: async (b) => { TT.sound.wake(); b.classList.add("on"); const s = await TT.listen(); b.classList.remove("on"); if (!s) { u.toast("Nothing was heard. Try again, or type it."); return; } choose("to", "", TT.spoken(s)); },
+      find: () => { const r = S.ride; TT.findScreen(u, { tag: r.driver ? r.driver.tag : "", where: () => { const c = car(), m = S.mine; if (!c || !m) return null; const [x, z] = u.xz(c); return { to: TT.bearing(m.x, m.z, x, z), m: Math.hypot(x - m.x, z - m.z) }; } }); locate(true).catch(() => {}); },
       report: () => u.report(S.ride), share, talk: () => talk.write(S.ride), unshare: (b) => u.once(b, async () => { await R.link(S.ride.id, false); u.toast("Stopped. The link shows nothing any more."); }),
       home2: (b) => u.once(b, async () => { const r = S.ride; if (S.stars) await R.rate(r.id, S.stars, ""); book(again(r.to), again(r.from), r.people); }),
       ...Object.fromEntries(MINE.map(([k]) => ["m-" + k, () => { const p = (kept.get("mine") || {})[k]; if (p) goTo(p); else setMine(k); }])),
@@ -1307,10 +1354,10 @@
 
     // Both ends of the ride on one page. The list belongs to the line that is being written. The names come from the map, so nothing is sent anywhere.
     const plain = (s) => s.toLowerCase().replace(/bhavan|hostel/g, "bhawan").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
-    function choose(which, note = "") {
+    function choose(which, note = "", said = "") {
       const all = geo.places.map((p) => { const o = geo.popular.find((q) => q.name === p.name); return { ...p, key: plain(p.name + " " + (o ? o.label : "")), label: o && o.label !== p.name ? o.label : "" }; }), pop = geo.popular.map((p) => all.find((o) => o.name === p.name));
-      let done = null, q = "";
-      const field = (k, name, hint, v) => `<label><input type="search" data-f="${k}" aria-label="${name}" placeholder="${hint}" value="${esc(v ? v.name : "")}" autocomplete="off" enterkeyhint="search"${k === which ? " autofocus" : ""}></label>`;
+      let done = null, q = said ? plain(said) : "";
+      const field = (k, name, hint, v) => `<label><input type="search" data-f="${k}" aria-label="${name}" placeholder="${hint}" value="${esc(k === which && said ? said : v ? v.name : "")}" autocomplete="off" enterkeyhint="search"${k === which ? " autofocus" : ""}></label>`;
       u.page("Your ride", `${note ? `<p class="tt-cash" role="alert" style="margin:0 0 10px !important">${esc(note)}</p>` : ""}<div class="tt-two">${field("from", "From", "Where are you?", S.from)}${field("to", "To", "Where to?", S.to)}</div><div class="list"><ul class="tt-rows" data-l style="margin:0"></ul></div>`, (n) => {
         const ul = n.querySelector("[data-l]"), take = (fn) => { done = fn; n.close(); }, input = (k) => n.querySelector(`[data-f=${k}]`);
         const li = (icon, b, s, right, fn, id = "") => { const x = u.el(`<li><button${id}><em>${icon}</em><span><b>${esc(b)}</b>${s ? `<small>${esc(s)}</small>` : ""}</span>${right ? `<span class="far">${right}</span>` : ""}</button></li>`); x.firstChild.onclick = fn; return x; };
