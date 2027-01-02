@@ -16,7 +16,7 @@
   "use strict";
   const A = (window.CampusApp = window.CampusApp || {});
   // Filled in by tools/app_site.mjs, which puts all files into one page: the version, and the line on which each file begins.
-  const VERSION = "5434633c7c93", FILES = "crash.js:11,phone-size.js:110,qrcode.min.js:708,radarGeo.js:715,lightMap.js:862,rides.js:1007,logic.js:1245,groups.js:1409,ask.js:1480,who.js:1508,art.js:1622,icons.js:1718,heritage.js:1752,sky.js:1812,weather.js:1853,fx.js:2050,find.js:2073,market.js:2148,outlines.js:2182,study.js:2202,guides.js:2317,studio.js:2322,learn.js:2438,quiz.js:2591,syllabus.js:2789,mindmap.js:2886,barcode.js:2931,reader.js:2997,exams.js:3116,services.js:3120,cloud.js:3180,entry.js:3502,cloudui.js:3620,people.js:3930,surveys.js:4098,wanted.js:4193,talk.js:4286,cases.js:4505,gym.js:4575,player.js:4740,hub.js:4753,chat.js:4872,film.js:5094,safety.js:5129,shops.js:5184,usage.js:5450,ids.js:5490,rideowner.js:5663,team.js:5720,watch.js:5849,surprise-art.js:5941,surprise.js:6090,spread.js:6118,app.js:6226", KEY = "pantnagar-app:v1:crash", A_DAY = 10, CUT = "[...]";
+  const VERSION = "3768e3df34ad", FILES = "crash.js:11,phone-size.js:110,qrcode.min.js:708,radarGeo.js:715,lightMap.js:862,rides.js:1007,logic.js:1245,groups.js:1409,ask.js:1480,who.js:1508,art.js:1622,icons.js:1718,heritage.js:1752,sky.js:1812,weather.js:1853,fx.js:2050,find.js:2073,market.js:2148,outlines.js:2182,study.js:2202,guides.js:2317,studio.js:2322,learn.js:2438,quiz.js:2591,syllabus.js:2789,mindmap.js:2886,barcode.js:2931,reader.js:2997,exams.js:3116,services.js:3120,cloud.js:3180,entry.js:3510,cloudui.js:3628,people.js:3939,surveys.js:4107,wanted.js:4202,talk.js:4295,cases.js:4514,gym.js:4584,player.js:4749,hub.js:4762,chat.js:4881,film.js:5103,safety.js:5138,shops.js:5193,usage.js:5459,ids.js:5499,rideowner.js:5686,team.js:5743,watch.js:5872,surprise-art.js:5964,surprise.js:6113,spread.js:6141,app.js:6249", KEY = "pantnagar-app:v1:crash", A_DAY = 10, CUT = "[...]";
   A.version = /^[0-9a-f]{12}$/.test(VERSION) ? VERSION : "dev";
   const str = (f) => { try { const v = f(); return typeof v === "string" ? v : ""; } catch { return ""; } };
 
@@ -1575,7 +1575,7 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
     return { profile: p };
   };
   // Saying yes to the terms and the privacy policy. The version is the later "Last changed" of the two pages. A new one asks everybody once more.
-  A.TERMS = "2027-01-01";
+  A.TERMS = "2027-01-02";
   A.badAgree = (x) => (!x.terms ? "Tick the box if you agree. सहमत हैं तो बॉक्स पर टिक करें।" : "");
   // Older accounts said only a year; it tells who most of them are.
   A.guessRole = (p) => (p.role || (p.year === "Teacher" ? "teacher" : p.year === "Staff" ? "staff" : p.year ? "student" : ""));
@@ -3183,7 +3183,7 @@ window.CAMPUS_SERVICES = (() => {
 (() => {
   "use strict";
   const A = (window.CampusApp = window.CampusApp || {});
-  const KEY = "pantnagar-app:v1:session", ON = "pantnagar-app:v1:cloud", WHO = "pantnagar-app:v1:profile", VER = "pantnagar-app:v1:verifier", BACK = "pantnagar-app:v1:back", WAYS = "pantnagar-app:v1:ways", MUST = "pantnagar-app:v1:must-agree", SAID = "pantnagar-app:v1:said-yes";
+  const KEY = "pantnagar-app:v1:session", ON = "pantnagar-app:v1:cloud", WHO = "pantnagar-app:v1:profile", VER = "pantnagar-app:v1:verifier", BACK = "pantnagar-app:v1:back", WAYS = "pantnagar-app:v1:ways", MUST = "pantnagar-app:v1:must-agree", NOID = "pantnagar-app:v1:needs-id", SAID = "pantnagar-app:v1:said-yes";
   const read = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
   const write = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch { /* storage is blocked: signed in until the page closes */ } };
   const C = (A.cloud = { on: /^http/.test(location.protocol) && read(ON) !== false, session: read(KEY), profile: read(WHO), mustAgree: !!read(MUST), error: "", busy: false, ways: read(WAYS) || { password: true, google: true } });  // registering is shown at once, also when the internet is slow
@@ -3197,6 +3197,9 @@ window.CAMPUS_SERVICES = (() => {
   A.handOn = (href, fresh) => { const u = new URL(href), q = u.searchParams; return u.hostname === "teerthasrirathod.github.io" && !fresh && (q.has("code") || q.has("error")) ? "https://pantnagar-io.github.io/Campus-App/app/" + u.search : ""; };
   const secretOf = () => { const v = read(VER); return v && v.s && Date.now() - v.at < 9e5 ? v.s : ""; };
   C.uid = () => (C.session ? C.session.uid : "");
+  C.needsId = !!read(NOID);
+  C.mustId = () => !!(C.session && C.profile && C.profile.ready && C.profile.role === "student" && C.profile.listed && !C.profile.admin);
+  C.idGiven = (yes = true) => { C.needsId = !yes; write(NOID, yes ? null : true); };
 
   // Internet that hangs gives no error by itself, and a button would say "Saving…" for ever. So every question has an end: 20 seconds, and for a
   // file as long as it needs on a slow line (10 kB a second). `late` marks the end of the patience.
@@ -3231,7 +3234,7 @@ window.CAMPUS_SERVICES = (() => {
   const dropDrafts = () => { try { for (const k of Object.keys(localStorage)) if (k.startsWith("pantnagar-app:v1:draft")) localStorage.removeItem(k); } catch { /* storage is blocked: nothing was kept */ } };
   // The same for the tuk-tuk page: the last ride with its start code, the places, and a driver's name and number.
   const dropRides = () => { try { for (const k of Object.keys(localStorage)) if (k.startsWith("tuktuk-")) localStorage.removeItem(k); } catch { /* nothing was kept */ } };
-  C.forget = () => { setSaid(null); must(false); dropDrafts(); dropRides(); C.askAge = false; C.session = C.profile = C.left = null; write(KEY, null); write(WHO, null); };
+  C.forget = () => { C.idGiven(); setSaid(null); must(false); dropDrafts(); dropRides(); C.askAge = false; C.session = C.profile = C.left = null; write(KEY, null); write(WHO, null); };
   const token = async () => {
     if (!C.session) throw new Error("signed out");
     if (C.session.until - Date.now() > 60000) return C.session.access;
@@ -3274,6 +3277,8 @@ window.CAMPUS_SERVICES = (() => {
     if (me && me[0]) { C.profile = me[0]; write(WHO, C.profile); } else { C.forget(); return; }
     await tellYes();
     try { must(!(C.saidYes() && !said.kept && said.version >= A.TERMS) && !((await call("/rest/v1/rpc/my_agreement", { method: "POST", body: {} })) >= A.TERMS)); } catch { /* offline, or a database without this yet: nobody is kept out */ }
+    // Has this student given the ID? Kept on the phone, so that it is asked at once next time. Not known (no internet): nobody is kept out.
+    if (C.mustId()) try { const m = ((await call("/rest/v1/rpc/id_mine", { method: "POST", body: {} })) || [])[0]; C.idGiven(!!m && m.state !== "no"); } catch { /* as it was */ }
     if (A.ageOnce && A.ageOnce() && !C.saidYes()) try { C.askAge = !(await call("/rest/v1/rpc/said_adult", { method: "POST", body: {} })); } catch { /* not known: nobody is asked */ }
   };
   // For people who already have an account: yes to today's terms. The age is asked by itself (A.AGE_ONCE in entry.js).
@@ -3303,6 +3308,7 @@ window.CAMPUS_SERVICES = (() => {
     const put = (b) => call(`/rest/v1/profiles?id=eq.${C.uid()}`, { method: "PATCH", headers: { Prefer: "return=representation" }, body: { ...b, ready: true } });
     let r; try { r = await put(v); } catch (e) { if (e.code !== "PGRST204") throw e; r = await put({ name: v.name, college: v.college, year: v.year }); } // the database does not have the newer columns yet
     C.profile = r[0]; C.left = null; write(WHO, C.profile);
+    if (C.mustId()) try { const m = (await C.idMine())[0]; C.idGiven(!!m && m.state !== "no"); } catch { /* asked when the app opens again */ }
   };
   C.signOut = async () => { await C.push.off().catch(() => {}); try { await call("/auth/v1/logout?scope=local", { method: "POST" }); } catch { /* gone anyway */ } C.forget(); };
   // Every file goes before the account does: afterwards nobody is left who may delete them. So a box that cannot be emptied stops it, and the person can try again.
@@ -3443,6 +3449,8 @@ window.CAMPUS_SERVICES = (() => {
   // The student ID card: a private photo, opened only by its owner and the people who run the app, deleted after the check.
   C.idByPhone = async () => { try { return !!(await rpcs("id_by_phone")); } catch (e) { if (e.status === 404) return false; throw e; } };
   C.idClaim = (v) => rpcs("id_claim", v); C.idForget = async () => { const l = (await call("/storage/v1/object/list/cards", { method: "POST", body: { prefix: C.uid(), limit: 100 } })) || []; if (l.length) await call("/storage/v1/object/cards", { method: "DELETE", body: { prefixes: l.map((f) => `${C.uid()}/${f.name}`) } }); return rpcs("id_forget"); };
+  // After the ID the server may know the year of study better than the page does.
+  C.fresh = async () => { const r = await call(`/rest/v1/profiles?id=eq.${C.uid()}`); if (r && r[0]) { C.profile = r[0]; write(WHO, C.profile); } };
   C.idMine = () => rpcs("id_mine"); C.idList = () => rpcs("id_list"); C.idCounts = () => rpcs("id_counts");
   C.idSave = async (v, blob) => { let card = ""; if (blob) { card = `${C.uid()}/${Date.now().toString(36)}${b64(crypto.getRandomValues(new Uint8Array(12))).toLowerCase().replace(/[^0-9a-z]/g, "")}.jpg`; await call("/storage/v1/object/cards/" + card, { method: "POST", body: blob, headers: { "Content-Type": "image/jpeg" } }); }
     try { localStorage.removeItem("pantnagar-app:v1:card-gone"); const r = await rpcs("id_save", { ...v, card }); if (card) uncard(card); return r; } catch (e) { if (card) await call("/storage/v1/object/cards", { method: "DELETE", body: { prefixes: [card] } }).catch(() => {}); throw e; } };
@@ -3494,7 +3502,7 @@ window.CAMPUS_SERVICES = (() => {
   C.dropNews = (id) => call("/rest/v1/notices?id=eq." + id, { method: "DELETE" });
 
   // What went wrong, in words a person can act on.
-  C.say = (e) => { const m = String(e && e.message), k = e && e.code; if (k === "user_already_exists" || k === "email_exists" || /already registered/.test(m)) return "You are already registered. Log in instead."; if (k === "invalid_credentials" || /invalid login/i.test(m)) return "Wrong phone, email or PIN."; if (k === "weak_password") return "Choose a longer password."; if (k === "email_address_invalid") return "That email does not look right."; if (e && e.status === 429) return "Too many tries. Wait a few minutes."; return e && e.maybe ? "The internet is stuck. This may have arrived already: look before you send it again." : e && e.offline ? "No internet. Try again when you are connected." : /phone number in paper/.test(m) ? "There is a phone number in the text. Take it out." : /exam not over/.test(m) ? "This exam is not over yet. Give the paper after the last exam." : /too many study/.test(m) ? "You have given 20 today. Thank you. Come back tomorrow." : /phone number/.test(m) ? "Take the phone number out. People can message you here." : /too many notices/.test(m) ? "Only 3 notices a day, so people do not switch them off." : /cannot write to this/.test(m) ? "You cannot write to this person." : /too many papers/.test(m) ? "You have added 20 exams. That is the limit." : /unfit words/.test(m) ? "Some of these words are not allowed here. Please change them." : /id first/.test(m) ? "Add your student ID first." : /card missing/.test(m) ? "Add a photo of your ID card." : /students only/.test(m) ? "Hostel groups are for students. Check who you are under My account." : /too many asks/.test(m) ? "You are waiting for 10 groups. Let some answer first." : /too many groups/.test(m) ? "You have started 5 groups today. Try again tomorrow." : /too many surveys/.test(m) ? "Only 5 surveys a day." : /too many offers/.test(m) ? "You have posted 15 offers today. Try again tomorrow." : /too many bids/.test(m) ? "You have sent 30 offers today. Try again tomorrow." : /want is closed/.test(m) ? "This is closed now." : /bid is gone/.test(m) ? "This offer was taken back." : /too many messages/.test(m) ? "Too many messages in one hour. Wait a little." : /offer is gone/.test(m) ? "This offer is no longer there." : /row-level security/.test(m) ? "You cannot post right now. Check your account." : m === "signed out" ? "Sign in again." : "That did not work. Try again."; };
+  C.say = (e) => { const m = String(e && e.message), k = e && e.code; if (k === "user_already_exists" || k === "email_exists" || /already registered/.test(m)) return "You are already registered. Log in instead."; if (k === "invalid_credentials" || /invalid login/i.test(m)) return "Wrong phone, email or PIN."; if (k === "weak_password") return "Choose a longer password."; if (k === "email_address_invalid") return "That email does not look right."; if (e && e.status === 429) return "Too many tries. Wait a few minutes."; return e && e.maybe ? "The internet is stuck. This may have arrived already: look before you send it again." : e && e.offline ? "No internet. Try again when you are connected." : /phone number in paper/.test(m) ? "There is a phone number in the text. Take it out." : /exam not over/.test(m) ? "This exam is not over yet. Give the paper after the last exam." : /too many study/.test(m) ? "You have given 20 today. Thank you. Come back tomorrow." : /phone number/.test(m) ? "Take the phone number out. People can message you here." : /too many notices/.test(m) ? "Only 3 notices a day, so people do not switch them off." : /cannot write to this/.test(m) ? "You cannot write to this person." : /too many papers/.test(m) ? "You have added 20 exams. That is the limit." : /unfit words/.test(m) ? "Some of these words are not allowed here. Please change them." : /id first/.test(m) ? "Add your student ID first." : /number taken/.test(m) ? "Another student with this number is accepted already. Reject one of the two." : /card missing/.test(m) ? "Add a photo of your ID card." : /students only/.test(m) ? "Hostel groups are for students. Check who you are under My account." : /too many asks/.test(m) ? "You are waiting for 10 groups. Let some answer first." : /too many groups/.test(m) ? "You have started 5 groups today. Try again tomorrow." : /too many surveys/.test(m) ? "Only 5 surveys a day." : /too many offers/.test(m) ? "You have posted 15 offers today. Try again tomorrow." : /too many bids/.test(m) ? "You have sent 30 offers today. Try again tomorrow." : /want is closed/.test(m) ? "This is closed now." : /bid is gone/.test(m) ? "This offer was taken back." : /too many messages/.test(m) ? "Too many messages in one hour. Wait a little." : /offer is gone/.test(m) ? "This offer is no longer there." : /row-level security/.test(m) ? "You cannot post right now. Check your account." : m === "signed out" ? "Sign in again." : "That did not work. Try again."; };
 })();
 
 </script>
@@ -3641,7 +3649,8 @@ window.CAMPUS_SERVICES = (() => {
     // The iPhone keeps an installed app apart from Safari, so the person logs in once more there. This mark (no name, no number)
     // travels with it, and the installed app then opens at "Log in", not at "Create account".
     A.gate = () => { if (C.session && !document.cookie.includes(HERE)) document.cookie = HERE + ";path=" + location.pathname + ";max-age=31536000;SameSite=Lax" + (location.protocol === "https:" ? ";Secure" : ""); return gate(); };
-    const gate = () => (!C.on ? null : !C.session ? (A.guestMay(location.hash, S) ? ((ways.at = "hello"), null) : S.login) : ["#help", "#about"].includes(location.hash) ? null : !C.profile && !C.saidYes() ? S.noprofile : !(C.profile && C.profile.ready) ? (C.saidYes() ? S.me : S.agenew) : C.mustAgree ? S.agree : A.mustAskOnce() ? S.ageonce : onlyDrives() ? (/^#me\b/.test(location.hash) ? S.drivesme : S.driver) : null);
+    const gate = () => (!C.on ? null : !C.session ? (A.guestMay(location.hash, S) ? ((ways.at = "hello"), null) : S.login) : ["#help", "#about"].includes(location.hash) ? null : !C.profile && !C.saidYes() ? S.noprofile : !(C.profile && C.profile.ready) ? (C.saidYes() ? S.me : S.agenew) : C.mustAgree ? S.agree : A.mustAskOnce() ? S.ageonce : onlyDrives() ? (/^#me\b/.test(location.hash) ? S.drivesme : S.driver) : C.needsId && C.mustId() && !/^#(me|id|teamchat)\b/.test(location.hash) ? S.id : null);
+    A.again = go;
     // A driver's account is only for driving: every screen of the app leads to the tuk-tuk page, except their own account.
     const onlyDrives = () => C.profile.year === "Driver" && !C.profile.admin;
     const DRIVER = "Driver", DUTY = "../tuktuk/#driver", keepDriver = (name, tag) => { try { const w = (k, x) => localStorage.setItem("tuktuk-" + k, JSON.stringify(x)); w("role", "driver"); if (name) w("name", name); if (tag) w("tag", tag); } catch { /* typed again on the driver page */ } };
@@ -5552,9 +5561,12 @@ window.CAMPUS_SERVICES = (() => {
   };
 
   // For the person who decides: what is unusual about a request. Older rows and older databases do not say what was read.
+  // Goes with a request whose number was typed because the card could not be read.
+  A.TYPED = "Typed by the student, not read";
   A.idOdd = (x) => {
+    if (x.card_says && x.card_says.course === A.TYPED) return ["The card could not be read. See the card yourself before you accept.", ...(x.twin ? ["Somebody else gave the same number"] : [])];
     const c = x.card_says && Object.keys(x.card_says).length ? x.card_says : null, l = []; if (x.twin) l.push("Somebody else gave the same number"); if (!c && !x.card && !x.card_read) l.push(x.card_says ? "No card was read" : "What was read is not known yet");
-    if (c && !c.name) l.push("Name not found on the card"); if (c && c.course && !String(x.line).startsWith(c.course.split(",")[0])) l.push("The card says another course"); return l;
+    if (c && !c.name) l.push("Name not found on the card"); if (c && c.course && !String(x.line).startsWith(c.course.split(",")[0])) l.push("The card says another course"); if (c && !c.year) l.push("The year was chosen, not read from the card"); else if (c && x.joined && c.year !== x.joined) l.push("The card says another year"); return l;
   };
   A.idOrder = (list) => list.map((x) => [A.idOdd(x).length, x]).sort((a, b) => b[0] - a[0] || Date.parse(a[1].created_at) - Date.parse(b[1].created_at)).map((r) => r[1]);
   // One tap rejects. The student reads the second text.
@@ -5565,30 +5577,33 @@ window.CAMPUS_SERVICES = (() => {
     const failed = (box, e, again) => { if (!box) return; box.innerHTML = `<p class="err" role="alert">${esc(C.say(e))}</p><button class="btn" data-again>Try again</button>`; box.querySelector("[data-again]").onclick = again; };
     const radio = (name, title, list, on, cls = "") => `<fieldset class="picks ${cls}"><legend>${title}</legend>${list.map(([v, t]) => `<label><input type="radio" name="${name}" value="${esc(v)}"${String(v) === String(on) ? " checked" : ""}><span>${esc(t)}</span></label>`).join("")}</fieldset>`;
     A.idState = async () => { if (!student()) return null; return (await C.idMine())[0] || { state: "none" }; };
+    // Every student gives the ID once before using the app (the gate in cloudui.js). Not asked: drivers, teachers, staff, alumni, and the team.
+    const must = () => C.needsId && C.mustId();
 
+    const NONE = "none";   // lives in no hostel
     S.id = async () => {
       if (!student()) { location.replace(live() ? "#me" : "#home"); return; }
-      const at = here(), p = C.profile; page("Student ID", '<div data-box><p class="dim">Loading…</p></div>', "#groups");
+      const at = here(), p = C.profile; page("Student ID", '<div data-box><p class="dim">Loading…</p></div>', must() ? "" : "#groups");
       let was, open; try { [was, open] = await Promise.all([C.idMine(), C.openGroups()]); was = was[0] || null; } catch (e) { if (here() === at) failed($("[data-box]"), e, S.id); return; }
       if (here() !== at) return;
-      const halls = open.filter((g) => g.kind === "hostel").sort((a, b) => a.name.localeCompare(b.name)), st = { read: null, num: was && was.state !== "no" ? was.num : "", hostel: was ? was.hostel : "", look: 0 }, years = A.batches(), first = was ? was.joined : A.joinedIn(p.year), saved = !!st.num;
-      const note = !was ? "<p>Once, for your hostel group. It keeps women's hostels to women, men's hostels to men, and strangers out of both.</p>" : `<div class="note">${{ waiting: `<b>Waiting for approval.</b> ${esc(was.hostel_name)} opens after a yes.`, ok: `<b>Approved ✓</b> ${esc(was.hostel_name)}. You can change your hostel here.`, no: `<b>Please send it again.</b> ${esc(was.why || "The card did not match.")}` }[was.state]}</div>`;
+      const halls = open.filter((g) => g.kind === "hostel").sort((a, b) => a.name.localeCompare(b.name)), st = { read: null, num: was && was.state !== "no" ? was.num : "", hostel: was ? was.hostel || (was.state !== "no" ? NONE : "") : "", look: 0 }, years = A.batches(), first = was ? was.joined : A.joinedIn(p.year), saved = !!st.num;
+      const note = !was ? (must() ? "<p><b>One step before you begin.</b> Every student shows their ID once. It puts you into the groups of your batch and keeps strangers out. You can go on as soon as it is sent.</p>" : "<p>Once, for your hostel group. It keeps women's hostels to women, men's hostels to men, and strangers out of both.</p>") : `<div class="note">${{ waiting: `<b>Waiting for approval.</b> ${was.hostel_name ? `${esc(was.hostel_name)} opens after a yes.` : "You can use the app meanwhile."}`, ok: `<b>Approved ✓</b> ${was.hostel_name ? esc(was.hostel_name) + ". " : ""}You can change your hostel here.`, no: `<b>Please send it again.</b> ${esc(was.why || "The card did not match.")}` }[was.state]}</div>`;
       page("Student ID", `${note}<form class="idf"><p class="lab">${saved ? "Your ID card" : "First, a photo of your ID card"}</p>
         <label class="drop idcard"><span data-prev>${A.UI.camera}<b>${saved ? "Only needed if your details changed" : "Take a photo of your card"}</b><small>The barcode, your name, course and year must be sharp.<br>You may cover your birthday, address and phone number.</small></span><input type="file" accept="image/*" data-photo aria-label="Photo of your ID card"></label>
         <p class="warn1">Read by itself on your phone. The photo is not sent to us, and no person sees it.</p><div data-card aria-live="polite"></div>
         <div data-rest hidden><div data-batch>${radio("joined", "Which batch? <small>The year you joined</small>", years.map((y) => [y, y]), first, "five")}</div><label class="latt"><input type="checkbox" name="lateral"${was && was.lateral_entry ? " checked" : ""}><span>I came by lateral entry</span></label>${radio("sex", "I am a", [["f", "Woman"], ["m", "Man"]], was ? was.sex : "", "two2")}<div data-halls></div><p class="err" role="alert"></p><button class="btn main">${saved ? "Save" : "Send for approval"}</button></div></form>
-        <p class="dim">${A.UI.lock.replace("<svg", '<svg class="lk"')}We keep your number and what you choose here, to keep strangers out. Until somebody has decided, also what the phone read: course, year, and whether your name was there. <b>You can delete it all yourself, here, at any time.</b> Your number is never shown to other students. This is not an official university check. You can skip it and use everything else.</p>`, "#groups");
+        <p class="dim">${A.UI.lock.replace("<svg", '<svg class="lk"')}We keep your number and what you choose here, to keep strangers out. Until somebody has decided, also what the phone read: course, year, and whether your name was there. <b>You can delete it all yourself, here, at any time.</b> Your number is never shown to other students. This is not an official university check.</p>${must() ? '<p class="dim"><a href="#me">My account: sign out or delete</a> · <a href="#help">Emergency numbers</a> · <a href="../privacy.html">Privacy policy</a></p>' : ""}`, must() ? "" : "#groups");
       // The details belong to the student: gone with two taps, any time.
       if (was) {
         const el = document.createElement("div"); el.className = "cardgone"; el.innerHTML = was.num ? `<span><b>Your ID details</b><small>${was.state === "ok" ? "Your hostel group stays open without them." : "If you delete them, your request is taken back."}</small></span><button type="button" class="btn stop" data-gone>Delete</button>` : "<span><b>Your ID details are deleted ✓</b><small>Your hostel group stays open.</small></span>"; $("form.idf").before(el);
-        const b = el.querySelector("[data-gone]"); if (b) b.onclick = async () => { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = "Tap again"; setTimeout(() => { if (b.isConnected && !b.disabled) { delete b.dataset.sure; b.textContent = "Delete"; } }, 3500); return; } b.disabled = true; try { await C.idForget(); toast("Your ID details are deleted"); if (here() === at) S.id(); } catch (e) { b.disabled = false; toast(C.say(e)); } };
+        const b = el.querySelector("[data-gone]"); if (b) b.onclick = async () => { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = "Tap again"; setTimeout(() => { if (b.isConnected && !b.disabled) { delete b.dataset.sure; b.textContent = "Delete"; } }, 3500); return; } b.disabled = true; try { C.idGiven((await C.idForget()) === "ok"); toast("Your ID details are deleted"); if (here() === at) S.id(); } catch (e) { b.disabled = false; toast(C.say(e)); } };
       }
       const f = $("form"), about = () => ({ ...p, degree: (st.read && st.read.degree) || p.degree });
       const draw = () => {
         const sex = f.elements.sex.value, box = $("[data-halls]"); if (!sex) { box.innerHTML = ""; return; }
         const l = halls.filter((h) => !h.sex || h.sex === sex), hint = A.hostelGuess(about(), sex, f.elements.lateral.checked).map((k) => l.find((h) => h.key === "hostel:" + k)).filter(Boolean), rest = l.filter((h) => !hint.includes(h)), lone = hint.length === 1;
-        if (!l.some((h) => h.id === st.hostel)) st.hostel = lone ? hint[0].id : "";
-        box.innerHTML = `<fieldset class="picks halls"><legend>Which hostel do you live in now?</legend>${hint.map((h) => `<label><input type="radio" name="hall" value="${h.id}"${h.id === st.hostel ? " checked" : ""}><span>${esc(h.name)}</span></label>`).join("")}</fieldset>${lone ? '<p class="dim">Most of your year lives here. Change it if you do not.</p>' : ""}<label class="oth"><select aria-label="${hint.length ? "Another hostel" : "Your hostel"}" data-other><option value="">${hint.length ? "Another hostel" : "Choose your hostel"}</option>${rest.map((h) => `<option value="${h.id}"${h.id === st.hostel ? " selected" : ""}>${esc(h.name)}</option>`).join("")}</select></label>`;
+        if (st.hostel !== NONE && !l.some((h) => h.id === st.hostel)) st.hostel = lone ? hint[0].id : "";
+        box.innerHTML = `<fieldset class="picks halls"><legend>Which hostel do you live in now?</legend>${hint.map((h) => `<label><input type="radio" name="hall" value="${h.id}"${h.id === st.hostel ? " checked" : ""}><span>${esc(h.name)}</span></label>`).join("")}</fieldset>${lone ? '<p class="dim">Most of your year lives here. Change it if you do not.</p>' : ""}<label class="oth"><select aria-label="${hint.length ? "Another hostel" : "Your hostel"}" data-other><option value="">${hint.length ? "Another hostel" : "Choose your hostel"}</option><option value="${NONE}"${st.hostel === NONE ? " selected" : ""}>I do not live in a hostel</option>${rest.map((h) => `<option value="${h.id}"${h.id === st.hostel ? " selected" : ""}>${esc(h.name)}</option>`).join("")}</select></label>`;
         const sel = $("[data-other]"); for (const r of box.querySelectorAll("[name=hall]")) r.onchange = () => { st.hostel = r.value; sel.value = ""; };
         sel.onchange = () => { st.hostel = sel.value; for (const r of box.querySelectorAll("[name=hall]")) r.checked = false; };
       };
@@ -5597,10 +5612,18 @@ window.CAMPUS_SERVICES = (() => {
       // The card: what was read, or one reason why the photo is not taken. A number is never typed.
       const box = $("[data-card]"), rest = () => { $("[data-rest]").hidden = !st.num; $("[data-batch]").hidden = !!(st.read && st.read.joined); }, says = (rows) => `<dl class="says">${rows.filter((r) => r[1]).map(([t, v]) => `<dt>${t}</dt><dd>${v}</dd>`).join("")}</dl>`;
       const refuse = (title, tips, button, go) => {
-        st.read = null; st.num = ""; rest(); box.innerHTML = `<div class="note" role="alert"><b>${title}</b>${tips ? '<ul class="fits tips"><li>Come close, so that the card fills the picture.</li><li>Lay it flat in good light, without a shine on the barcode.</li><li>Hold still until the picture is sharp.</li></ul>' : ""}</div><button type="button" class="btn main wide" data-again>${button}</button><p class="warn1">No barcode on your card, or it does not work? <a href="#teamchat">Write to the team</a>. Everything else in the app works without it.</p>`;
-        box.querySelector("[data-again]").onclick = go;
+        st.read = null; st.num = ""; rest(); box.innerHTML = `<div class="note" role="alert"><b>${title}</b>${tips ? '<ul class="fits tips"><li>Come close, so that the card fills the picture.</li><li>Lay it flat in good light, without a shine on the barcode.</li><li>Hold still until the picture is sharp.</li></ul>' : ""}</div><button type="button" class="btn main wide" data-again>${button}</button><button type="button" class="btn wide" data-hand>My card cannot be read</button>`;
+        box.querySelector("[data-again]").onclick = go; box.querySelector("[data-hand]").onclick = byHand;
+      };
+      // A card that no phone can read: the number is typed, and the request says so. The person who decides has to see the card with their own eyes.
+      const byHand = () => {
+        st.read = null; st.num = ""; st.typed = true; rest(); $("[data-rest] .btn.main").textContent = "Send for approval";
+        box.innerHTML = '<div class="note"><b>Type the number from your card.</b> Somebody from the team or your hostel then asks to see the card. Your group opens after that.</div><label>Number under the barcode, or your ID number<input data-num inputmode="numeric" maxlength="7" autocomplete="off" placeholder="4 to 7 digits"></label><button type="button" class="btn wide" data-again>Try the photo again</button>';
+        const i = box.querySelector("[data-num]"); i.oninput = () => { const v = i.value.replace(/\D/g, ""); st.num = /^\d{4,7}$/.test(v) ? v : ""; rest(); }; i.focus();
+        box.querySelector("[data-again]").onclick = () => { st.typed = false; $("[data-photo]").click(); };
       };
       const took = (r) => {
+        st.typed = false;
         st.read = r; st.num = r.num; const t = A.CARD.tells(r.num), set = (n, v) => { const i = v && f.querySelector(`[name=${n}][value="${v}"]`); if (i) i.checked = true; }, h = t.hostel && halls.find((x) => x.key === "hostel:" + t.hostel);
         if (!r.joined) set("joined", t.joined); set("sex", t.sex); if (h) st.hostel = h.id; $("[data-rest] .btn.main").textContent = "Send for approval";
         box.innerHTML = `<div class="idno"><p class="tag g">Read from your card</p><b>${esc(r.num)}</b>${says([["Name", r.name ? esc(p.name) : '<span class="tag s">not found</span>'], ["Course", esc([r.degree, r.branch].filter(Boolean).join(", "))], ["Year of admission", r.joined]])}</div>${r.name ? "" : '<p class="warn1">Is your name in the app the same as on the card? <a href="#me/edit">Change it</a>, or take the photo again. You can also send it like this.</p>'}`;
@@ -5618,10 +5641,10 @@ window.CAMPUS_SERVICES = (() => {
       };
       onForm((v, wrong) => {
         if (!st.num) return ""; const c = st.read, joined = (c && c.joined) || +v.joined; if (!joined) return "Choose your batch."; if (!v.sex) return "Choose woman or man."; if (!st.hostel) return "Choose your hostel.";
-        if (!c && (was.joined !== joined || was.sex !== v.sex)) return "Take a photo of your card, because your details changed.";
+        if (!c && !st.typed && (was.joined !== joined || was.sex !== v.sex)) return "Take a photo of your card, because your details changed.";
         // seen is always false: the phone never says yes. A database that does not know `card_says` yet gets the request without it.
-        const b = $("[data-rest] .btn.main"), ask = { num: st.num, joined, sex: v.sex, lateral_entry: !!v.lateral, hostel: st.hostel, seen: false }, card = c ? { name: c.name, course: [c.degree, c.branch].filter(Boolean).join(", "), year: c.joined } : {}; b.disabled = true; b.textContent = "Sending…";
-        C.idClaim({ ...ask, card_says: card }).catch((e) => { if (e.status === 404) return C.idClaim(ask); throw e; }).then((r) => { toast(r === "ok" ? "Your hostel group is open" : c ? "Your card was read. Waiting for approval." : "Sent. Waiting for approval."); location.hash = r === "ok" ? "#groups/" + st.hostel : "#groups"; }).catch((e) => { b.disabled = false; b.textContent = "Try again"; wrong(C.say(e)); });
+        const b = $("[data-rest] .btn.main"), ask = { num: st.num, joined, sex: v.sex, lateral_entry: !!v.lateral, hostel: st.hostel === NONE ? null : st.hostel, seen: false }, card = c ? { name: c.name, course: [c.degree, c.branch].filter(Boolean).join(", "), year: c.joined } : st.typed ? { course: A.TYPED } : {}; b.disabled = true; b.textContent = "Sending…";
+        C.idClaim({ ...ask, card_says: card }).catch((e) => { if (e.status === 404) return C.idClaim(ask); throw e; }).then(async (r) => { const first = must(); C.idGiven(); await C.fresh().catch(() => {}); toast(r === "ok" ? "Your hostel group is open" : c ? "Your card was read. Waiting for approval." : "Sent. Waiting for approval."); const to = first ? "#home" : r === "ok" && st.hostel !== NONE ? "#groups/" + st.hostel : "#groups"; if (here() === to || (first && !here())) A.again(); else location.hash = to; }).catch((e) => { b.disabled = false; b.textContent = "Try again"; wrong(C.say(e)); });
         return "";
       });
     };
@@ -5647,7 +5670,7 @@ window.CAMPUS_SERVICES = (() => {
       $("[data-sum]").innerHTML = by.size ? `<h2>By batch</h2>${[...by].map(([y, g]) => `<div class="pane"><h3>${y}</h3><p><b>Women, ${sum(g.f)}:</b> ${names(g.f)}</p><p><b>Men, ${sum(g.m)}:</b> ${names(g.m)}</p></div>`).join("")}` : "";
       l = A.idOrder(l); const count = () => { const n = app.querySelectorAll(".idc").length; $("[data-n]").textContent = `${n} waiting`; if (!n) S.ids(); }, says = (x, k) => (x.card_says && x.card_says[k]) || "";
       $("[data-box]").innerHTML = l.length ? `<h2 data-n>${l.length} waiting</h2>${l.map((x, i) => `<article class="pane idc" data-i="${i}">${A.idOdd(x).map((t) => `<p class="tag s">${t}</p>`).join("") || `<p class="tag g">${x.card ? "With a photo" : "Read from the card, nothing unusual"}</p>`}${x.card ? '<button type="button" class="btn wide" data-see>Show the card</button>' : ""}<h3>${esc(x.name)}</h3><p>${esc(x.line)}</p>
-        <dl class="says">${[["Number", `<b>${esc(x.num)}</b>`], ["On the card", esc(says(x, "course"))], [says(x, "year") ? "Admission" : "Batch", `${x.joined}${x.lateral_entry ? ", lateral entry" : ""}${says(x, "year") || !x.card_says ? "" : ", chosen"}`], ["Hostel", `${esc(x.hostel_name)}, ${x.sex === "f" ? "woman" : "man"}`]].filter((r) => r[1]).map(([t, v]) => `<dt>${t}</dt><dd>${v}</dd>`).join("")}</dl>
+        <dl class="says">${[["Number", `<b>${esc(x.num)}</b>`], ["On the card", esc(says(x, "course"))], [says(x, "year") ? "Admission" : "Batch", `${x.joined}${x.lateral_entry ? ", lateral entry" : ""}${says(x, "year") || !x.card_says ? "" : ", chosen"}`], ["Hostel", `${esc(x.hostel_name || "Lives in no hostel")}, ${x.sex === "f" ? "woman" : "man"}`]].filter((r) => r[1]).map(([t, v]) => `<dt>${t}</dt><dd>${v}</dd>`).join("")}</dl>
         <button class="btn main wide" data-yes>Accept</button><p class="lab">Reject</p><div class="acts">${A.ID_NO.map(([t], n) => `<button class="btn sm stop" data-w="${n}">${t}</button>`).join("")}</div></article>`).join("")}` : "<p>Nothing is waiting.</p>";
       for (const a of app.querySelectorAll(".idc")) {
         const x = l[+a.dataset.i], end = async (yes, why = "") => { for (const b of a.querySelectorAll("button")) b.disabled = true; try { await C.idDecide(x.person, yes, why, x.card); toast(`${x.name.split(" ")[0]}: ${yes ? "accepted" : "rejected"}`); a.remove(); if (here() === at) count(); A.teamMe(true).catch(() => {}); } catch (e) { for (const b of a.querySelectorAll("button")) b.disabled = false; toast(C.say(e)); } };
@@ -7156,7 +7179,7 @@ window.CAMPUS_SERVICES = (() => {
   addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installer = e; bindInstall(); if (at === "wait" || at === "menu") step(""); const b = $("[data-put]"); if (b && !b.innerHTML) putCard(b); });
   addEventListener("appinstalled", () => { installer = null; bindInstall(); if (needsApp(where[0])) step("done"); else toast("Installed. Open Pantnagar from your home screen."); });
   addEventListener("hashchange", move);
-  const known = () => [A.cloud.on, !!A.cloud.session, !!A.cloud.mustAgree, !!A.cloud.askAge, !!(A.cloud.profile && A.cloud.profile.ready), ...["role", "admin", "confirmed", "listed"].map((k) => A.cloud.profile && A.cloud.profile[k])].join(), before = known();
+  const known = () => [A.cloud.on, !!A.cloud.session, !!A.cloud.mustAgree, !!A.cloud.askAge, !!A.cloud.needsId, !!(A.cloud.profile && A.cloud.profile.ready), ...["role", "admin", "confirmed", "listed"].map((k) => A.cloud.profile && A.cloud.profile[k])].join(), before = known();
   if (returning) app.innerHTML = '<p style="padding:40vh 0;text-align:center">Signing in…</p>'; else go();
   // The ways to log in may have changed since the last visit: draw them again, unless someone is already typing.
   const ways = () => !!A.cloud.ways.google + "," + !!A.cloud.ways.password, shown = ways();
