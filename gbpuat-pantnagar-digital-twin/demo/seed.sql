@@ -22,12 +22,12 @@ begin
   ) v(mail, name, role, degree, dept, college, year, sex, hall, joined) loop
     u := pg_temp.be(r.mail); n := n + 1;
     update public.profiles set ready = true, listed = true, name = r.name, role = r.role, degree = r.degree, department = r.dept, college = r.college, year = r.year, seen_as = 'public' where id = u;
-    perform public.agree('2027-01-04', true);
+    perform public.agree('2027-01-05', true);
     perform public.id_claim((41000 + n)::text, r.joined, r.sex, false, pg_temp.space(r.hall), false, jsonb_build_object('name', true, 'course', concat_ws(', ', r.degree, nullif(r.dept, '')), 'year', r.joined));
   end loop;
-  u := pg_temp.be('prof'); update public.profiles set ready = true, listed = true, name = 'Dr. Meenakshi Rao', role = 'teacher', department = 'Civil Engineering', college = 'Technology', year = 'Teacher', work = 'Associate Professor', seen_as = 'public' where id = u; perform public.agree('2027-01-04', true);
-  u := pg_temp.be('alum'); update public.profiles set ready = true, listed = true, name = 'Rohit Saini', role = 'alumni', degree = 'B.Tech', department = 'Civil Engineering', college = 'Technology', to_year = 2019, year = 'Class of 2019', work = 'Site engineer', seen_as = 'public' where id = u; perform public.agree('2027-01-04', true);
-  u := pg_temp.be('team'); update public.profiles set ready = true, listed = true, name = 'Demo Team', role = 'student', degree = 'B.Tech', department = 'Computer Engineering', college = 'Technology', year = '4th year', seen_as = 'public' where id = u; perform public.agree('2027-01-04', true);
+  u := pg_temp.be('prof'); update public.profiles set ready = true, listed = true, name = 'Dr. Meenakshi Rao', role = 'teacher', department = 'Civil Engineering', college = 'Technology', year = 'Teacher', work = 'Associate Professor', seen_as = 'public' where id = u; perform public.agree('2027-01-05', true);
+  u := pg_temp.be('alum'); update public.profiles set ready = true, listed = true, name = 'Rohit Saini', role = 'alumni', degree = 'B.Tech', department = 'Civil Engineering', college = 'Technology', to_year = 2019, year = 'Class of 2019', work = 'Site engineer', seen_as = 'public' where id = u; perform public.agree('2027-01-05', true);
+  u := pg_temp.be('team'); update public.profiles set ready = true, listed = true, name = 'Demo Team', role = 'student', degree = 'B.Tech', department = 'Computer Engineering', college = 'Technology', year = '4th year', seen_as = 'public' where id = u; perform public.agree('2027-01-05', true);
   update public.profiles set admin = true where id = u; insert into public.team (person, title, owner, told) values (u, 'Runs the app', true, true) on conflict (person) do update set owner = true;
 
   -- The team accepts all IDs but two, so that there is something to decide.
@@ -71,7 +71,7 @@ begin
 
   -- Tuk-tuk: two drivers with papers, the switch on, and some rides of the past days
   for r in select * from (values ('driver', 'Ramesh Kumar', 'UK06 TA 0001'), ('driver2', 'Suresh Lal', 'UK06 TA 0002')) v(mail, name, tag) loop
-    u := pg_temp.be(r.mail); update public.profiles set ready = true, name = r.name, college = 'Tuk-tuk driver', year = 'Driver' where id = u; perform public.agree('2027-01-04', true);
+    u := pg_temp.be(r.mail); update public.profiles set ready = true, name = r.name, college = 'Tuk-tuk driver', year = 'Driver' where id = u; perform public.agree('2027-01-05', true);
     insert into storage.objects (bucket_id, name, owner) select 'driver_papers', u || '/' || k || 'demo0001.jpg', u from unnest(array['licence', 'registration', 'insurance']) k;
     perform public.ride_apply(r.name, r.tag, u || '/licencedemo0001.jpg', u || '/registrationdemo0001.jpg', u || '/insurancedemo0001.jpg');
     if r.mail = 'driver' then perform pg_temp.be('team'); perform public.ride_decide(u, 'ok', ''); end if;

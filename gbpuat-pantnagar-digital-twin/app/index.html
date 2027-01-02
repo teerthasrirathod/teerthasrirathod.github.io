@@ -16,7 +16,7 @@
   "use strict";
   const A = (window.CampusApp = window.CampusApp || {});
   // Filled in by tools/app_site.mjs, which puts all files into one page: the version, and the line on which each file begins.
-  const VERSION = "3dad8974687a", FILES = "crash.js:11,demo.js:114,phone-size.js:182,qrcode.min.js:785,radarGeo.js:792,lightMap.js:939,rides.js:1084,logic.js:1331,groups.js:1522,ask.js:1593,who.js:1621,art.js:1735,icons.js:1831,heritage.js:1865,sky.js:1925,weather.js:1966,fx.js:2163,find.js:2186,market.js:2262,outlines.js:2296,study.js:2316,guides.js:2431,studio.js:2436,learn.js:2552,quiz.js:2708,syllabus.js:2906,mindmap.js:3003,barcode.js:3048,reader.js:3114,exams.js:3233,services.js:3237,cloud.js:3297,entry.js:3643,cloudui.js:3761,people.js:4082,surveys.js:4250,wanted.js:4345,talk.js:4438,cases.js:4657,gym.js:4729,player.js:4894,hub.js:4907,chat.js:5026,film.js:5248,safety.js:5283,shops.js:5338,usage.js:5646,ids.js:5686,rideowner.js:5929,team.js:5992,watch.js:6123,surprise-art.js:6215,surprise.js:6364,spread.js:6392,app.js:6511", KEY = "pantnagar-app:v1:crash", A_DAY = 10, CUT = "[...]";
+  const VERSION = "36c64378be1c", FILES = "crash.js:11,demo.js:114,phone-size.js:182,qrcode.min.js:785,radarGeo.js:792,lightMap.js:939,rides.js:1084,logic.js:1331,groups.js:1522,ask.js:1593,who.js:1621,art.js:1735,icons.js:1831,heritage.js:1865,sky.js:1925,weather.js:1966,fx.js:2163,find.js:2186,market.js:2262,outlines.js:2296,study.js:2316,guides.js:2431,studio.js:2436,learn.js:2552,quiz.js:2708,syllabus.js:2906,mindmap.js:3003,barcode.js:3048,reader.js:3114,exams.js:3233,services.js:3237,cloud.js:3297,entry.js:3653,cloudui.js:3771,people.js:4092,surveys.js:4266,wanted.js:4361,talk.js:4454,cases.js:4673,gym.js:4745,player.js:4910,hub.js:4923,chat.js:5042,film.js:5265,safety.js:5300,shops.js:5355,usage.js:5663,ids.js:5703,rideowner.js:5942,team.js:6005,watch.js:6136,surprise-art.js:6228,surprise.js:6377,spread.js:6405,app.js:6524", KEY = "pantnagar-app:v1:crash", A_DAY = 10, CUT = "[...]";
   A.version = /^[0-9a-f]{12}$/.test(VERSION) ? VERSION : "dev";
   const str = (f) => { try { const v = f(); return typeof v === "string" ? v : ""; } catch { return ""; } };
 
@@ -431,7 +431,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 @media print { body::before { display: none; } }
 .opts :checked + span small { color: inherit; } .demo-tag { display: inline-block; padding: 2px 9px; border-radius: 99px; font-size: 14px; letter-spacing: 0; font-stretch: 100%; line-height: 1.4; }
 
-img.face { object-fit: cover; } .face.pic3 { background: none; } .face .art { width: 100%; height: 100%; } .mine { display: flex; align-items: center; gap: 14px; margin: 18px 0; font-weight: 640; } .mine .face { width: 68px; height: 68px; font-size: 30px; }
+canvas.face { object-fit: cover; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; } .mopts [hidden] { display: none; } .face.pic3 { background: none; } .face .art { width: 100%; height: 100%; } .mine { display: flex; align-items: center; gap: 14px; margin: 18px 0; font-weight: 640; } .mine .face { width: 68px; height: 68px; font-size: 30px; }
 .faces { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; } .faces button { border: 0; background: var(--soft); border-radius: 22px; padding: 10px; aspect-ratio: 1; } .faces .art { width: 100%; height: 100%; } .faces [aria-pressed=true] { box-shadow: 0 0 0 4px var(--lamp); }
 .filebtn { position: relative; overflow: hidden; } .filebtn input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; } .filebtn:focus-within { outline: 3px solid var(--link); outline-offset: 2px; }
 .qbox { border: 0; margin: 26px 0 0; padding: 4px 18px 18px; border-radius: 24px; background: var(--soft); } .qbox legend { float: left; width: 100%; padding: 14px 0 0; font-weight: 760; font-size: 21px; } .qbox legend + label { clear: both; }
@@ -1688,7 +1688,7 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
     return { profile: p };
   };
   // Saying yes to the terms and the privacy policy. The version is the later "Last changed" of the two pages. A new one asks everybody once more.
-  A.TERMS = "2027-01-04";
+  A.TERMS = "2027-01-05";
   A.badAgree = (x) => (!x.terms ? "Tick the box if you agree. सहमत हैं तो बॉक्स पर टिक करें।" : "");
   // Older accounts said only a year; it tells who most of them are.
   A.guessRole = (p) => (p.role || (p.year === "Teacher" ? "teacher" : p.year === "Staff" ? "staff" : p.year ? "student" : ""));
@@ -2671,7 +2671,7 @@ window.CAMPUS_GUIDES = {"AACN306":{"source":"From the printed course outline, De
     };
 
     // --- Proofreading: who approved a guide, and what should change ---
-    const named = (r, i) => `<li><a href="${r.me ? "#me" : "#chats/p." + r.id}"><span class="mid"><b>Approved by ${i + 1}: ${esc(r.name)}</b><small>${r.as_a === "teacher" ? (r.sure ? "Teacher, confirmed" : "Says: teacher") : "Student"}${r.line ? " · " + esc(r.line) : ""}</small></span><span class="tag">${r.me ? "You" : "Message"}</span></a></li>`;
+    const named = (r, i) => `<li><a href="${r.me ? "#me" : "#person/" + r.id}"><span class="mid"><b>Approved by ${i + 1}: ${esc(r.name)}</b><small>${r.as_a === "teacher" ? (r.sure ? "Teacher, confirmed" : "Says: teacher") : "Student"}${r.line ? " · " + esc(r.line) : ""}</small></span><span class="tag">${r.me ? "You" : "See"}</span></a></li>`;
     const checks = (code) => {
       const box = $("[data-checks]"); if (!box || A.guest()) return;   // proofreading carries a name
       box.innerHTML = `<h2>Is this right?</h2><p>This was written by AI. We want any teacher or student of this course to proofread it.</p><div data-who></div><a class="btn" href="#learn/check?c=${enc(code)}" style="width:100%">Proofread this course</a>`;
@@ -3387,7 +3387,7 @@ window.CAMPUS_SERVICES = (() => {
       }
     }
     try { const s = await plain("/auth/v1/settings"); const x = (s && s.external) || {}; C.ways = { google: !!x.google, password: !!(x.email && s.mailer_autoconfirm && !s.disable_signup) }; C.on = C.ways.google || C.ways.password; write(ON, C.on); write(WAYS, C.ways); } catch { /* offline: keep what was known */ }
-    if (C.on && C.session) { try { await load(installed); C.push.keep().catch(() => {}); } catch { /* offline: the last known profile is used */ } }
+    if (C.on && C.session) { try { await load(installed); C.push.keep().catch(() => {}); C.faceMove().catch(() => {}); } catch { /* offline: the last known profile is used */ } }
   };
   const load = async (installed) => {
     const me = await call(`/rest/v1/profiles?id=eq.${C.uid()}`, { method: "PATCH", headers: { Prefer: "return=representation" }, body: { last_seen: new Date().toISOString(), ...(installed ? { installed: true } : {}) } });
@@ -3431,7 +3431,7 @@ window.CAMPUS_SERVICES = (() => {
   };
   C.signOut = async () => { await C.push.off().catch(() => {}); try { await call("/auth/v1/logout?scope=local", { method: "POST" }); } catch { /* gone anyway */ } C.forget(); };
   // Every file goes before the account does: afterwards nobody is left who may delete them. So a box that cannot be emptied stops it, and the person can try again.
-  C.BOXES = ["cards", "offers", "study", "talk", "chat", "driver_papers"];
+  C.BOXES = ["cards", "faces", "offers", "study", "talk", "chat", "driver_papers"];
   C.emptyBox = async (box) => {
     for (let gone = new Set(); ;) {
       const l = (await call(`/storage/v1/object/list/${box}`, { method: "POST", body: { prefix: C.uid(), limit: 1000 } }).catch((e) => { if (/bucket not found/i.test(e.message)) return []; throw e; })) || [];   // a database without this box yet
@@ -3522,9 +3522,17 @@ window.CAMPUS_SERVICES = (() => {
   C.leaveGroup = (s) => rpcs("leave_group", { s });
   C.closeGroup = (s) => rpcs("close_group", { s });
   // A photo of the person, square and small. The old one is removed.
-  C.face = async (blob) => { const was = C.profile.icon || "", path = `${C.uid()}/face-${Date.now().toString(36)}.jpg`; await call("/storage/v1/object/offers/" + path, { method: "POST", body: blob, headers: { "Content-Type": "image/jpeg", "Cache-Control": "max-age=31536000" } }); await C.icon(path); if (was.includes("/")) await call("/storage/v1/object/offers/" + was, { method: "DELETE" }).catch(() => {}); };
-  C.icon = (icon) => { const was = (C.profile && C.profile.icon) || ""; return C.savePage({ icon }).then(() => { if (was.includes("/") && !icon.includes("/")) call("/storage/v1/object/offers/" + was, { method: "DELETE" }).catch(() => {}); }); };
-  C.faceUrl = (icon) => (cfg && /^[0-9a-f-]{36}\/face-[0-9a-z]+\.jpg$/.test(icon || "") ? `${cfg.supabaseUrl}/storage/v1/object/public/offers/${icon}` : "");
+  C.face = async (blob) => { const was = C.profile.icon || "", path = `${C.uid()}/face-${Date.now().toString(36)}.jpg`; await call("/storage/v1/object/faces/" + path, { method: "POST", body: blob, headers: { "Content-Type": "image/jpeg" } }); await C.icon(path); if (was.includes("/")) await unface(was); };
+  // It lies in a private box: shown with the login of the person who looks, never by its address. Pictures from before 3 January 2027 lie in the open box until their owner opens the app.
+  const unface = async (path) => { for (const box of ["faces", "offers"]) await call(`/storage/v1/object/${box}`, { method: "DELETE", body: { prefixes: [path] } }).catch(() => {}); };
+  C.icon = (icon) => { const was = (C.profile && C.profile.icon) || ""; return C.savePage({ icon }).then(() => { if (was.includes("/") && !icon.includes("/")) unface(was); }); };
+  C.faceOk = (icon) => !!(cfg && C.session) && /^[0-9a-f-]{36}\/face-[0-9a-z]+\.jpg$/.test(icon || "");
+  const openFace = async (path) => { if (!C.faceOk(path)) throw new Error("no picture"); const r = await fetch(`${cfg.supabaseUrl}/storage/v1/object/public/offers/${path}`); if (!r.ok) throw new Error("HTTP " + r.status); return r.blob(); };
+  C.faceFile = async (path) => { try { return await C.privateFile("faces", path); } catch (e) { if (e.offline) throw e; return openFace(path); } };
+  // My own older picture moves into the private box, once.
+  C.faceMove = async () => { const p = (C.profile && C.profile.icon) || ""; if (!C.faceOk(p)) return false; let b; try { b = await openFace(p); } catch { return false; } await C.face(b); return true; };
+  // Of these people, whom may I write to? A database without the rule yet: everybody, as before.
+  C.dmCan = async (who) => { try { return ((await rpcs("dm_can", { who })) || []).map((r) => r.id); } catch (e) { if (e.status === 404) return who; throw e; } };
   // --- Talk: the feed. Files go up first; if the post is refused they are taken away again.
   const TALK = /^[0-9a-f-]{36}\/[0-9a-z]+\.(jpg|mp4|webm)$/, unfile = (l) => (l && l.length ? call("/storage/v1/object/talk", { method: "DELETE", body: { prefixes: l } }).catch(() => {}) : null);
   C.talkUrl = (f) => (cfg && TALK.test(f || "") ? `${cfg.supabaseUrl}/storage/v1/object/public/talk/${f}` : "");
@@ -3581,12 +3589,14 @@ window.CAMPUS_SERVICES = (() => {
   const later = async (f) => { try { return !!(await f()); } catch (e) { if (e.status === 404) return false; throw e; } };
   C.idPhotoGoes = (hostel, sex) => later(() => rpcs("id_photo_goes", { hostel, sex })); C.idPhotoMissing = () => later(() => rpcs("id_photo_missing"));
   // Drawn again on the phone, which also takes out the place and time that a camera writes into a picture.
-  C.idPhoto = async (file) => {
+  C.idPhotoUp = async (file) => {
     const card = `${C.uid()}/${Date.now().toString(36)}${b64(crypto.getRandomValues(new Uint8Array(12))).toLowerCase().replace(/[^0-9a-z]/g, "")}.jpg`;
-    await uncard(""); await call("/storage/v1/object/cards/" + card, { method: "POST", body: await C.small(file), headers: { "Content-Type": "image/jpeg" } });
-    let yes = false; try { yes = await rpcs("id_photo", { card }); localStorage.removeItem("pantnagar-app:v1:card-gone"); } finally { if (!yes) await call("/storage/v1/object/cards", { method: "DELETE", body: { prefixes: [card] } }).catch(() => {}); }
-    return yes;
+    if (((await call("/storage/v1/object/list/cards", { method: "POST", body: { prefix: C.uid(), limit: 100 } })) || []).length > 3) await uncard("");   // the database keeps only a few
+    await call("/storage/v1/object/cards/" + card, { method: "POST", body: await C.small(file), headers: { "Content-Type": "image/jpeg" } }); return card;
   };
+  C.idPhotoDrop = (card) => call("/storage/v1/object/cards", { method: "DELETE", body: { prefixes: [card] } }).catch(() => {});
+  // Joins the photo to the request. When it is not needed any more, it goes again.
+  C.idPhotoOn = async (card) => { let yes = false; try { yes = await rpcs("id_photo", { card }); if (yes) { localStorage.removeItem("pantnagar-app:v1:card-gone"); await uncard(card); } } finally { if (!yes) await C.idPhotoDrop(card); } return yes; };
   // Is the student through? After a no, and while the photo is missing, the ID is asked for again.
   const given = async (m) => !!m && m.state !== "no" && !(m.state === "waiting" && (await C.idPhotoMissing()));
   // The photo goes first: once the answer is written, nobody but its owner may see the file, and what cannot be seen cannot be deleted.
@@ -3635,7 +3645,7 @@ window.CAMPUS_SERVICES = (() => {
   C.dropNews = (id) => call("/rest/v1/notices?id=eq." + id, { method: "DELETE" });
 
   // What went wrong, in words a person can act on.
-  C.say = (e) => { const m = String(e && e.message), k = e && e.code; if (k === "user_already_exists" || k === "email_exists" || /already registered/.test(m)) return "You are already registered. Log in instead."; if (k === "invalid_credentials" || /invalid login/i.test(m)) return "Wrong phone, email or PIN."; if (k === "weak_password") return "Choose a longer password."; if (k === "email_address_invalid") return "That email does not look right."; if (e && e.status === 429) return "Too many tries. Wait a few minutes."; return e && e.maybe ? "The internet is stuck. This may have arrived already: look before you send it again." : e && e.offline ? "No internet. Try again when you are connected." : /phone number in paper/.test(m) ? "There is a phone number in the text. Take it out." : /exam not over/.test(m) ? "This exam is not over yet. Give the paper after the last exam." : /too many study/.test(m) ? "You have given 20 today. Thank you. Come back tomorrow." : /phone number/.test(m) ? "Take the phone number out. People can message you here." : /too many notices/.test(m) ? "Only 3 notices a day, so people do not switch them off." : /cannot write to this/.test(m) ? "You cannot write to this person." : /too many papers/.test(m) ? "You have added 20 exams. That is the limit." : /unfit words/.test(m) ? "Some of these words are not allowed here. Please change them." : /id first/.test(m) ? "Add your student ID first." : /number taken/.test(m) ? "Another student with this number is accepted already. Reject one of the two." : /card missing/.test(m) ? "Add a photo of your ID card." : /students only/.test(m) ? "Hostel groups are for students. Check who you are under My account." : /too many asks/.test(m) ? "You are waiting for 10 groups. Let some answer first." : /too many groups/.test(m) ? "You have started 5 groups today. Try again tomorrow." : /too many surveys/.test(m) ? "Only 5 surveys a day." : /too many offers/.test(m) ? "You have posted 15 offers today. Try again tomorrow." : /too many bids/.test(m) ? "You have sent 30 offers today. Try again tomorrow." : /want is closed/.test(m) ? "This is closed now." : /bid is gone/.test(m) ? "This offer was taken back." : /too many messages/.test(m) ? "Too many messages in one hour. Wait a little." : /offer is gone/.test(m) ? "This offer is no longer there." : /row-level security/.test(m) ? "You cannot post right now. Check your account." : m === "signed out" ? "Sign in again." : "That did not work. Try again."; };
+  C.say = (e) => { const m = String(e && e.message), k = e && e.code; if (k === "user_already_exists" || k === "email_exists" || /already registered/.test(m)) return "You are already registered. Log in instead."; if (k === "invalid_credentials" || /invalid login/i.test(m)) return "Wrong phone, email or PIN."; if (k === "weak_password") return "Choose a longer password."; if (k === "email_address_invalid") return "That email does not look right."; if (e && e.status === 429) return "Too many tries. Wait a few minutes."; return e && e.maybe ? "The internet is stuck. This may have arrived already: look before you send it again." : e && e.offline ? "No internet. Try again when you are connected." : /phone number in paper/.test(m) ? "There is a phone number in the text. Take it out." : /exam not over/.test(m) ? "This exam is not over yet. Give the paper after the last exam." : /too many study/.test(m) ? "You have given 20 today. Thank you. Come back tomorrow." : /phone number/.test(m) ? "Take the phone number out. People can message you here." : /too many notices/.test(m) ? "Only 3 notices a day, so people do not switch them off." : /cannot write to this/.test(m) ? "You cannot write to this person." : /too many papers/.test(m) ? "You have added 20 exams. That is the limit." : /unfit words/.test(m) ? "Some of these words are not allowed here. Please change them." : /card not read/.test(m) ? "Take a photo of your student ID card first. Nothing can be typed." : /id first/.test(m) ?"Add your student ID first." : /number taken/.test(m) ? "Another student with this number is accepted already. Reject one of the two." : /card missing/.test(m) ? "Add a photo of your ID card." : /students only/.test(m) ? "Hostel groups are for students. Check who you are under My account." : /too many asks/.test(m) ? "You are waiting for 10 groups. Let some answer first." : /too many groups/.test(m) ? "You have started 5 groups today. Try again tomorrow." : /too many surveys/.test(m) ? "Only 5 surveys a day." : /too many offers/.test(m) ? "You have posted 15 offers today. Try again tomorrow." : /too many bids/.test(m) ? "You have sent 30 offers today. Try again tomorrow." : /want is closed/.test(m) ? "This is closed now." : /bid is gone/.test(m) ? "This offer was taken back." : /too many messages/.test(m) ? "Too many messages in one hour. Wait a little." : /offer is gone/.test(m) ? "This offer is no longer there." : /row-level security/.test(m) ? "You cannot post right now. Check your account." : m === "signed out" ? "Sign in again." : "That did not work. Try again."; };
 })();
 
 </script>
@@ -4112,8 +4122,14 @@ window.CAMPUS_SERVICES = (() => {
   A.peopleScreens = ({ S, app, $, page, esc, ul, icon, toast, onForm }) => {
     const live = () => C.on && C.session && C.profile && C.profile.ready, here = () => location.hash;
     const failed = (box, e, again) => { box.innerHTML = `<p class="err" role="alert">${esc(C.say(e))}</p><button class="btn" data-again>Try again</button>`; box.querySelector("[data-again]").onclick = again; };
-    const face = (name, c = "t", ic = "") => { const u = C.faceUrl(ic); return u ? `<img class="face" src="${esc(u)}" alt="" loading="lazy">` : A.FACES.includes(ic) ? `<span class="face pic3" aria-hidden="true">${icon(ic)}</span>` : `<span class="face t-${c}" aria-hidden="true">${esc([...String(name).trim()][0] || "?").toUpperCase()}</span>`; };
+    const face = (name, c = "t", ic = "") => { const u = C.faceOk(ic) ? ic : ""; return u ? `<canvas class="face" width="320" height="320" data-pic="${esc(u)}" aria-hidden="true"></canvas>` : A.FACES.includes(ic) ? `<span class="face pic3" aria-hidden="true">${icon(ic)}</span>` : `<span class="face t-${c}" aria-hidden="true">${esc([...String(name).trim()][0] || "?").toUpperCase()}</span>`; };
     A.face = face;
+    // A picture of a person is drawn, not linked: nothing to copy, and a long press offers no download. (No web page can stop a screenshot.)
+    const pics = new Map(), paint = (c) => {
+      const k = c.dataset.pic; c.removeAttribute("data-pic"); if (!pics.has(k)) pics.set(k, C.faceFile(k).then((b) => createImageBitmap(b)).catch(() => { setTimeout(() => pics.delete(k), 3e4); return null; }));
+      pics.get(k).then((im) => { if (im) c.getContext("2d").drawImage(im, 0, 0, 320, 320); else c.outerHTML = `<span class="face pic3" aria-hidden="true">${icon("user")}</span>`; });
+    };
+    if (typeof MutationObserver !== "undefined" && document.body) { const all = () => { for (const c of document.querySelectorAll("canvas[data-pic]")) paint(c); }; new MutationObserver(all).observe(document.body, { childList: true, subtree: true }); document.addEventListener("contextmenu", (e) => { if (e.target.closest && e.target.closest("canvas.face")) e.preventDefault(); }, true); all(); }
     const chips = (l) => `<div class="chips">${l.map((x) => `<span>${esc(x)}</span>`).join("")}</div>`;
     const row = (href, title, sub, mark = "", lead = "") => `<li><a class="hit" href="${esc(href)}">${lead}<span><b>${title}</b><small>${esc(sub)}</small></span>${mark || '<span class="go" aria-hidden="true">›</span>'}</a></li>`;
     const plain = (title, sub) => `<li><div class="row"><span><b>${esc(title)}</b><small>${esc(sub)}</small></span></div></li>`;
@@ -4130,12 +4146,12 @@ window.CAMPUS_SERVICES = (() => {
       }
       if (!live() || !C.isId(id)) { location.replace("#home"); return; }
       const at = here(), mine = id === C.uid(); page("Profile", '<div data-box><p class="dim">Loading…</p></div>', "#groups");
-      let p, offers = [];
-      try { [p, offers] = await Promise.all([C.person(id), C.offersBy(id).catch(() => [])]); } catch (e) { if (here() === at) failed($("[data-box]"), e, () => S["person/id"](id)); return; }
+      let p, offers = [], may = false;
+      try { [p, offers, may] = await Promise.all([C.person(id), C.offersBy(id).catch(() => []), mine ? false : C.dmCan([id]).then((l) => l.includes(id)).catch(() => false)]); } catch (e) { if (here() === at) failed($("[data-box]"), e, () => S["person/id"](id)); return; }
       if (here() !== at) return;
       if (!p) { page("Profile", "<p>This person keeps their page private.</p>", "#groups"); return; }
       const sk = skills(p.skills), ok = /^https:\/\/[^\s<>"]+$/.test(p.link || "");
-      page("Profile", `<div class="person">${face(p.name, "t", p.icon)}<h2>${esc(p.name)}${p.ok ? ' <span class="tag g">✓ Confirmed</span>' : ""}</h2>${A.mail(id)}<p>${esc(p.line)}${p.college ? "<br>" + esc(p.college) : ""}${p.lab ? "<br>Lab: " + esc(p.lab) : ""}</p></div>${mine ? `<div class="note">${p.seen_as === "public" ? "Public: others can open this page." : "Private: only you can see this page."}</div>` : ""}${p.about ? `<h2>Work and about</h2><p style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(p.about)}</p>` : ""}${sk.length ? `<h2>Good at</h2>${chips(sk)}` : ""}${ok ? `<h2>See their work</h2>${ul(`<li><a href="${esc(p.link)}" target="_blank" rel="noopener nofollow ugc"><span><b>${esc(new URL(p.link).hostname.replace(/^www\./, ""))}</b><small>Opens outside this app</small></span><span class="go" aria-hidden="true">↗</span></a></li>`)}` : ""}${offers.length ? `<h2>In the market</h2>${ul(offers.map((o) => row("#market/" + o.id, esc(o.title), A.priceText(o))).join(""))}` : ""}${mine ? '<a class="btn main" href="#me/profile">Change my page</a>' : `<a class="btn main" href="#chats/p.${esc(id)}">Message</a>`}${mine ? "" : `<div class="acts">${C.profile.admin ? `<a class="btn" href="#teamchat/${esc(id)}">Message as the team</a>` : ""}<button class="btn" data-report>Report</button></div>`}`, "#groups"); const rb = $("[data-report]"); if (rb) rb.onclick = () => A.reportPerson(id, p.name);
+      page("Profile", `<div class="person">${face(p.name, "t", p.icon)}<h2>${esc(p.name)}${p.ok ? ' <span class="tag g">✓ Confirmed</span>' : ""}</h2>${A.mail(id)}<p>${esc(p.line)}${p.college ? "<br>" + esc(p.college) : ""}${p.lab ? "<br>Lab: " + esc(p.lab) : ""}</p></div>${mine ? `<div class="note">${p.seen_as === "public" ? "Public: others can open this page." : "Private: only you and our team can see this page."}</div>` : ""}${p.about ? `<h2>Work and about</h2><p style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(p.about)}</p>` : ""}${sk.length ? `<h2>Good at</h2>${chips(sk)}` : ""}${ok ? `<h2>See their work</h2>${ul(`<li><a href="${esc(p.link)}" target="_blank" rel="noopener nofollow ugc"><span><b>${esc(new URL(p.link).hostname.replace(/^www\./, ""))}</b><small>Opens outside this app</small></span><span class="go" aria-hidden="true">↗</span></a></li>`)}` : ""}${offers.length ? `<h2>In the market</h2>${ul(offers.map((o) => row("#market/" + o.id, esc(o.title), A.priceText(o))).join(""))}` : ""}${mine ? '<a class="btn main" href="#me/profile">Change my page</a>' : may ? `<a class="btn main" href="#chats/p.${esc(id)}">Message</a>` : ""}${mine ? "" : `<div class="acts">${C.profile.admin ? `<a class="btn" href="#teamchat/${esc(id)}">Message as the team</a>` : ""}<button class="btn" data-report>Report</button></div>`}`, "#groups"); const rb = $("[data-report]"); if (rb) rb.onclick = () => A.reportPerson(id, p.name);
     };
     S["me/profile"] = () => {
       if (!live()) { location.replace("#home"); return; }
@@ -4157,7 +4173,7 @@ window.CAMPUS_SERVICES = (() => {
     S["me/icon"] = () => {
       if (!live()) { location.replace("#home"); return; }
       const p = C.profile, again = () => { if (location.hash === "#me/icon") S["me/icon"](); };
-      page("My picture", `<div class="person">${face(p.name, "t", p.icon)}<h2>${esc(p.name)}</h2></div><label class="btn main filebtn">Choose a photo<input type="file" accept="image/*" data-photo></label><p class="warn1">${A.WARN.me}</p><p class="dim">People who can see you in the app see it. The photo has a web address, and anyone with that address can open it.</p><h2>Or pick an icon</h2><div class="faces">${A.FACES.map((k) => `<button type="button" data-ic="${k}" aria-label="${k}" aria-pressed="${p.icon === k}">${icon(k)}</button>`).join("")}</div>${p.icon ? '<button class="btn" data-none>Use my first letter</button>' : ""}<p class="err" role="alert"></p>`, "#me");
+      page("My picture", `<div class="person">${face(p.name, "t", p.icon)}<h2>${esc(p.name)}</h2></div><label class="btn main filebtn">Choose a photo<input type="file" accept="image/*" data-photo></label><p class="warn1">${A.WARN.me}</p><p class="dim">People who can see you in the app see it. It has no open web address, and nobody can download it here. A screenshot can still be taken.</p><h2>Or pick an icon</h2><div class="faces">${A.FACES.map((k) => `<button type="button" data-ic="${k}" aria-label="${k}" aria-pressed="${p.icon === k}">${icon(k)}</button>`).join("")}</div>${p.icon ? '<button class="btn" data-none>Use my first letter</button>' : ""}<p class="err" role="alert"></p>`, "#me");
       const err = $(".err"), set = (v) => C.icon(v).then(() => { A.myFace(); toast("Saved"); again(); }).catch((e) => { if (err.isConnected) err.textContent = C.say(e); else toast(C.say(e)); });
       for (const b of app.querySelectorAll("[data-ic]")) b.onclick = () => set(b.dataset.ic);
       if ($("[data-none]")) $("[data-none]").onclick = () => set("");
@@ -4172,8 +4188,8 @@ window.CAMPUS_SERVICES = (() => {
     S.people = (_, qs) => {
       if (!live()) { location.replace("#home"); return; }
       const at = here(), p = C.profile; let run = 0, wait = 0;
-      const to = qs && C.isId(qs.get("to")) ? qs.get("to") : ""; page(to ? "Add people" : "People", `${to ? "" : A.hub("people")}<input type="search" data-q aria-label="Search people" placeholder="Name, branch, skill or work" autocomplete="off">${p.seen_as === "public" ? "" : '<a class="next join" href="#me/seen"><span class="num">?</span><span><b>Others cannot find you here</b><small>Choose public if you want them to.</small></span></a>'}<div data-box><p class="dim">Loading…</p></div><p class="dim">Only people who chose public are here.</p>`, to ? "#groups/" + to : "#home");
-      const draw = async () => { if (here() !== at) return; const n = ++run, q = $("[data-q]").value.trim(); try { const l = await C.findPeople(q); if (n !== run || here() !== at) return; $("[data-box]").innerHTML = l.length ? ul(l.filter((x) => x.id !== C.uid()).map((x) => `<li><a class="hit" href="#person/${x.id}">${face(x.name, "t", x.icon)}<span class="mid"><b>${esc(x.name)}${x.ok ? ' <span class="tag g">✓</span>' : ""}</b><small class="one">${esc(x.line)}</small>${x.skills ? `<small class="one sub">${esc(x.skills)}</small>` : ""}</span></a>${to ? `<button class="btn sm" data-inv="${x.id}">Invite</button>` : `<a class="btn sm" href="#chats/p.${x.id}">Message</a>`}</li>`).join("")).replace('class="rows"', 'class="rows joins"') : `<p>${q ? "Nobody public matches that." : "Nobody is public yet."}</p>`; for (const b of app.querySelectorAll("[data-inv]")) b.onclick = async () => { b.disabled = true; try { await C.dmSend(b.dataset.inv, `Join my group on this app: ${C.here()}#groups/${to}`); b.textContent = "Invited"; } catch (e) { b.disabled = false; toast(C.say(e)); } }; } catch (e) { if (n === run && here() === at) failed($("[data-box]"), e, draw); } };
+      const to = qs && C.isId(qs.get("to")) ? qs.get("to") : ""; page(to ? "Add people" : "People", `${to ? "" : A.hub("people")}<input type="search" data-q aria-label="Search people" placeholder="Name, branch, skill or work" autocomplete="off">${p.seen_as === "public" ? "" : '<a class="next join" href="#me/seen"><span class="num">?</span><span><b>Others cannot find you here</b><small>Choose public if you want them to.</small></span></a>'}<div data-box><p class="dim">Loading…</p></div><p class="dim">Here are people of your batch and your hostel who chose public. You can write only to them.</p>`, to ? "#groups/" + to : "#home");
+      const draw = async () => { if (here() !== at) return; const n = ++run, q = $("[data-q]").value.trim(); try { const l = await C.findPeople(q); if (n !== run || here() !== at) return; $("[data-box]").innerHTML = l.length ? ul(l.filter((x) => x.id !== C.uid()).map((x) => `<li><a class="hit" href="#person/${x.id}">${face(x.name, "t", x.icon)}<span class="mid"><b>${esc(x.name)}${x.ok ? ' <span class="tag g">✓</span>' : ""}</b><small class="one">${esc(x.line)}</small>${x.skills ? `<small class="one sub">${esc(x.skills)}</small>` : ""}</span></a>${to ? `<button class="btn sm" data-inv="${x.id}">Invite</button>` : `<a class="btn sm" href="#chats/p.${x.id}">Message</a>`}</li>`).join("")).replace('class="rows"', 'class="rows joins"') : `<p>${q ? "Nobody public matches that." : "Nobody of your batch or hostel is public yet."}</p>`; for (const b of app.querySelectorAll("[data-inv]")) b.onclick = async () => { b.disabled = true; try { await C.dmSend(b.dataset.inv, `Join my group on this app: ${C.here()}#groups/${to}`); b.textContent = "Invited"; } catch (e) { b.disabled = false; toast(C.say(e)); } }; } catch (e) { if (n === run && here() === at) failed($("[data-box]"), e, draw); } };
       $("[data-q]").oninput = () => { clearTimeout(wait); wait = setTimeout(draw, 300); }; draw();
     };
 
@@ -4242,7 +4258,7 @@ window.CAMPUS_SERVICES = (() => {
   // One line about yourself, as the database writes it for others.
   A.meLine = (p) => [...(p.role === "alumni" ? [[p.degree, p.to_year].filter(Boolean).join(" "), p.department, p.work] : p.role === "student" ? [p.degree, p.department, p.year] : [p.work || (A.ROLES[p.role] || [p.year])[0], p.department])].filter(Boolean).join(", ");
   // Public or private. Used when registering, in My account and on My page.
-  A.seenField = (on) => `<fieldset class="opts seen"><legend>Can others find you?</legend>${[["public", "Public", "People can find you and open your page"], ["private", "Private", "Your name shows only when you write or sell"]].map(([v, t, s]) => `<label><input type="radio" name="seen_as" value="${v}"${on === v ? " checked" : ""}><span><b>${t}</b><small>${s}</small></span></label>`).join("")}</fieldset>`;
+  A.seenField = (on) => `<fieldset class="opts seen"><legend>Can others find you?</legend>${[["public", "Public", "People can find you and open your page"], ["private", "Private", "Your name shows only when you write or sell. Our team can still see you"]].map(([v, t, s]) => `<label><input type="radio" name="seen_as" value="${v}"${on === v ? " checked" : ""}><span><b>${t}</b><small>${s}</small></span></label>`).join("")}</fieldset>`;
 })();
 
 </script>
@@ -5191,6 +5207,7 @@ window.CAMPUS_SERVICES = (() => {
       const tap = (m) => {
         if (m.gone || m.wait || m.fail) return; const age = Date.now() - Date.parse(m.at), row = (k, t, i, c = "") => `<button type="button" data-a="${k}"${c}>${I(i)}${t}</button>`, may = !m.mine && o.drop && o.drop();
         const d = sheet(`${data.can === false ? "" : `<div class="faces6">${["👍", "❤️", "😂", "😮", "😢", "🙏"].map((e) => `<button type="button" data-e="${e}" aria-pressed="${(m.reacts || []).some((r) => r.e === e && r.me)}">${e}</button>`).join("")}</div>`}<div class="mopts">${data.can === false ? "" : row("reply", "Reply", '<path d="M10 7L5 12l5 5M5 12h8a6 6 0 0 1 6 6"/>')}${m.body && m.body !== "Photo" ? row("copy", "Copy", '<rect x="9" y="9" width="11" height="11" rx="3"/><path d="M15 5.500A2.500 2.500 0 0 0 12.500 4h-6A2.500 2.500 0 0 0 4 6.500v6A2.500 2.500 0 0 0 5.500 15"/>') : ""}${m.mine ? row("info", "Info", '<circle cx="12" cy="12" r="8.500"/><path d="M12 11v5M12 8v.01"/>') : ""}${m.mine && age < 9e5 && !m.photo ? row("edit", "Change", '<path d="M5 19l1-4L16.500 4.500l3 3L9 18z"/>') : ""}${isG && !m.mine ? row("private", "Reply in private", '<path d="M5 18.500l-1 3 3.500-1.200A9 9 0 1 0 5 18.500z"/>') : ""}${m.mine && age < 1728e5 ? row("undo", "Take back for everyone", '<path d="M5 7h14M10 7V4.500h4V7M7 7l1 12.500h8L17 7"/>', ' class="stop"') : ""}${may ? row("drop", "Delete for everyone", '<path d="M5 7h14M10 7V4.500h4V7M7 7l1 12.500h8L17 7"/>', ' class="stop"') : isG && !m.mine ? row("report", "Report", '<path d="M6 21V4.500h12l-2.500 4 2.500 4H6"/>', ' class="stop"') : ""}</div>`, "acts1");
+        const pv = d.querySelector('[data-a="private"]'); if (pv) { pv.hidden = true; C.dmCan([m.who]).then((l) => { pv.hidden = !l.includes(m.who); }).catch(() => {}); }   // only where a message can go
         for (const b of d.querySelectorAll("[data-e]")) b.onclick = () => { d.close(); act(() => C.chatReact(K, m.id, b.dataset.e)); };
         const go = { reply: () => answer(m), copy: () => navigator.clipboard.writeText(m.body).then(() => toast("Copied")).catch(() => toast("Could not copy")), info: () => info(m), edit: () => { plain(); edit = m; top(); const t = $("form.say textarea"); t.value = m.body; t.focus(); }, private: () => { location.hash = "#chats/p." + m.who; }, undo: () => act(async () => { const f = await C.chatUndo(K, m.id); if (f) C.chatUnphoto(f); }), drop: () => act(() => C.dropPost(m.id)), report: () => act(async () => { await C.reportPost(m.id); toast("Thank you. Three reports hide a message."); }) };
         for (const b of d.querySelectorAll("[data-a]")) b.onclick = () => { if (b.classList.contains("stop") && !b.dataset.sure) { b.dataset.sure = 1; b.lastChild.textContent = "Tap again"; return; } d.close(); go[b.dataset.a](); };
@@ -5684,7 +5701,8 @@ window.CAMPUS_SERVICES = (() => {
 </script>
   <script>
 /* The student ID, once: a photo of the card, read on the phone, then woman or man, and hostel. The phone only sorts out what is no student card;
-   a person accepts or rejects. Who that is, and which hostel group opens, is decided in the database (supabase/migrations), not here. */
+   a person accepts or rejects. Nothing that stands on the card can be typed: without a card that the phone can read, nobody goes on.
+   Who decides, and which hostel group opens, is decided in the database (supabase/migrations), not here. */
 (() => {
   "use strict";
   const A = (window.CampusApp = window.CampusApp || {}), C = A.cloud;
@@ -5726,6 +5744,10 @@ window.CAMPUS_SERVICES = (() => {
     const years = texts.map((t) => +(A.CARD.year.exec(t) || [])[1]).filter((y) => y >= 2015 && y <= new Date().getFullYear()), one = new Set(years).size === 1 ? years[0] : null, often = most(years);
     return { name: most(names, (x) => x.toLowerCase().replace(/[^a-z]/g, "")) || "", degree, department: most(courses.filter((c) => c[0] === degree && c[1]).map((c) => c[1])) || "", joined: one || (years.filter((y) => y === often).length > 1 ? often : null) };
   };
+  // Two photos of the same card together, the newer one first. Another card starts again.
+  A.cardJoin = (old, g) => { if (!old || old.num !== g.num) return g; const degree = g.degree || old.degree; return { num: g.num, name: g.name || old.name, degree, department: g.department || (old.degree === degree ? old.department : ""), joined: g.joined || old.joined }; };
+  // What could not be read yet, in the words of the screen.
+  A.cardLacks = (g) => [[g.name, "name"], [g.degree && (g.department || !A.deptGroups(g.degree).length), g.degree ? "branch" : "course"], [g.joined, "year of admission"]].filter((x) => !x[0]).map((x) => x[1]);
   // The branch or department as this app calls it, from how it is printed: "Civil Engg.", "Comp. Engg.", "ECE". Only when exactly one fits best.
   const SHORT = { cse: "computer", cs: "computer", ece: "electronics communication", it: "information technology", ee: "electrical", me: "mechanical", ce: "civil", ae: "agricultural" }, DULL = /^(?:and|of|the|engineering|engg?|hons|honours|science|sciences|studies)$/;
   A.branchOf = (degree, text) => {
@@ -5769,7 +5791,7 @@ window.CAMPUS_SERVICES = (() => {
   };
 
   // For the person who decides: what is unusual about a request. Older rows and older databases do not say what was read.
-  // Goes with a request whose number was typed because the card could not be read.
+  // Until 3 January 2027 the details could be typed when the card could not be read. Such a request says so.
   A.TYPED = "Typed by the student, not read";
   A.idOdd = (x) => {
     if (x.card_says && x.card_says.course === A.TYPED) return [x.card ? "The phone could not read the card. Compare the photo with the number." : "The card could not be read. See the card yourself before you accept.", ...(x.twin ? ["Somebody else gave the same number"] : [])];
@@ -5800,7 +5822,7 @@ window.CAMPUS_SERVICES = (() => {
       const at = here(), p = { ...C.profile, ...(fresh ? C.left : {}) }; page("Student ID", '<div data-box><p class="dim">Loading…</p></div>', fresh || must() ? "" : "#groups");
       let was = null, open = [], lacks = false; if (!fresh) { try { [was, open, lacks] = await Promise.all([C.idMine(), C.openGroups(), C.idPhotoMissing()]); was = was[0] || null; } catch (e) { if (here() === at) failed($("[data-box]"), e, S.id); return; } if (here() !== at) return; }
       const keyOf = (id) => (open.find((g) => g.id === id) || {}).key || "", kept = !!was && was.state !== "no" && !lacks && !!was.num;   // kept: an ID is there, only the hostel may change
-      const st = { got: null, num: kept ? was.num : "", hall: was ? keyOf(was.hostel) || (was.state !== "no" ? NONE : "") : "", look: 0, file: null, typed: false, fix: false }, first = fresh || must(), years = A.batches();
+      const st = { got: null, num: kept ? was.num : "", hall: was ? keyOf(was.hostel) || (was.state !== "no" ? NONE : "") : "", look: 0, file: null, tries: 0, seen: null }, first = fresh || must(), years = A.batches();
       const note = lacks ? '<div class="note"><b>One thing is missing: a photo of your ID card.</b> Take it below. Your name, course and year are then read from it.</div>' : !was ? '<p><b>Start with your student ID card.</b> Your name, course and year are read from it, so you do not have to type them.</p>' : `<div class="note">${{ waiting: `<b>Your card was read by the system.</b> You can use the app. Our team looks at it once more${was.hostel_name && !was.inside ? `, then ${esc(was.hostel_name)} opens` : ""}.`, ok: `<b>Approved ✓</b> ${was.hostel_name ? esc(was.hostel_name) + ". " : ""}You can change your hostel here.`, no: `<b>Please send it again.</b> ${esc(was.why || "The card did not match.")}` }[was.state]}</div>`;
       page("Student ID", `${note}<form class="idf" novalidate><p class="lab">${kept ? "Your ID card" : "1. Your student ID card"}</p>
         <label class="drop idcard"><span data-prev>${A.UI.camera}<b>${kept ? "Only needed if your details changed" : "Take a photo of your card"}</b><small>The barcode, your name, course and year must be sharp.<br>You may cover your birthday, address and phone number.</small></span><input type="file" accept="image/*" data-photo aria-label="Photo of your ID card"></label>
@@ -5814,9 +5836,9 @@ window.CAMPUS_SERVICES = (() => {
         const b = el.querySelector("[data-gone]"); if (b) b.onclick = async () => { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = "Tap again"; setTimeout(() => { if (b.isConnected && !b.disabled) { delete b.dataset.sure; b.textContent = "Delete"; } }, 3500); return; } b.disabled = true; try { const ok = (await C.idForget()) === "ok"; C.idGiven(ok); toast(ok ? "Your ID number is deleted" : "Your ID details are deleted"); if (here() === at) S.id(); } catch (e) { b.disabled = false; toast(C.say(e)); } };
       }
       const f = $("form.idf"), box = $("[data-card]"), val = (n) => (f.elements[n] ? String(f.elements[n].value || "") : "");
-      // What the person is, right now: from the card, or from the fields when something was corrected or typed.
-      const now = () => (st.fix ? { name: A.text(val("name"), 60), degree: val("degree"), department: val("department"), department_other: val("department_other"), college: val("college"), joined: +val("joined") || null } : st.got ? { ...st.got, college: "" } : { name: p.name, degree: p.degree || "", department: p.department || "", college: p.college || "", joined: was ? was.joined : null });
-      const lateral = () => (f.elements.lateral ? f.elements.lateral.checked : !!(was && was.lateral_entry));
+      // What the person is, right now: from the card, or as it was when only the hostel changes.
+      const now = () => (st.got ? { ...st.got, college: { "B.Sc. Horticulture": "Agriculture", Diploma: "Technology" }[st.got.degree] || "" } : { name: p.name, degree: p.degree || "", department: p.department || "", college: p.college || "", joined: was ? was.joined : null });
+      const lateral = () => !!(was && was.lateral_entry);
       const draw = () => {
         const sex = val("sex"), b = $("[data-halls]"); if (!sex) { b.innerHTML = ""; return; }
         const d = now(), l = HALLS.filter((h) => !h.sex || h.sex === sex), me = { ...d, year: d.joined ? A.yearIn(d.joined, lateral()) : p.year || "", college: A.collegeFor(d.degree, d.department) || d.college }, hint = A.hostelGuess(me, sex, lateral()).map((k) => l.find((h) => h.key === "hostel:" + k)).filter(Boolean), rest = l.filter((h) => !hint.includes(h));
@@ -5828,31 +5850,22 @@ window.CAMPUS_SERVICES = (() => {
       for (const r of f.querySelectorAll("[name=sex]")) r.onchange = draw;
       const rest = () => { $("[data-rest]").hidden = !(st.num || kept); if (!$("[data-rest]").hidden) draw(); };
 
-      // The fields behind "Something is wrong": also shown by themselves when the phone could not read everything.
-      const fields = (d) => `<label>Full name, as on the card<input name="name" maxlength="60" autocomplete="off" value="${esc(d.name || "")}"></label>${A.askCourse(d)}${radio("joined", "Year of admission", years.map((y) => [y, y]), d.joined, "five")}<label class="latt"><input type="checkbox" name="lateral"${was && was.lateral_entry ? " checked" : ""}><span>I came by lateral entry</span></label>`;
-      const bind = () => { A.bindCourse(); for (const i of box.querySelectorAll("select, [name=joined], [name=lateral]")) i.addEventListener("change", draw); };
       const show = () => {
-        const g = st.got, need = A.deptGroups(g.degree).length > 0, all = g.name && g.degree && g.joined && (g.department || !need); if (!all) st.fix = true;
-        box.innerHTML = `<div class="idno"><p class="tag g">Read from your card</p><b>${esc(st.num)}</b>${st.fix ? "" : `<dl class="says">${[["Name", g.name], ["Course", [g.degree, g.department].filter(Boolean).join(", ")], ["Admission", g.joined], ["Now", A.yearIn(g.joined, lateral())]].map(([t, v]) => `<dt>${t}</dt><dd>${esc(v)}</dd>`).join("")}</dl><label class="latt"><input type="checkbox" name="lateral"${was && was.lateral_entry ? " checked" : ""}><span>I came by lateral entry</span></label>`}</div>${st.fix ? `<p class="warn1">${all ? "Correct what the phone read wrong. Our team compares it with the photo." : "The phone could not read everything. Fill in what is missing, as it is on the card."}</p>${fields(g)}` : '<button type="button" class="btn wide" data-fix>Something is wrong? Correct it</button>'}`;
-        const b = box.querySelector("[data-fix]"); if (b) b.onclick = () => { st.fix = true; show(); }; if (st.fix) bind(); else box.querySelector("[name=lateral]").onchange = () => { show2(); draw(); }; rest();
+        const g = st.got; st.tries = 0;
+        box.innerHTML = `<div class="idno"><p class="tag g">Read from your card</p><b>${esc(st.num)}</b><dl class="says">${[["Name", g.name], ["Course", [g.degree, g.department].filter(Boolean).join(", ")], ["Admission", g.joined], ["Now", A.yearIn(g.joined, lateral())]].map(([t, v]) => `<dt>${t}</dt><dd>${esc(v)}</dd>`).join("")}</dl></div><button type="button" class="btn wide" data-again>Something is wrong? Take the photo again</button>`;
+        box.querySelector("[data-again]").onclick = () => { st.seen = null; $("[data-photo]").click(); }; rest();
       };
-      const show2 = () => { const dd = box.querySelectorAll(".says dd"); if (dd[3]) dd[3].textContent = A.yearIn(st.got.joined, lateral()); };
       const refuse = (title, tips, button, go) => {
-        st.got = null; st.num = kept ? was.num : ""; st.fix = false; rest(); box.innerHTML = `<div class="note" role="alert"><b>${title}</b>${tips ? '<ul class="fits tips"><li>Come close, so that the card fills the picture.</li><li>Lay it flat in good light, without a shine on the barcode.</li><li>Hold still until the picture is sharp.</li></ul>' : ""}</div><button type="button" class="btn main wide" data-again>${button}</button><button type="button" class="btn wide" data-hand>My card cannot be read</button>`;
-        box.querySelector("[data-again]").onclick = go; box.querySelector("[data-hand]").onclick = byHand;
-      };
-      // A card that no phone can read: everything is typed, and the request says so. The person who decides compares it with the photo.
-      const byHand = () => {
-        st.got = null; st.num = ""; st.typed = st.fix = true; rest();
-        box.innerHTML = `<div class="note"><b>Type what stands on your card.</b> Our team compares it with the photo.</div><label>Number under the barcode, or your ID number<input data-num inputmode="numeric" maxlength="7" autocomplete="off" placeholder="4 to 7 digits"></label>${fields(fresh ? {} : { name: p.name, degree: p.degree, department: p.department, college: p.college, joined: was ? was.joined : A.joinedIn(p.year) })}<button type="button" class="btn wide" data-again>Try the photo again</button>`;
-        const i = box.querySelector("[data-num]"); i.oninput = () => { const v = i.value.replace(/\D/g, ""), n = /^\d{4,7}$/.test(v) ? v : ""; if (!!n !== !!st.num) { st.num = n; rest(); } st.num = n; }; i.focus(); bind();
-        box.querySelector("[data-again]").onclick = () => $("[data-photo]").click();
+        st.got = null; st.num = kept ? was.num : ""; st.tries++; rest(); box.innerHTML = `<div class="note" role="alert"><b>${title}</b>${tips ? '<ul class="fits tips"><li>Come close, so that the card fills the picture.</li><li>Lay it flat in good light, without a shine on the barcode.</li><li>Hold still until the picture is sharp.</li></ul>' : ""}</div><button type="button" class="btn main wide" data-again>${button}</button>${st.tries > 2 && !fresh ? '<a class="btn wide" href="#teamchat">Still not working? Write to our team</a>' : ""}`;
+        box.querySelector("[data-again]").onclick = go;
       };
       const readIt = async (file) => {
-        const me = ++st.look, mine = () => here() === at && me === st.look; st.got = null; st.num = kept ? was.num : ""; st.typed = st.fix = false; rest(); box.innerHTML = '<p class="warn1" role="status">Reading your card…</p><div class="readbar"><i></i></div>';
+        const me = ++st.look, mine = () => here() === at && me === st.look; st.got = null; st.num = kept ? was.num : ""; rest(); box.innerHTML = '<p class="warn1" role="status">Reading your card…</p><div class="readbar"><i></i></div>';
         let r; try { r = await A.readStudentCard(file, {}, (n) => { const i = mine() && box.querySelector(".readbar i"); if (i) i.style.width = Math.round(6 + n * 94) + "%"; }); } catch { if (mine()) refuse("The reader could not start. Check your internet.", false, "Try again", () => readIt(file)); return; }
         if (!mine()) return; if (r.no) { refuse(...A.CARD_NO[r.no], "Take another photo", () => $("[data-photo]").click()); return; }
-        st.num = r.num; st.got = r.take; show();
+        // What an earlier photo of the same card showed still counts, so one sharp corner at a time is enough.
+        const g = (st.seen = A.cardJoin(st.seen, { num: r.num, ...r.take })), miss = A.cardLacks(g); if (miss.length) { refuse(`Your card was found, but not its ${miss.join(" and ")}.`, true, "Take another photo", () => $("[data-photo]").click()); return; }
+        const { num, ...says } = g; st.num = num; st.got = says; show();
       };
       if (kept) box.innerHTML = `<div class="idno"><small>Your number</small><b>${esc(was.num)}</b></div>`; rest();
       $("[data-photo]").onchange = (e) => {
@@ -5860,20 +5873,20 @@ window.CAMPUS_SERVICES = (() => {
         i.onload = () => { if (here() !== at) return; st.file = x; $("[data-prev]").replaceChildren(i, Object.assign(document.createElement("em"), { textContent: "Take it again" })); $(".drop").classList.add("has"); for (const q of app.querySelectorAll(".err")) q.textContent = ""; readIt(x); };
       };
       onForm((v, wrong) => {
-        const d = now(), card = st.got || st.typed, sex = v.sex; if (!st.num) return "Take a photo of your card first.";
-        if (card && (d.name.match(/\p{L}/gu) || []).length < 3) return "Write your full name, as on the card."; if (!d.joined) return "Choose your year of admission.";
-        const w = card ? A.readWho("student", { degree: d.degree, department: d.department, department_other: d.department_other, college: d.college, year: A.yearIn(d.joined, lateral()), seen_as: p.seen_as || v.seen_as }) : { profile: p.seen_as ? null : { seen_as: v.seen_as } }; if (w.error) return w.error;
+        const d = now(), card = st.got, sex = v.sex; if (!st.num) return "Take a photo of your card first.";
+        if (!card && (!d.joined || was.state === "waiting" && !was.inside && lacks)) return "Take a photo of your card first.";
+        const w = card ? A.readWho("student", { degree: d.degree, department: d.department, college: d.college, year: A.yearIn(d.joined, lateral()), seen_as: p.seen_as || v.seen_as }) : { profile: p.seen_as ? null : { seen_as: v.seen_as } }; if (w.error) return w.error;
         if (!sex) return "Choose your gender. You can also choose not to say."; if (!st.hall) return "Choose your hostel."; if (!p.seen_as && !v.seen_as) return "Choose public or private.";
         if (!card && was && was.sex !== sex && was.state === "ok") return "Take a photo of your card, because your details changed.";
         const b = $("[data-rest] .btn.main"), label = b.textContent; b.disabled = true; b.textContent = "Sending…";
-        // What the phone itself read goes along, not what was corrected: a difference is shown to the person who decides.
-        const g = st.got, same = (x, y) => String(x || "").toLowerCase().replace(/[^a-z]/g, "") === String(y || "").toLowerCase().replace(/[^a-z]/g, ""), says = st.typed ? { course: A.TYPED } : g ? { name: !!g.name && same(g.name, d.name), course: [g.degree, g.department].filter(Boolean).join(", "), year: g.joined } : {};
+        const says = card ? { name: true, course: [d.degree, d.department].filter(Boolean).join(", "), year: d.joined } : {};
         (async () => {
           if (card) await C.saveProfile({ name: d.name, ...w.profile }); else if (w.profile) await C.saveProfile(w.profile);
           const key = st.hall, hostel = key === NONE ? null : ((open.length ? open : await C.openGroups()).find((x) => x.key === key) || {}).id; if (hostel === undefined) throw Object.assign(new Error("hostel"), { say: "This hostel has no group yet. Choose another one, or write to the team." });
           const ask = { num: st.num, joined: d.joined, sex, lateral_entry: lateral(), hostel, seen: false }, goes = await C.idPhotoGoes(hostel, sex);
           if (goes && card && !st.file) throw Object.assign(new Error("photo"), { say: "Take a photo of your card first." });
-          const r = await C.idClaim({ ...ask, card_says: says }); if (goes && r !== "ok" && st.file && card) await C.idPhoto(st.file); return [r, hostel];
+          // The photo travels first: a request never reaches the team without it.
+          const photo = goes && card ? await C.idPhotoUp(st.file) : "", r = await C.idClaim({ ...ask, card_says: says }).catch((e) => { if (photo) C.idPhotoDrop(photo); throw e; }); if (photo) await C.idPhotoOn(photo); return [r, hostel];
         })().then(async ([r, hostel]) => { C.idGiven(); await C.fresh().catch(() => {}); toast(fresh ? "Welcome, " + C.profile.name.split(" ")[0] : r === "ok" ? "Saved" : "Your card was read. Our team looks at it too."); const to = first ? "#home" : r === "ok" && hostel ? "#groups/" + hostel : "#groups"; if (here() === to || (first && !here())) A.again(); else location.hash = to; }).catch((e) => { b.disabled = false; b.textContent = label === "Save" ? label : "Try again"; wrong(e.say || C.say(e)); });
         return "";
       });

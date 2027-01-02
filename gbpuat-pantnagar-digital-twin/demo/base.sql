@@ -3680,3 +3680,136 @@ end $$;
 revoke all on function public.push_job(text, text, integer), private.push_job_before_waits(text, text, integer) from public, anon, authenticated; grant execute on function public.push_job(text, text, integer) to service_role;
 revoke all on function private.ride_ready(), private.ride_looking(), private.ride_call_drivers(), private.ride_tell_waiting(), private.ride_waits_move(), private.ride_driver_state(uuid), private.ride_driver_state_before_waits(uuid), private.ride_old(), private.ride_old_before_waits(), private.ride_clean(), private.ride_clean_before_waits(), public.ride_wait(boolean, jsonb), public.ride_gaps() from public, anon, authenticated;
 grant execute on function public.ride_wait(boolean, jsonb), public.ride_gaps() to authenticated;
+
+-- The ID card decides what a student may open, a message goes only to people of the same batch or hostel, and a picture of a person has no open web address.
+-- Decided by the owner on 3 January 2027. This takes back 20270111_hostel_after_a_person.sql for men's hostels; for women's hostels, and for Acharya Bhawan where women and men live, a person still says yes first.
+
+-- What the phone read on the card fits the account: the name was there, and the course and the year are the same.
+create function private.card_fits(who uuid) returns boolean language sql stable security definer set search_path = '' as $$
+  select exists (select 1 from public.student_ids i join public.profiles p on p.id = i.person where i.person = who and i.card_says -> 'name' = 'true' and i.card_says ->> 'year' = i.joined::text
+    and p.degree <> '' and private.letters(i.card_says ->> 'course') = private.letters(p.degree || p.department)) $$;
+-- Whose card a person has rejected: after that only a person's yes opens class and hostel groups, however often the card is scanned again, also when the details were deleted in between.
+create table private.id_refused (person uuid primary key references public.profiles (id) on delete cascade, at timestamptz not null default now());
+alter table private.id_refused enable row level security; revoke all on private.id_refused from public, anon, authenticated;
+-- A card in order: enough to use the app. Courses without a department count too.
+create function private.card_ok(who uuid) returns boolean language sql stable security definer set search_path = '' as $$
+  select exists (select 1 from public.student_ids i where i.person = who and (i.state = 'ok' or i.state = 'waiting' and (i.decided_at is not null or private.card_fits(who)
+    and not exists (select 1 from public.student_ids o where o.num = i.num and o.person <> i.person and (o.state = 'ok' or o.state = 'waiting' and not exists (select 1 from private.id_refused f where f.person = o.person) and (o.decided_at is not null or (o.created_at, o.person) < (i.created_at, i.person))))))) $$;
+-- For the groups of the class, the department, the college and a men's hostel.
+create or replace function private.id_sure(who uuid) returns boolean language sql stable security definer set search_path = '' as $$
+  select exists (select 1 from public.student_ids i where i.person = who and i.state = 'ok') or private.card_ok(who) and not exists (select 1 from private.id_refused f where f.person = who) $$;
+-- From here on, "waiting" with a day of decision means: accepted by a person before, and only the hostel is new. A number counts for who sent it first, so nobody can close another person's groups by sending theirs.
+update public.student_ids set decided_at = null where state = 'waiting' and decided_at is not null;
+
+-- Another degree, branch or college needs the card again, whatever else is changed with it (the role, or the word Driver). Before, the year alone was looked at first.
+create or replace function private.keep_year() returns trigger language plpgsql security definer set search_path = '' as $$
+declare i public.student_ids;
+begin
+  select * into i from public.student_ids x where x.person = new.id;
+  if i.state in ('ok', 'waiting') and (old.degree, old.department, old.college) is distinct from (new.degree, new.department, new.college) then
+    update public.student_ids x set state = 'waiting', card_says = '{}', decided_at = null where x.person = new.id; end if;
+  if new.role <> 'student' or new.year = 'Driver' or i.person is null or i.state = 'no' then return new; end if;
+  new.year := private.study_year(i.joined, i.lateral_entry);
+  return new;
+end $$;
+-- A place in a class, department or college group that came from another role (a teacher, somebody from earlier years) does not stay when the person becomes a student.
+do $$ declare d text := pg_get_functiondef('private.place()'::regprocedure); a text := 'and not exists (select 1 from public.space_members m where m.space = s and m.person = new.id) then continue;'; begin
+  if position(a in d) = 0 then raise exception 'place is not as expected'; end if;
+  execute replace(d, a, 'and not (old.role = ''student'' and exists (select 1 from public.space_members m where m.space = s and m.person = new.id)) then continue;');
+end $$;
+
+-- Without an ID card in order, a student opens no group at all. They stay on the list of a group, so everything is there again after the card. The team is not asked for a card.
+create function private.let_in(who uuid) returns boolean language sql stable security definer set search_path = '' as $$
+  select exists (select 1 from public.profiles p where p.id = who and (p.role <> 'student' or p.admin)) or exists (select 1 from public.team t where t.person = who) or private.card_ok(who) $$;
+create or replace function private.in_space(s uuid) returns boolean language sql stable security definer set search_path = '' as $$
+  select exists (select 1 from public.space_members m where m.space = s and m.person = (select auth.uid())) and private.let_in((select auth.uid())) $$;
+do $$ declare r record; d text; begin
+  for r in select * from (values
+    ('chat_list', 'where g.person = me', 'where g.person = me and private.let_in(me)'),
+    ('chat_unread', 'where g.person = me and', 'where private.let_in(me) and g.person = me and'),
+    ('my_spaces', 'where m.person = (select auth.uid())', 'where m.person = (select auth.uid()) and private.let_in((select auth.uid()))')) v(f, a, b) loop
+    select pg_get_functiondef(p.oid) into strict d from pg_proc p where p.proname = r.f and p.pronamespace = 'public'::regnamespace;
+    if position(r.a in d) = 0 then raise exception '% is not as expected', r.f; end if; execute replace(d, r.a, r.b);
+  end loop;
+  -- A notification carries the words of a message.
+  select pg_get_functiondef(p.oid) into strict d from pg_proc p where p.proname = 'push_job_before_mail' and p.pronamespace = 'private'::regnamespace;
+  if position('m.pushed = q.id)' in d) = 0 then raise exception 'push_job_before_mail is not as expected'; end if; execute replace(d, 'm.pushed = q.id)', 'm.pushed = q.id and private.let_in(m.person))');
+end $$;
+
+-- Changes one place in the text of a function, and stops when that place is not there. Only for this file.
+create function private.swap(d text, a text, b text) returns text language plpgsql set search_path = '' as $$ begin if position(a in d) = 0 then raise exception 'not as expected: %', a; end if; return replace(d, a, b); end $$;
+
+-- No card, no request: what the phone read has to fit. Only a change of the hostel goes without a new card, when the card was in order before.
+do $$ declare d text; a text := '  if st = ''ok'' and hostel is not null then perform private.into_hostel(me, hostel); return st; end if;'; b text := '  if not exists (select 1 from public.student_ids i where i.state = ''waiting'' and i.person <> me) then'; begin
+  select pg_get_functiondef(p.oid) into strict d from pg_proc p where p.proname = 'id_claim' and p.pronamespace = 'public'::regnamespace;
+  if position(a in d) = 0 or position(b in d) = 0 or position('private.id_sure(me)' in d) > 0 then raise exception 'id_claim is not as expected'; end if;
+  -- "The same details" includes lateral entry, because it decides the class. Who was accepted before may change the hostel without the card.
+  d := private.swap(d, 'was.sex = id_claim.sex;', 'was.sex = id_claim.sex and was.lateral_entry = coalesce(id_claim.lateral_entry, false);');
+  d := private.swap(d, 'created_at = now(), decided_at = case when same then i.decided_at end', 'created_at = case when i.num = excluded.num and i.state <> ''no'' then i.created_at else now() end, decided_at = case when same and i.state = ''ok'' then coalesce(i.decided_at, now()) when same and i.state = ''waiting'' then i.decided_at end');
+  d := replace(d, a, '  if st <> ''ok'' and not private.card_fits(me) and not exists (select 1 from public.student_ids i where i.person = me and i.decided_at is not null) then raise exception ''card not read'' using errcode = ''P0001''; end if;' || chr(10) || a);
+  -- The group of a men's hostel opens at once when the system found the card in order.
+  execute replace(d, b, '  if hostel is not null and private.id_sure(me) and exists (select 1 from public.spaces h where h.id = hostel and h.sex = ''m'') then perform private.into_hostel(me, hostel); end if;' || chr(10) || b);
+  -- The same when the hostel is changed from the list of groups.
+  select pg_get_functiondef(p.oid) into strict d from pg_proc p where p.proname = 'id_save' and p.pronamespace = 'public'::regnamespace; a := 'if st = ''ok'' or not (select gate from public.spaces where id = hostel) then';
+  d := private.swap(d, 'was.sex = id_save.sex and', 'was.sex = id_save.sex and was.lateral_entry = coalesce(id_save.lateral_entry, false) and');
+  d := private.swap(d, 'created_at = now(), decided_at = case when same then i.decided_at end', 'created_at = case when i.num = excluded.num and i.state <> ''no'' then i.created_at else now() end, decided_at = case when same and i.state = ''ok'' then coalesce(i.decided_at, now()) when same then i.decided_at end');
+  if position(a in d) = 0 then raise exception 'id_save is not as expected'; end if;
+  execute replace(d, a, 'if st = ''ok'' or private.id_sure(me) and exists (select 1 from public.spaces h where h.id = hostel and h.sex = ''m'') then');
+end $$;
+
+-- Nothing about an ID is hidden from the people who check IDs: "rather not say" goes to everybody with either power, and the team can open the page of somebody who chose private.
+do $$ declare r record; d text; begin
+  for r in select * from (values
+    ('private', 'may_check', 'private.can(private.checks_as(s))', '(private.can(private.checks_as(s)) or s = ''x'' and private.can(''ids_m''))'),
+    ('private', 'may_open_card', 'private.can(private.checks_as(s))', '(private.can(private.checks_as(s)) or s = ''x'' and private.can(''ids_m''))'),
+    ('public', 'person', 'or p.seen_as = ''public'')', 'or p.seen_as = ''public'' or private.is_admin())')) v(s, f, a, b) loop
+    select pg_get_functiondef(p.oid) into strict d from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = r.s and p.proname = r.f;
+    if position(r.a in d) = 0 then raise exception '% is not as expected', r.f; end if; execute replace(d, r.a, r.b);
+  end loop;
+end $$;
+
+-- Names, pages and pictures of others, and starting or joining a group: also only with a card in order. One's own page stays open.
+do $$ declare me text := 'private.let_in((select auth.uid()))'; begin
+  execute private.swap(pg_get_functiondef('public.person(uuid)'::regprocedure), 'or p.seen_as = ''public'' or private.is_admin())', 'or (p.seen_as = ''public'' or private.is_admin()) and ' || me || ')');
+  execute private.swap(pg_get_functiondef('public.department_people(text)'::regprocedure), 'where p.seen_as = ''public'' and', 'where ' || me || ' and p.seen_as = ''public'' and');
+  execute private.swap(pg_get_functiondef('public.faces(uuid[])'::regprocedure), 'where private.may_post() and', 'where private.may_post() and (p.id = me.id or ' || me || ') and');
+  execute private.swap((select pg_get_functiondef(p.oid) from pg_proc p where p.proname = 'start_group' and p.pronamespace = 'public'::regnamespace), 'if not private.may_post() then', 'if not private.may_post() or not ' || me || ' then');
+  execute private.swap(pg_get_functiondef('public.join_group(uuid)'::regprocedure), 'if not private.may_post() or', 'if not private.may_post() or x.kind <> ''hostel'' and not ' || me || ' or');
+end $$;
+do $$ declare a text := 'if yes and i.space is not null then perform private.into_hostel'; begin
+  execute private.swap(pg_get_functiondef('public.id_decide(uuid, boolean, text)'::regprocedure), a, 'if yes then delete from private.id_refused f where f.person = who; else insert into private.id_refused (person) values (who) on conflict do nothing; end if;' || chr(10) || '  ' || a);
+end $$;
+drop function private.swap(text, text, text);
+
+-- Messages between two people: only inside the same class, batch or hostel group. Somebody who chose private is not written to first. The team may write to anyone, and may be answered.
+create function private.together(other uuid) returns boolean language sql stable security definer set search_path = '' as $$
+  select private.let_in((select auth.uid())) and private.let_in(other) and exists (select 1 from public.space_members a join public.space_members b on b.space = a.space join public.spaces s on s.id = a.space
+    where a.person = (select auth.uid()) and b.person = other and s.kind in ('class', 'batch', 'hostel')) $$;
+create or replace function private.may_write_to(other uuid) returns boolean language sql stable security definer set search_path to '' as $$
+  select other <> (select auth.uid()) and private.may_post()
+    and not exists (select 1 from private.direct_blocks k where (k.by = other and k.who = (select auth.uid())) or (k.by = (select auth.uid()) and k.who = other))
+    and exists (select 1 from public.profiles p cross join lateral (select exists (select 1 from public.direct d where d.sender = other and d.a = least(other, (select auth.uid())) and d.b = greatest(other, (select auth.uid()))) wrote) w
+      where p.id = other and p.ready and not p.blocked and (private.is_admin() or p.admin and w.wrote or (p.seen_as = 'public' or w.wrote) and private.together(other)))
+$$;
+-- Of these people, whom may I write to? So that the app shows the button only where it works.
+create function public.dm_can(who uuid[]) returns table (id uuid) language sql stable security definer set search_path = '' as $$ select x from unnest(who[1:200]) x where private.may_write_to(x) $$;
+create or replace function public.find_people(q text) returns table (id uuid, name text, line text, ok boolean, icon text, skills text) language sql stable security definer set search_path = '' as $$
+  select p.id, p.name, private.line(p), p.confirmed, p.icon, p.skills from public.profiles p
+  where p.seen_as = 'public' and p.listed and p.ready and not p.blocked and (select auth.uid()) is not null and (p.id = (select auth.uid()) or private.is_admin() or private.together(p.id))
+    and not exists (select 1 from regexp_split_to_table(lower(left(btrim(q), 60)), '\s+') w where w <> '' and position(w in lower(concat_ws(' ', p.name, private.line(p), p.college, p.lab, p.skills, p.about))) = 0)
+  order by p.last_seen desc limit 100
+$$;
+
+-- Pictures of people: a private box. The app fetches one with the login of the person who looks; its address alone opens nothing.
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types) values ('faces', 'faces', false, 400000, array['image/jpeg']);
+create function private.may_see_face(path text) returns boolean language sql stable security definer set search_path = '' as $$
+  select private.may_post() and private.let_in((select auth.uid())) and exists (select 1 from public.profiles p where p.icon = path and p.ready and not p.blocked and (p.seen_as <> 'private' or private.is_admin() or private.knows(p))) $$;
+create function private.may_add_face() returns boolean language sql stable security definer set search_path = '' as $$
+  select private.may_post() and (select count(*) from storage.objects o where o.bucket_id = 'faces' and (storage.foldername(o.name))[1] = (select auth.uid())::text) < 5 $$;
+create policy "see a face" on storage.objects for select to authenticated using (bucket_id = 'faces' and ((storage.foldername(name))[1] = (select auth.uid())::text or private.may_see_face(name)));
+create policy "add own face" on storage.objects for insert to authenticated with check (bucket_id = 'faces' and name ~ '^[0-9a-f-]{36}/face-[0-9a-z]{1,40}\.jpg$' and (storage.foldername(name))[1] = (select auth.uid())::text and private.may_add_face());
+create policy "delete own face" on storage.objects for delete to authenticated using (bucket_id = 'faces' and (storage.foldername(name))[1] = (select auth.uid())::text);
+
+revoke all on function private.card_fits(uuid), private.let_in(uuid), private.together(uuid), private.may_see_face(text), private.may_add_face() from public, anon, authenticated;
+grant execute on function private.may_see_face(text), private.may_add_face() to authenticated;
+revoke all on function public.dm_can(uuid[]) from public, anon; grant execute on function public.dm_can(uuid[]) to authenticated;
